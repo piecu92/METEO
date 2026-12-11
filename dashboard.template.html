@@ -395,6 +395,7 @@ function renderShortForecast() {
   const place = data?.cities?.[citySelect.value];
   const checked = data?.checked_utc;
   byId("short-meta").textContent = "Open-Meteo · prognoza modelowa · pobrano " + stampText(checked) +
+    (data?.status === "fallback" ? " · ostatnia dostępna prognoza" : "") +
     (checked && !fresh(checked) ? " · dane starsze niż 100 min" : "");
   byId("short-cards").replaceChildren(
     shortCard("Na czas odczytu", "ostatnie 15 min", place?.current),

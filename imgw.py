@@ -41,7 +41,7 @@ def short_forecast(stamp):
     }
     result = {"status": "error", "checked_utc": iso(stamp), "cities": {}}
     try:
-        payload = get_json(FORECAST, params, retries=1)
+        payload = get_json(FORECAST, params, retries=3)
         if not isinstance(payload, list) or len(payload) != len(CITIES):
             raise ValueError("unexpected list of locations")
         for (city, lat, lon), data in zip(CITIES, payload):
@@ -261,6 +261,13 @@ def main():
         result={'short_forecast':short.result(), 'map_catalog':maps.result(), 'warnings':w.result(),'radar':r.result(),'observations':o.result(),
                 'verification':scores(report,state['forecasts'],state['observations'],stamp),
                 'districts':DISTRICTS,'station_map':{c:{'id':s[0],'name':s[1],'proxy':s[2]} for c,s in STATIONS.items()}}
+    if result['short_forecast']['status'] != 'ok':
+        try:
+            previous = json.loads((p/'imgw.json').read_text(encoding='utf-8')).get('short_forecast', {})
+            if previous.get('cities'):
+                result['short_forecast'] = {**previous, 'status': 'fallback'}
+        except (OSError, ValueError, TypeError):
+            pass
     for k in ('warnings','radar','observations','short_forecast','map_catalog'): print(k,result[k]['status'])
     save(statepath,json.dumps(state,ensure_ascii=False,separators=(',',':'),allow_nan=False))
     save(p/'imgw.json',json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
