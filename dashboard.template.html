@@ -50,7 +50,20 @@ a{color:var(--green)}
 .alert-item{padding:10px 0;border-top:1px solid #e6acae;margin-top:8px}
 .alert-panel a{font-weight:650;color:inherit}
 .radar-grid{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:12px}
-.radar-grid img{display:block;width:100%;max-height:430px;object-fit:contain;background:#e6eeed;border-radius:10px;border:1px solid #cbd9d7}
+.radar-map{display:block;width:100%;max-width:560px;height:auto;margin-top:6px;border-radius:10px;border:1px solid #cbd9d7}
+.radar-water{fill:#c9e5ed}
+.radar-lands{fill:#e9e9df;stroke:#9ca8a3;stroke-width:1.6;stroke-linejoin:round}
+.radar-poland{fill:#f4f3e7}
+.radar-boundary,.radar-boundary-halo{fill:none;stroke-linejoin:round}
+.radar-boundary-halo{stroke:white;stroke-width:5.5;stroke-opacity:.9}
+.radar-boundary{stroke:#3e5656;stroke-width:2.6}
+.radar-place{fill:#183c3b}
+.radar-place.selected{fill:#9d380e}
+.radar-place circle{stroke:white;stroke-width:3.4}
+.radar-place.selected circle{r:9}
+.radar-place text{font:650 27px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.radar-leader{fill:none;stroke:#fff;stroke-width:3.2}
+.radar-credit{font-size:.77rem;color:var(--muted);margin-top:4px}
 .section-title{margin:28px 0 6px;font-size:1.35rem}
 .rank-table{min-width:0;text-align:right;margin-top:9px}
 .rank-table th:first-child{position:static}
@@ -94,6 +107,47 @@ a{color:var(--green)}
 <footer>Dane: <a href="https://open-meteo.com/">Open-Meteo</a> (NOAA, ECMWF i DWD); ostrzeżenia, radar i pomiary: IMGW-PIB. Czas Europe/Warsaw. Dzień 07–19, noc 19–07 następnego dnia. Opad w mm obejmuje wodny równoważnik śniegu; cm śniegu są osobną miarą. Wiatr na wysokości 10 m. Prognoza jest migawką z podanego czasu.</footer>
 <noscript>Włącz JavaScript, aby wyświetlić wykresy i tabele w tym pliku. Dane są zapisane lokalnie w pliku HTML.</noscript>
 </main>
+<!-- Granice: Natural Earth 1:50m. Zasięg i projekcja EPSG:3857: cfg.radar.imageBounds, meteo.imgw.pl/dyn/js/config.js. -->
+<template id="radar-map-template">
+<svg class="radar-map" viewBox="0 0 906 894" role="img" aria-labelledby="radar-map-title">
+<title id="radar-map-title">Mapa Polski z radarem opadów IMGW, Częstochową, Gliwicami i Mstowem</title>
+<defs><path id="radar-poland-outline" d="M805.7,551.2 804.6,560.4 833.9,607.7 825.9,617 833.8,635.1 833.5,644.3 825.6,657.2 807.8,660.6 739.6,742 735.7,749.1 741.3,774.5 739.5,787.4 749.1,796.7 746.6,803 693,783.4 684.2,769.5 667.2,762.3 629.1,761.7 623.8,769.9 614.8,772.5 597.7,764.5 580.5,765.1 567,772.3 559.8,786.3 539.3,783.9 540.5,766.5 530.7,762.9 517.9,742.9 504.9,752 498.1,763.6 485.8,764 483.8,753.3 476.6,752 474.8,741.3 460.4,726.1 458.2,713.4 440.8,709.7 422,696.9 408.6,702.4 394.7,688.3 392.2,684 402.1,676.2 399.8,668.1 380.4,673.7 362.5,660.5 344,655.4 351.5,675.6 327.7,689.8 298.6,655.7 312.8,639.7 303.4,630.9 284.8,635.7 266,621.9 240.4,614.2 233.9,598.4 216,592.4 215.2,606.2 203.4,609.1 217.5,566.6 210,543.7 197.7,537.1 197.7,522.1 189.3,503.4 199.6,475.9 194.6,457.3 186.1,445.1 190.5,426.3 157.2,387.2 176.4,351 166.1,290.5 188.1,300.8 186.4,279.7 163,274.3 161.9,268.7 296.9,225.7 322.3,195 344.4,190 369.9,174.4 425.9,161.9 442,161.6 471.6,179.7 474.3,185.7 449.7,172.6 465.5,209.4 486.3,218.9 515.6,214.6 529,206.1 703.1,217.6 752.3,214.1 790.3,242.8 800.2,305.4 819.7,370.4 820.7,406.8 787.4,427.7 771.4,453.2 803.8,480.5 802,505.9 796.5,516.8 805.7,551.2Z"/></defs>
+<rect width="906" height="894" class="radar-water"/>
+<g class="radar-lands">
+  <path d="M906,894 731.5,894 731.2,893.9 715.4,881.5 708.8,866.1 700.6,866.3 701.3,849.6 711.7,837.5 728.2,797.6 748.6,801.1 749.1,796.7 739.5,787.4 741.3,774.5 735.7,749.1 739.6,742 807.8,660.6 825.6,657.2 833.5,644.3 833.8,635.1 825.9,617 833.9,607.7 804.6,560.4 800.8,527.7 813.3,524.8 825.9,529.8 852,499.5 906,492.7 906,894Z"/>
+  <path d="M279.8,0 272.5,7.5 258.9,0.1 197,6.4 199.7,18.7 186.4,16.8 163.1,43 162.3,55.4 171.7,79.7 160.3,95.3 135.3,91.5 102.4,101.3 72.8,93.6 76.6,85.2 78.8,53.2 51.2,0 279.8,0Z"/>
+  <path d="M354,894 343,868.2 351.2,838.4 361.4,821.5 384.9,822.9 403.7,816.7 425.9,798.4 431,778.4 460.6,754 483.8,753.3 485.8,764 498.1,763.6 504.9,752 517.9,742.9 530.7,762.9 540.5,766.5 539.3,783.9 542.4,785.2 559.8,786.3 567,772.3 580.5,765.1 597.7,764.5 620.2,772.2 629.1,761.7 647.5,760.6 684.2,769.5 693,783.4 728.2,797.6 711.7,837.5 701.3,849.6 699.2,867.5 672.7,872.3 654.4,851.2 628.3,856 589.1,853.8 578.5,877.5 552.5,892.7 530.4,884.9 521.8,894 354,894Z"/>
+  <path d="M596.2,144.6 616.1,153.2 636.6,150.2 639.7,111.2 650.2,109.8 696.5,135 730.1,135.5 734.2,146 747.6,157.7 738.1,193.9 743.6,218 529,206.1 546.3,185.6 552,172 554.1,151.8 591.2,143.1 616.9,108.5 620.9,109.4 596.2,144.6Z"/>
+  <path d="M905.9,0 906,0 906,239 898.4,244 886.4,242.6 879.6,262.3 849,271.7 840.4,265.1 797.5,268.6 792.4,266.3 790.3,242.8 784.6,236.2 752.3,214.1 743.6,218 738.1,193.9 747.6,157.7 734.2,146 730.1,135.5 696.5,135 650.2,109.8 639.7,111.2 637.4,101.7 639.9,88.4 627.9,45.3 626.9,14.2 646.5,0 905.9,0Z M616.9,108.5 631.5,69 630.8,84.4 620.9,109.4 616.9,108.5Z"/>
+  <path d="M646.5,0 626.9,14.2 626.7,0 646.5,0Z M906,0 906,0 905.9,0 906,0Z"/>
+  <path d="M521.8,894 530.4,884.9 552.5,892.7 578.5,877.5 589.1,853.8 628.3,856 654.4,851.2 672.7,872.3 708.8,866.1 715.4,881.5 731.2,893.9 731.5,894 521.8,894Z"/>
+  <path d="M0,242.4 20.3,239.9 51.8,205.1 82.5,211.7 90.6,226.6 111,243.1 129.8,241.6 139.4,276.3 166.1,290.5 176.4,351 157.2,387.2 190.5,426.3 186.1,445.1 194.6,457.3 199.6,475.9 189.3,503.4 197.7,522.1 197.7,537.1 212,546.8 217.5,566.6 213.9,583.7 200.5,613.5 190.1,609.5 190.8,603.1 185.5,594.6 170.2,589.9 165.9,593.7 173.5,604.9 118.4,625.7 110.2,636.8 106,634.6 92.9,646.5 81.7,648.6 76.7,657.5 50,658.9 31.5,681.4 21.9,667.7 18.8,672.2 26.8,690.3 47.5,711.6 39.2,728 55.6,757.2 100.2,795 107.8,807.4 117.8,809.3 132.9,824.1 135.9,829.2 133.9,847.6 126.4,854.2 113.6,848.2 106,870.8 73.6,886.8 66.9,894 0,894 0,242.4Z M128.6,226.8 113.3,220.3 105.3,230.9 91.6,217.1 92.6,196.1 96.9,185.1 109.3,177.9 113.9,187.8 125.2,194.3 120,205.5 128.7,215 128.6,226.8Z M163,274.3 143.4,273.3 143.2,259.8 136.8,252.5 136.8,244.7 162.8,265.1 163,274.3Z"/>
+  <path d="M0,59 0.5,59.2 8.3,35.3 3.6,26.5 27.6,8.3 52,14.9 54,18.7 48.3,32.6 49.7,64.3 34.5,72.4 27.3,87 38.9,96.7 40.7,108.5 18.8,120.2 16.1,164.3 3.4,169.3 0,162.5 0,59Z M25.2,155.2 20.8,152.6 31.3,134.9 50,146.5 25.2,155.2Z M50.1,76.2 48,69.2 54.8,61.4 57.9,71.4 50.1,76.2Z M194.9,130.4 196.9,114.3 200.4,107.3 225.4,125.4 222.3,139.9 194.9,130.4Z"/>
+  <path d="M460.6,754 431,778.4 425.9,798.4 403.7,816.7 384.9,822.9 361.4,821.5 349,846.5 344.3,835.7 321.2,826.2 309.2,832.1 288.2,830.4 272.4,819.1 215.9,805 211.1,828.7 201.8,831.2 195.4,846.4 161.4,848.5 151.8,846.1 147.7,836.8 117.8,809.3 110.5,809.7 74.9,770.8 67.9,771 58.9,762.1 39.2,728 47.5,711.6 26.8,690.3 18.8,668.7 31.5,681.4 50,658.9 76.7,657.5 81.7,648.6 92.9,646.5 106,634.6 110.2,636.8 118.4,625.7 173.5,604.9 165.9,593.7 167.7,590.8 185.5,594.6 190.8,603.1 190.1,609.5 197.6,613.9 215.2,606.2 216,592.4 233.9,598.4 240.4,614.2 266,621.9 284.8,635.7 303.4,630.9 308.7,634.6 312.8,639.7 310,645.8 298.6,655.7 327.7,689.8 351.5,675.6 344,655.4 362.5,660.5 380.4,673.7 399.8,668.1 402.1,676.2 392.2,684 394.7,688.3 408.6,702.4 422,696.9 440.8,709.7 458.2,713.4 460.4,726.1 474.8,741.3 476.6,752 460.6,754Z"/>
+  <path d="M906,492.7 899.8,492.6 852,499.5 825.9,529.8 807.5,524.3 800.8,527.7 800.6,537.8 796.5,516.8 802,505.9 803.8,480.5 771.4,453.2 787.4,427.7 816.9,411.2 821.7,399.3 817.8,360.8 800.2,305.4 792.4,266.3 840.4,265.1 849,271.7 879.6,262.3 886.4,242.6 898.4,244 906,239 906,492.7Z"/>
+  <path d="M66.8,894 68,891.2 106,870.8 113.6,848.2 129.7,852.2 133.9,847.6 135.9,829.2 147.7,836.8 151.8,846.1 195.4,846.4 201.8,831.2 211.1,828.7 215.9,805 272.4,819.1 288.2,830.4 309.2,832.1 321.2,826.2 344.3,835.7 349,846.5 343,868.2 355.8,894 66.8,894Z"/>
+</g>
+<use href="#radar-poland-outline" class="radar-poland"/>
+<image width="906" height="894" preserveAspectRatio="none" class="radar-echo"/>
+<use href="#radar-poland-outline" class="radar-boundary-halo"/>
+<use href="#radar-poland-outline" class="radar-boundary"/>
+<g class="radar-place" data-city="Częstochowa">
+  <path d="M496.1,614.4 L450.1,570.4" class="radar-leader"/>
+  <circle cx="496.1" cy="614.4" r="6"/>
+  <text x="443.1" y="577.4" text-anchor="end">Częstochowa</text>
+</g>
+<g class="radar-place" data-city="Gliwice">
+  <path d="M465.5,669.9 L423.5,696.9" class="radar-leader"/>
+  <circle cx="465.5" cy="669.9" r="6"/>
+  <text x="416.5" y="703.9" text-anchor="end">Gliwice</text>
+</g>
+<g class="radar-place" data-city="Mstów">
+  <path d="M507.6,612.0 L552.6,604.0" class="radar-leader"/>
+  <circle cx="507.6" cy="612.0" r="6"/>
+  <text x="559.6" y="611.0" text-anchor="start">Mstów</text>
+</g>
+</svg>
+</template>
 <script id="data" type="application/json">__METEO_DATA__</script>
 <script>
 "use strict";
@@ -267,9 +321,23 @@ function renderComparison(){
 function renderImgw(){
   const radar=report.imgw?.radar, r=byId("radar");
   r.replaceChildren(element("h2","Radar opadów IMGW · SRI"),element("p","Obraz z: "+stampText(radar?.image_utc)+(fresh(radar?.image_utc,90)?"":" · może być nieaktualny"),"note"));
-  if(radar?.status==="ok"&&/^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)){
-    const img=element("img");img.src=radar.image_url;img.alt="Zobrazowanie natężenia opadów IMGW";img.loading="lazy";img.addEventListener("error",()=>{img.replaceWith(element("p","Obraz radaru niedostępny. Otwórz mapę na żywo powyżej.","note"));});r.append(img);
-  }else r.append(element("p","Brak obrazu radaru. Użyj mapy na żywo.","note"));
+  const map = byId("radar-map-template").content.cloneNode(true);
+  for (const marker of map.querySelectorAll(".radar-place")) {
+    marker.classList.toggle("selected", marker.dataset.city === citySelect.value);
+  }
+  const image = map.querySelector(".radar-echo");
+  const notice = element("p", undefined, "note");
+  if (radar?.status === "ok" && /^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)) {
+    image.addEventListener("error", () => {
+      image.remove();
+      notice.textContent = "Obraz radaru jest niedostępny. Aktualne opady sprawdzisz na mapie IMGW.";
+    });
+    image.setAttribute("href", radar.image_url);
+  } else {
+    image.remove();
+    notice.textContent = "Brak klatki radarowej. Aktualne opady sprawdzisz na mapie IMGW.";
+  }
+  r.append(map, notice, element("p", "Radar: IMGW-PIB · Granice: Natural Earth", "radar-credit"));
   const o=byId("observations"),data=report.imgw?.observations, station=report.imgw?.station_map?.[citySelect.value], obs=data?.stations?.[station?.id];
   o.replaceChildren(element("h2","Ostatni pomiar SYNOP"),element("p",station?"Stacja "+station.name+(station.proxy?" · stacja zastępcza, nie pomiar w miejscowości":""):"Brak przypisanej stacji","sub"));
   if(obs){o.append(element("p",stampText(obs.time_utc)+(fresh(obs.time_utc,150)?"":" · starszy pomiar"),"sub"),element("h2",metric(obs.temperature_c)+" °C"),element("p","Wiatr: "+metric(obs.wind_kmh)+" km/h"));}
