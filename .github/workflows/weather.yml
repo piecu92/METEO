@@ -11,9 +11,7 @@ on:
       - dashboard.template.html
       - .github/workflows/weather.yml
   schedule:
-    - cron: '17 6,12,18 * * *'
-      timezone: Europe/Warsaw
-    - cron: '17 0-5,7-11,13-17,19-23 * * *'
+    - cron: '17 * * * *'
       timezone: Europe/Warsaw
 
 permissions:
@@ -37,13 +35,12 @@ jobs:
           python3 collector.py --self-test
           python3 imgw.py --self-test
       - name: Fetch forecasts and build reports
-        if: github.event_name != 'schedule' || github.event.schedule == '17 6,12,18 * * *'
         run: |
           if ! python3 collector.py; then
             test -s latest.json && test -s mstow.md || exit 1
             echo "::warning::Forecast download failed; retaining previous forecast. IMGW update continues."
           fi
-      - name: Fetch IMGW warnings, radar and measurements
+      - name: Fetch short forecast, IMGW data and maps
         run: python3 imgw.py
       - name: Build offline HTML dashboard
         run: python3 dashboard.py
@@ -58,7 +55,6 @@ jobs:
             git push
           fi
       - name: Upload downloadable dashboard
-        if: github.event_name != 'schedule' || github.event.schedule == '17 6,12,18 * * *'
         uses: actions/upload-artifact@v4
         with:
           name: METEO-Slask

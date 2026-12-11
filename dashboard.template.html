@@ -63,6 +63,19 @@ a{color:var(--green)}
 .radar-place.selected circle{r:9}
 .radar-place text{font:650 27px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .radar-leader{fill:none;stroke:#fff;stroke-width:3.2}
+[hidden]{display:none!important}
+.short-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:9px 0 18px}
+.short-card h3{margin:0;font-size:1.04rem}
+.short-card dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:9px 0 0;font-size:.88rem}
+.short-card dd{margin:0;text-align:right;font-weight:650}
+.short-card dt{color:var(--muted)}
+.map-options{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.map-options label{flex:1 1 152px;font-size:.86rem}
+.map-display{display:flex;align-items:flex-start;gap:6px}
+.map-display .radar-map{flex:1 1 0;min-width:0}
+.map-legend{display:grid;justify-items:center;gap:4px;padding-top:5px;font-size:.72rem;color:var(--muted)}
+.map-legend img{width:36px;max-height:320px;object-fit:contain}
+@media(max-width:640px){.short-grid{grid-template-columns:minmax(0,1fr)}}
 .radar-credit{font-size:.77rem;color:var(--muted);margin-top:4px}
 .section-title{margin:28px 0 6px;font-size:1.35rem}
 .rank-table{min-width:0;text-align:right;margin-top:9px}
@@ -84,6 +97,11 @@ a{color:var(--green)}
 <label>Model<select id="model"></select></label>
 </div>
 <section id="warnings" class="alert-panel" role="status" aria-live="polite"></section>
+<section aria-labelledby="short-title">
+<h2 id="short-title">Warunki lokalne i prognoza na godzinę</h2>
+<p id="short-meta" class="note"></p>
+<div id="short-cards" class="short-grid"></div>
+</section>
 <p id="source-status" aria-live="polite"></p>
 <section class="summary" id="summary" aria-label="Podsumowanie"></section>
 <section class="charts" id="charts" aria-label="Wykresy prognozy"></section>
@@ -93,7 +111,14 @@ a{color:var(--green)}
 <h2 class="section-title">Radar i pomiary IMGW</h2>
 <section class="card">
 <div class="link-buttons"><a href="https://meteo.imgw.pl/dyn/" target="_blank" rel="noopener">Radar na żywo · IMGW</a><a href="https://meteo.imgw.pl/" target="_blank" rel="noopener">Portal i ostrzeżenia IMGW</a><a href="https://www.rainviewer.com/pl/radars/poland.html" target="_blank" rel="noopener">Radar pogodowy · RainViewer</a></div>
-<div class="radar-grid"><div id="radar"></div><div id="observations"></div></div>
+<div class="radar-grid"><div id="radar">
+<h2>Mapa pogody IMGW</h2>
+<div class="map-options">
+<label>Warstwa<select id="map-layer"></select></label>
+<label id="map-term-label" hidden>Termin mapy<select id="map-term"><option value="current">Godzina aktualizacji</option><option value="next">Następna pełna godzina</option></select></label>
+</div>
+<div id="map-content"></div>
+</div><div id="observations"></div></div>
 </section>
 <h2 class="section-title">Sprawdzalność modeli</h2>
 <section class="card" id="verification"></section>
@@ -318,26 +343,162 @@ function renderComparison(){
   });
   byId("compare").replaceChildren(...items);
 }
-function renderImgw(){
-  const radar=report.imgw?.radar, r=byId("radar");
-  r.replaceChildren(element("h2","Radar opadów IMGW · SRI"),element("p","Obraz z: "+stampText(radar?.image_utc)+(fresh(radar?.image_utc,90)?"":" · może być nieaktualny"),"note"));
-  const map = byId("radar-map-template").content.cloneNode(true);
+function withUnit(value, unit) {
+  return Number.isFinite(value) ? fmt.format(value) + " " + unit : "—";
+}
+function precipitationType(sample) {
+  if (!Number.isFinite(sample.precipitation)) return "Brak danych";
+  if (sample.precipitation === 0) return "Bez opadów";
+  const codes = sample.weather_codes || [sample.weather_code];
+  if (codes.some(code => [56, 57, 66, 67].includes(code))) return "Opad marznący";
+  const rain = (sample.rain || 0) + (sample.showers || 0);
+  if (sample.snowfall > 0) return rain > 0 ? "Deszcz i śnieg" : "Śnieg";
+  if (codes.some(code => code === 95 || code === 96 || code === 99)) return "Opad burzowy";
+  if (codes.some(code => [51, 53, 55].includes(code))) return "Mżawka";
+  return rain > 0 ? "Deszcz" : "Opad";
+}
+function shortCard(label, windowLabel, sample) {
+  const panel = element("article", undefined, "card short-card");
+  panel.append(element("h3", label), element("p", stampText(sample?.time_utc), "note"));
+  if (!sample) {
+    panel.append(element("p", "Brak danych dla tego terminu.", "sub"));
+    return panel;
+  }
+  const windDirection = Number.isFinite(sample.wind_direction_10m) ? " · " +
+    ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(sample.wind_direction_10m / 45) % 8] : "";
+  const rain = Number.isFinite(sample.rain) && Number.isFinite(sample.showers) ?
+    sample.rain + sample.showers : null;
+  const rows = [
+    ["Temperatura", withUnit(sample.temperature_2m, "°C")],
+    ["Opad · " + windowLabel, precipitationType(sample) + " · " + withUnit(sample.precipitation, "mm")],
+    ["Deszcz / śnieg", withUnit(rain, "mm") + " / " + withUnit(sample.snowfall, "cm")],
+    ["Wiatr", withUnit(sample.wind_speed_10m, "km/h") + windDirection],
+    [sample.minutes === 60 ? "Maks. porywy w tej godzinie" : "Porywy", withUnit(sample.wind_gusts_10m, "km/h")],
+    ["Ciśnienie na poziomie morza", withUnit(sample.pressure_msl, "hPa")],
+  ];
+  const details = element("dl");
+  for (const [term, value] of rows) details.append(element("dt", term), element("dd", value));
+  panel.append(details);
+  return panel;
+}
+function renderShortForecast() {
+  const data = report.imgw?.short_forecast;
+  const place = data?.cities?.[citySelect.value];
+  const checked = data?.checked_utc;
+  byId("short-meta").textContent = "Open-Meteo · prognoza modelowa · pobrano " + stampText(checked) +
+    (checked && !fresh(checked) ? " · dane starsze niż 100 min" : "");
+  byId("short-cards").replaceChildren(
+    shortCard("Na czas odczytu", "ostatnie 15 min", place?.current),
+    shortCard("Godzinę później", "kolejne 60 min", place?.next)
+  );
+}
+
+const mapFields = {
+  "radar": ["Radar opadów · SRI", "mm/h"],
+  "t-2-agl": ["Temperatura na 2 m", "°C"],
+  "rh-2-agl": ["Wilgotność na 2 m", "%"],
+  "press-0-amsl": ["Ciśnienie na poziomie morza", "hPa"],
+  "spd-10-agl": ["Prędkość wiatru na 10 m", "km/h"],
+  "gust-10-agl": ["Porywy wiatru na 10 m", "km/h"],
+  "tcc-0-sfc": ["Zachmurzenie", "%"],
+  "ra-0-sfc": ["Opady deszczu", "mm"],
+  "sn-0-sfc": ["Opady śniegu", "mm"],
+  "precip-0-sfc": ["Opady łącznie", "mm"],
+};
+const mapLayer = byId("map-layer");
+const mapTerm = byId("map-term");
+for (const [value, [label]] of Object.entries(mapFields)) {
+  const option = element("option", label);
+  option.value = value;
+  mapLayer.append(option);
+}
+mapLayer.addEventListener("change", renderRadarMap);
+mapTerm.addEventListener("change", renderRadarMap);
+
+function modelTiles(image, map, key, notice) {
+  // IMGW uses XYZ coordinates in the order zoom / y / x.
+  const zoom = 6;
+  const world = 2 ** zoom;
+  const x = longitude => (longitude + 180) / 360 * world;
+  const y = latitude => (1 - Math.asinh(Math.tan(latitude * Math.PI / 180)) / Math.PI) / 2 * world;
+  // Same Web Mercator bounds as the SRI image and the Natural Earth overlay.
+  const west = x(11.8129), east = x(25.1576), north = y(56.1865), south = y(48.1334);
+  const sx = map.viewBox.baseVal.width / (east - west);
+  const sy = map.viewBox.baseVal.height / (south - north);
+  const tiles = svgEl("g");
+  let failures = 0;
+  let count = 0;
+  for (let row = Math.floor(north); row < Math.ceil(south); row++) {
+    for (let column = Math.floor(west); column < Math.ceil(east); column++) {
+      const tile = svgEl("image", {
+        x: (column - west) * sx, y: (row - north) * sy,
+        width: sx, height: sy, preserveAspectRatio: "none",
+      });
+      count++;
+      tile.addEventListener("error", () => {
+        tile.remove();
+        notice.textContent = ++failures === count ? "Warstwa IMGW jest niedostępna." : "Część kafelków IMGW jest niedostępna.";
+      });
+      tile.setAttribute("href", "https://tilesources-a.imgw.pl/tileserver.php?/index.json?/" +
+        key + "/" + zoom + "/" + row + "/" + column + ".png");
+      tiles.append(tile);
+    }
+  }
+  image.replaceWith(tiles);
+}
+
+function renderRadarMap() {
+  const layer = mapLayer.value;
+  const [label, unit] = mapFields[layer];
+  const radarMode = layer === "radar";
+  byId("map-term-label").hidden = radarMode;
+  const content = byId("map-content");
+  const fragment = byId("radar-map-template").content.cloneNode(true);
+  const map = fragment.querySelector("svg");
+  map.querySelector("title").textContent = label + " · mapa Polski z Częstochową, Gliwicami i Mstowem";
   for (const marker of map.querySelectorAll(".radar-place")) {
     marker.classList.toggle("selected", marker.dataset.city === citySelect.value);
   }
   const image = map.querySelector(".radar-echo");
   const notice = element("p", undefined, "note");
-  if (radar?.status === "ok" && /^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)) {
+  const radar = report.imgw?.radar;
+  const frame = report.imgw?.map_catalog?.frames?.[layer]?.[mapTerm.value];
+  const validTime = radarMode ? radar?.image_utc : frame?.valid_utc;
+  const isStale = radarMode ? !fresh(validTime, 90) : !fresh(report.imgw?.map_catalog?.checked_utc);
+  const source = radarMode ? "Radar IMGW-PIB" : "Prognoza ICON 2,5 km · IMGW-PIB";
+  const stamp = element("p", source + " · " + stampText(validTime) +
+    (validTime && isStale ? " · dane mogą być nieaktualne" : ""), "note");
+  const display = element("div", undefined, "map-display");
+  display.append(fragment);
+  if (radarMode && radar?.status === "ok" && /^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)) {
     image.addEventListener("error", () => {
       image.remove();
-      notice.textContent = "Obraz radaru jest niedostępny. Aktualne opady sprawdzisz na mapie IMGW.";
+      notice.textContent = "Obraz radaru jest niedostępny.";
     });
     image.setAttribute("href", radar.image_url);
+  } else if (!radarMode && typeof frame?.key === "string" &&
+      frame.key.startsWith("icon2k5-" + layer + "-") && /^icon2k5-[a-z0-9-]+-\d{8}T\d{6}Z$/.test(frame.key)) {
+    modelTiles(image, map, frame.key, notice);
   } else {
     image.remove();
-    notice.textContent = "Brak klatki radarowej. Aktualne opady sprawdzisz na mapie IMGW.";
+    notice.textContent = radarMode ? "Brak klatki radarowej." : "IMGW nie udostępnia tej warstwy dla wybranego terminu.";
   }
-  r.append(map, notice, element("p", "Radar: IMGW-PIB · Granice: Natural Earth", "radar-credit"));
+  if (image.hasAttribute("href") || (!radarMode && !notice.textContent)) {
+    const legend = element("div", undefined, "map-legend");
+    legend.append(element("span", unit));
+    const scale = element("img");
+    scale.alt = "Skala kolorów IMGW · " + unit;
+    scale.src = "https://tilesources-b.imgw.pl/legends/" + (radarMode ? "sri" : layer) + ".png?1.1";
+    scale.addEventListener("error", () => legend.remove());
+    legend.append(scale);
+    display.append(legend);
+  }
+  content.replaceChildren(stamp, display, notice, element("p", "Granice: Natural Earth", "radar-credit"));
+}
+
+function renderImgw(){
+  renderRadarMap();
+  renderShortForecast();
   const o=byId("observations"),data=report.imgw?.observations, station=report.imgw?.station_map?.[citySelect.value], obs=data?.stations?.[station?.id];
   o.replaceChildren(element("h2","Ostatni pomiar SYNOP"),element("p",station?"Stacja "+station.name+(station.proxy?" · stacja zastępcza, nie pomiar w miejscowości":""):"Brak przypisanej stacji","sub"));
   if(obs){o.append(element("p",stampText(obs.time_utc)+(fresh(obs.time_utc,150)?"":" · starszy pomiar"),"sub"),element("h2",metric(obs.temperature_c)+" °C"),element("p","Wiatr: "+metric(obs.wind_kmh)+" km/h"));}

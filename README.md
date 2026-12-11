@@ -1,6 +1,6 @@
 # Monitoring zimy na Śląsku
 
-GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) oraz Gliwic (50,29°N, 18,67°E) i Mstowa (50,8320°N, 19,2895°E). Harmonogram działa codziennie o 06:17, 12:17 i 18:17 czasu polskiego. Przebieg można też uruchomić przez Actions → Monitoring zimy na Śląsku → Run workflow.
+GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) oraz Gliwic (50,29°N, 18,67°E) i Mstowa (50,8320°N, 19,2895°E). Harmonogram uruchamia pełną aktualizację co godzinę, o :17 czasu polskiego. Przebieg można też uruchomić przez Actions → Monitoring zimy na Śląsku → Run workflow.
 
 - `latest.md` i `latest.json` zawierają ostatnią migawkę.
 - `czestochowa.md` i `gliwice.md` zawierają pełne tabele dla danego miasta.
@@ -44,12 +44,18 @@ powiat częstochowski, współrzędne centrum miejscowości). ICON-EU (DWD)
 ma krótszy horyzont od modeli globalnych; nie ekstrapolujemy braków.
 Na wykresach liniowych wiązek pokazujemy obszar P10–P90.
 
-Prognozy modeli są pobierane 3 razy dziennie zgodnie z dotychczasowym
-harmonogramem. Ostrzeżenia meteorologiczne IMGW, radar SRI i pomiary SYNOP
-są aktualizowane co godzinę (:17) wraz ze stroną. Ostrzeżenia obejmują
+Prognozy modeli, ostrzeżenia meteorologiczne IMGW, radar SRI, pomiary SYNOP
+i dostępne warstwy mapy są aktualizowane co godzinę (:17) wraz ze stroną. Ostrzeżenia obejmują
 aktywne i przyszłe komunikaty dopasowane według TERYT. Dane starsze niż
 100 minut lub niedostępny endpoint nie są potwierdzeniem braku zagrożeń.
 Aktualne ostrzeżenia i radar: https://meteo.imgw.pl/.
+
+Warunki lokalne pochodzą z 15-minutowej prognozy Open-Meteo. Bieżący opad
+obejmuje poprzedni kwadrans. Prognoza na godzinę później sumuje opad
+z czterech kolejnych kwadransów i pokazuje najsilniejszy poryw w tym oknie.
+Ciśnienie jest zredukowane do poziomu morza. Radar przedstawia obserwację,
+a pozostałe warstwy mapy prognozę IMGW ICON 2,5 km dla wybranej pełnej godziny.
+Kafelki i legendy są pobierane bezpośrednio z IMGW.
 
 Ranking D+1 zapisuje pierwszą dostępną migawkę każdego dnia i porównuje
 maksima/minima z kompletnymi godzinowymi pomiarami stacji SYNOP,

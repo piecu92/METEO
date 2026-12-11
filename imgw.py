@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Independent IMGW warnings, radar snapshot and observation-based verification."""
-from collector import TZ, UTC, now, iso, get_json, save, periods, valid
+from collector import CITIES, FORECAST, TZ, UTC, now, iso, get_json, save, periods, valid
 from datetime import datetime, date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
 import argparse, json, math
 
 DISTRICTS = {"Częstochowa": "2464", "Gliwice": "2466", "Mstów": "2404"}
@@ -14,6 +16,93 @@ API = 'https://danepubliczne.imgw.pl/api/data/'
 RADAR = 'https://meteo.imgw.pl/api/radars/v1/list/sri'
 METRICS = {'tmax_c': 'T maks. dzień', 'tmin_night_c': 'T min. noc',
            'wind_day_max_kmh': 'Wiatr maks. dzień', 'wind_night_max_kmh': 'Wiatr maks. noc'}
+
+SHORT_FIELDS = (
+    "temperature_2m", "precipitation", "rain", "showers", "snowfall", "weather_code",
+    "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "pressure_msl",
+    "relative_humidity_2m", "cloud_cover",
+)
+MAP_FIELDS = (
+    "t-2-agl", "rh-2-agl", "press-0-amsl", "spd-10-agl", "gust-10-agl",
+    "tcc-0-sfc", "ra-0-sfc", "sn-0-sfc", "precip-0-sfc",
+)
+MAP_CATALOG = "https://tilesources-a.imgw.pl/vector/tms.xml"
+
+
+def short_forecast(stamp):
+    """Use four consecutive 15-minute slots for the one-hour precipitation total."""
+    variables = ",".join(SHORT_FIELDS)
+    params = {
+        "latitude": ",".join(str(city[1]) for city in CITIES),
+        "longitude": ",".join(str(city[2]) for city in CITIES),
+        "current": variables, "minutely_15": variables,
+        "forecast_minutely_15": 6, "past_minutely_15": 1,
+        "timeformat": "unixtime", "wind_speed_unit": "kmh",
+    }
+    result = {"status": "error", "checked_utc": iso(stamp), "cities": {}}
+    try:
+        payload = get_json(FORECAST, params, retries=1)
+        if not isinstance(payload, list) or len(payload) != len(CITIES):
+            raise ValueError("unexpected list of locations")
+        for (city, lat, lon), data in zip(CITIES, payload):
+            if abs(data["latitude"] - lat) > .1 or abs(data["longitude"] - lon) > .1:
+                continue
+            current = data.get("current", {})
+            base = current.get("time")
+            if not isinstance(base, int) or current.get("interval") != 900:
+                continue
+            if abs(stamp.timestamp() - base) > 1800:
+                continue
+            slots = data.get("minutely_15", {})
+            times = {value: i for i, value in enumerate(slots.get("time", []))}
+            window = [times.get(base + step * 900) for step in range(1, 5)]
+
+            def value_at(field, index):
+                sequence = slots.get(field, [])
+                if index is None or index >= len(sequence):
+                    return None
+                value = sequence[index]
+                return value if valid(value) else None
+
+            snapshot = {field: current[field] if valid(current.get(field)) else None for field in SHORT_FIELDS}
+            snapshot.update(time_utc=iso(datetime.fromtimestamp(base, UTC)), minutes=15)
+            future = None
+            if all(index is not None for index in window):
+                future = {field: value_at(field, window[-1]) for field in SHORT_FIELDS}
+                for field in ("precipitation", "rain", "showers", "snowfall", "wind_gusts_10m"):
+                    samples = [value_at(field, index) for index in window]
+                    aggregate = max if field == "wind_gusts_10m" else sum
+                    future[field] = round(aggregate(samples), 3) if None not in samples else None
+                future["weather_codes"] = [value_at("weather_code", index) for index in window]
+                future.update(time_utc=iso(datetime.fromtimestamp(base + 3600, UTC)), minutes=60)
+            result["cities"][city] = {"current": snapshot, "next": future}
+    except (RuntimeError, ValueError, TypeError, KeyError) as error:
+        print("Open-Meteo short forecast unavailable:", error)
+    if result["cities"]:
+        result["status"] = "ok"
+    return result
+
+
+def map_catalog(stamp):
+    result = {"status": "error", "checked_utc": iso(stamp), "frames": {}}
+    hour = stamp.replace(minute=0, second=0, microsecond=0)
+    try:
+        with urlopen(Request(MAP_CATALOG, headers={"Accept": "application/xml"}), timeout=12) as response:
+            xml = ET.fromstring(response.read(2_000_000))
+        titles = {item.attrib.get("title") for item in xml.iter("TileMap")}
+        for field in MAP_FIELDS:
+            frames = {}
+            for offset, label in ((0, "current"), (1, "next")):
+                when = hour + timedelta(hours=offset)
+                key = f"icon2k5-{field}-{when:%Y%m%dT%H%M%SZ}"
+                if key in titles:
+                    frames[label] = {"key": key, "valid_utc": iso(when)}
+            result["frames"][field] = frames
+        result["status"] = "ok"
+    except (OSError, ValueError, ET.ParseError) as error:
+        print("IMGW map catalogue unavailable:", error)
+    return result
+
 
 def local_time(value):
     dt = datetime.fromisoformat(value)
@@ -165,12 +254,14 @@ def main():
     state['observations']={sid:{k:v for k,v in data.items() if k[:10]>=cutoff} for sid,data in state['observations'].items()}
     archive_forecast(report,state['forecasts'])
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
         w=pool.submit(warnings,stamp); r=pool.submit(radar,stamp); o=pool.submit(observations,stamp,state['observations'])
-        result={'warnings':w.result(),'radar':r.result(),'observations':o.result(),
+        short = pool.submit(short_forecast, stamp)
+        maps = pool.submit(map_catalog, stamp)
+        result={'short_forecast':short.result(), 'map_catalog':maps.result(), 'warnings':w.result(),'radar':r.result(),'observations':o.result(),
                 'verification':scores(report,state['forecasts'],state['observations'],stamp),
                 'districts':DISTRICTS,'station_map':{c:{'id':s[0],'name':s[1],'proxy':s[2]} for c,s in STATIONS.items()}}
-    for k in ('warnings','radar','observations'): print(k,result[k]['status'])
+    for k in ('warnings','radar','observations','short_forecast','map_catalog'): print(k,result[k]['status'])
     save(statepath,json.dumps(state,ensure_ascii=False,separators=(',',':'),allow_nan=False))
     save(p/'imgw.json',json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
 if __name__=='__main__': main()
