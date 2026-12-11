@@ -1,0 +1,4254 @@
+{
+  "schema_version": 2,
+  "generated_utc": "2026-12-11T07:26:14+00:00",
+  "start_date": "2026-12-11",
+  "timezone": "Europe/Warsaw",
+  "source": "Open-Meteo (NOAA and ECMWF data)",
+  "models": [
+    {
+      "name": "GFS",
+      "model_id": "ncep_gfs_global",
+      "status": "ok",
+      "source_url": "https://api.open-meteo.com/v1/forecast",
+      "mode": "operational",
+      "exact_run_utc": null,
+      "metadata_latest_run_before_utc": "2026-12-11T00:00:00+00:00",
+      "variables_requested": [
+        "temperature_2m",
+        "precipitation",
+        "snowfall",
+        "snow_depth",
+        "weather_code"
+      ],
+      "errors": [
+        "single_run 2026-12-11T00:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu"
+      ],
+      "cities": [
+        {
+          "name": "Częstochowa",
+          "requested_latitude": 50.81,
+          "requested_longitude": 19.12,
+          "grid_latitude": 50.784256,
+          "grid_longitude": 19.101562,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "tmax_c": 4.3,
+              "tmin_night_c": -2.9,
+              "precip_day_mm": 2.7,
+              "precip_night_mm": 2.2,
+              "snow_day_cm": 1.47,
+              "snow_night_cm": 1.4,
+              "snow_depth_next_07_cm": 3.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-12",
+              "tmax_c": -0.6,
+              "tmin_night_c": -2.0,
+              "precip_day_mm": 0.9,
+              "precip_night_mm": 3.1,
+              "snow_day_cm": 0.63,
+              "snow_night_cm": 2.03,
+              "snow_depth_next_07_cm": 6.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-13",
+              "tmax_c": 1.0,
+              "tmin_night_c": -0.1,
+              "precip_day_mm": 3.3,
+              "precip_night_mm": 5.7,
+              "snow_day_cm": 2.31,
+              "snow_night_cm": 1.68,
+              "snow_depth_next_07_cm": 4.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-14",
+              "tmax_c": -0.1,
+              "tmin_night_c": -2.3,
+              "precip_day_mm": 1.5,
+              "precip_night_mm": 0.3,
+              "snow_day_cm": 1.05,
+              "snow_night_cm": 0.21,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-15",
+              "tmax_c": -1.8,
+              "tmin_night_c": -4.5,
+              "precip_day_mm": 0.4,
+              "precip_night_mm": 0.1,
+              "snow_day_cm": 0.28,
+              "snow_night_cm": 0.07,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-16",
+              "tmax_c": -3.2,
+              "tmin_night_c": -6.4,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-17",
+              "tmax_c": -2.7,
+              "tmin_night_c": -5.4,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-18",
+              "tmax_c": -0.2,
+              "tmin_night_c": -3.2,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-19",
+              "tmax_c": 0.9,
+              "tmin_night_c": -0.2,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 4.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-20",
+              "tmax_c": 1.5,
+              "tmin_night_c": 0.6,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 3.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-21",
+              "tmax_c": 2.4,
+              "tmin_night_c": 0.3,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-22",
+              "tmax_c": 1.0,
+              "tmin_night_c": -0.4,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 1.2,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.84,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-23",
+              "tmax_c": 1.2,
+              "tmin_night_c": 0.3,
+              "precip_day_mm": 0.9,
+              "precip_night_mm": 3.0,
+              "snow_day_cm": 0.63,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-24",
+              "tmax_c": 2.6,
+              "tmin_night_c": 1.3,
+              "precip_day_mm": 5.1,
+              "precip_night_mm": 5.1,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.21,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "śnieg+deszcz/mżawka"
+            }
+          ]
+        },
+        {
+          "name": "Gliwice",
+          "requested_latitude": 50.29,
+          "requested_longitude": 18.67,
+          "grid_latitude": 50.31566,
+          "grid_longitude": 18.632812,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "tmax_c": 4.4,
+              "tmin_night_c": -2.3,
+              "precip_day_mm": 2.5,
+              "precip_night_mm": 3.6,
+              "snow_day_cm": 1.33,
+              "snow_night_cm": 2.45,
+              "snow_depth_next_07_cm": 4.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-12",
+              "tmax_c": -0.1,
+              "tmin_night_c": -2.5,
+              "precip_day_mm": 0.5,
+              "precip_night_mm": 5.2,
+              "snow_day_cm": 0.21,
+              "snow_night_cm": 3.22,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-13",
+              "tmax_c": 2.1,
+              "tmin_night_c": 0.3,
+              "precip_day_mm": 5.0,
+              "precip_night_mm": 8.2,
+              "snow_day_cm": 2.8,
+              "snow_night_cm": 1.4,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-14",
+              "tmax_c": 0.3,
+              "tmin_night_c": -2.2,
+              "precip_day_mm": 0.7,
+              "precip_night_mm": 0.3,
+              "snow_day_cm": 0.42,
+              "snow_night_cm": 0.21,
+              "snow_depth_next_07_cm": 3.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-15",
+              "tmax_c": -1.1,
+              "tmin_night_c": -4.1,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 3.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-16",
+              "tmax_c": -1.2,
+              "tmin_night_c": -5.7,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-17",
+              "tmax_c": -1.3,
+              "tmin_night_c": -4.5,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-18",
+              "tmax_c": 0.2,
+              "tmin_night_c": -2.1,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-19",
+              "tmax_c": 1.6,
+              "tmin_night_c": 0.2,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-20",
+              "tmax_c": 1.5,
+              "tmin_night_c": 0.8,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-21",
+              "tmax_c": 2.9,
+              "tmin_night_c": 0.0,
+              "precip_day_mm": 0.9,
+              "precip_night_mm": 0.3,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-22",
+              "tmax_c": 1.7,
+              "tmin_night_c": -0.5,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.9,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-23",
+              "tmax_c": 1.6,
+              "tmin_night_c": 0.4,
+              "precip_day_mm": 4.8,
+              "precip_night_mm": 3.0,
+              "snow_day_cm": 2.31,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-24",
+              "tmax_c": 3.7,
+              "tmin_night_c": 3.0,
+              "precip_day_mm": 7.5,
+              "precip_night_mm": 1.2,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            }
+          ]
+        }
+      ],
+      "complete_core_days": {
+        "Częstochowa": 14,
+        "Gliwice": 14
+      },
+      "members_expected": 1
+    },
+    {
+      "name": "ECMWF IFS",
+      "model_id": "ecmwf_ifs",
+      "status": "ok",
+      "source_url": "https://single-runs-api.open-meteo.com/v1/forecast",
+      "mode": "single_run",
+      "exact_run_utc": "2026-12-11T00:00:00+00:00",
+      "metadata_latest_run_before_utc": "2026-12-11T00:00:00+00:00",
+      "variables_requested": [
+        "temperature_2m",
+        "precipitation",
+        "snowfall",
+        "snow_depth",
+        "weather_code"
+      ],
+      "errors": [],
+      "cities": [
+        {
+          "name": "Częstochowa",
+          "requested_latitude": 50.81,
+          "requested_longitude": 19.12,
+          "grid_latitude": 50.861156,
+          "grid_longitude": 19.09091,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "tmax_c": 3.9,
+              "tmin_night_c": -2.9,
+              "precip_day_mm": 1.6,
+              "precip_night_mm": 1.1,
+              "snow_day_cm": 0.77,
+              "snow_night_cm": 0.77,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-12",
+              "tmax_c": -1.0,
+              "tmin_night_c": -3.9,
+              "precip_day_mm": 1.2,
+              "precip_night_mm": 1.6,
+              "snow_day_cm": 0.7,
+              "snow_night_cm": 1.19,
+              "snow_depth_next_07_cm": 3.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-13",
+              "tmax_c": 0.4,
+              "tmin_night_c": -1.0,
+              "precip_day_mm": 1.8,
+              "precip_night_mm": 3.2,
+              "snow_day_cm": 1.26,
+              "snow_night_cm": 1.68,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-14",
+              "tmax_c": -1.0,
+              "tmin_night_c": -8.2,
+              "precip_day_mm": 0.5,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.35,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-15",
+              "tmax_c": 1.6,
+              "tmin_night_c": 1.6,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.72,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-16",
+              "tmax_c": 5.0,
+              "tmin_night_c": 1.0,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-17",
+              "tmax_c": 4.3,
+              "tmin_night_c": 1.3,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-18",
+              "tmax_c": 5.8,
+              "tmin_night_c": 3.8,
+              "precip_day_mm": 0.18,
+              "precip_night_mm": 0.12,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-19",
+              "tmax_c": 8.8,
+              "tmin_night_c": 5.0,
+              "precip_day_mm": 0.42,
+              "precip_night_mm": 0.12,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-20",
+              "tmax_c": 6.6,
+              "tmin_night_c": 2.7,
+              "precip_day_mm": 0.18,
+              "precip_night_mm": 0.12,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-21",
+              "tmax_c": 7.2,
+              "tmin_night_c": 0.9,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-22",
+              "tmax_c": 2.2,
+              "tmin_night_c": -1.0,
+              "precip_day_mm": 0.72,
+              "precip_night_mm": 0.3,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.06,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-23",
+              "tmax_c": 1.6,
+              "tmin_night_c": -1.2,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-24",
+              "tmax_c": 4.1,
+              "tmin_night_c": 0.8,
+              "precip_day_mm": 0.42,
+              "precip_night_mm": 6.9,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 3.12,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "śnieg"
+            }
+          ]
+        },
+        {
+          "name": "Gliwice",
+          "requested_latitude": 50.29,
+          "requested_longitude": 18.67,
+          "grid_latitude": 50.298767,
+          "grid_longitude": 18.664324,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "tmax_c": 3.2,
+              "tmin_night_c": -1.6,
+              "precip_day_mm": 2.8,
+              "precip_night_mm": 3.2,
+              "snow_day_cm": 1.33,
+              "snow_night_cm": 2.24,
+              "snow_depth_next_07_cm": 4.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-12",
+              "tmax_c": -0.6,
+              "tmin_night_c": -3.2,
+              "precip_day_mm": 1.4,
+              "precip_night_mm": 2.0,
+              "snow_day_cm": 0.98,
+              "snow_night_cm": 1.4,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-13",
+              "tmax_c": 1.2,
+              "tmin_night_c": 0.4,
+              "precip_day_mm": 2.5,
+              "precip_night_mm": 2.9,
+              "snow_day_cm": 1.68,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-14",
+              "tmax_c": 0.4,
+              "tmin_night_c": -6.9,
+              "precip_day_mm": 0.7,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.49,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-15",
+              "tmax_c": 1.9,
+              "tmin_night_c": 1.9,
+              "precip_day_mm": 0.09,
+              "precip_night_mm": 0.57,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-16",
+              "tmax_c": 5.8,
+              "tmin_night_c": 1.8,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-17",
+              "tmax_c": 4.9,
+              "tmin_night_c": 1.6,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-18",
+              "tmax_c": 6.2,
+              "tmin_night_c": 4.6,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-19",
+              "tmax_c": 9.2,
+              "tmin_night_c": 5.1,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-20",
+              "tmax_c": 6.2,
+              "tmin_night_c": 1.9,
+              "precip_day_mm": 1.14,
+              "precip_night_mm": 0.84,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-21",
+              "tmax_c": 8.0,
+              "tmin_night_c": 0.5,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-22",
+              "tmax_c": 2.4,
+              "tmin_night_c": 0.4,
+              "precip_day_mm": 4.92,
+              "precip_night_mm": 0.84,
+              "snow_day_cm": 0.3,
+              "snow_night_cm": 0.24,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-23",
+              "tmax_c": 2.2,
+              "tmin_night_c": -0.8,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-24",
+              "tmax_c": 3.8,
+              "tmin_night_c": 1.8,
+              "precip_day_mm": 0.3,
+              "precip_night_mm": 7.02,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 1.38,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": null,
+              "precip_probability_max_night_pct": null,
+              "type_day": "deszcz/mżawka",
+              "type_night": "śnieg"
+            }
+          ]
+        }
+      ],
+      "complete_core_days": {
+        "Częstochowa": 14,
+        "Gliwice": 14
+      },
+      "members_expected": 1
+    },
+    {
+      "name": "GEFS",
+      "model_id": "gfs05",
+      "status": "ok",
+      "source_url": "https://ensemble-api.open-meteo.com/v1/ensemble",
+      "mode": "operational",
+      "exact_run_utc": null,
+      "metadata_latest_run_before_utc": "2026-12-11T00:00:00+00:00",
+      "variables_requested": [
+        "temperature_2m",
+        "precipitation",
+        "snowfall",
+        "snow_depth",
+        "weather_code"
+      ],
+      "errors": [],
+      "cities": [
+        {
+          "name": "Częstochowa",
+          "requested_latitude": 50.81,
+          "requested_longitude": 19.12,
+          "grid_latitude": 51.0,
+          "grid_longitude": 19.0,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 3.2,
+                "p50": 4.2,
+                "p90": 4.7
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.4,
+                "p50": -1.7,
+                "p90": -1.3
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.81,
+                "p50": 1.77,
+                "p90": 2.7
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.51,
+                "p50": 1.89,
+                "p90": 4.92
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.27,
+                "p50": 0.69,
+                "p90": 1.62
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.21,
+                "p50": 0.9,
+                "p90": 2.46
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-12",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.1,
+                "p50": -0.6,
+                "p90": 0.0
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.6,
+                "p50": -1.8,
+                "p90": -1.4
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.39,
+                "p50": 0.99,
+                "p90": 1.62
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 1.41,
+                "p50": 2.79,
+                "p90": 4.32
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.18,
+                "p50": 0.57,
+                "p90": 1.11
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.69,
+                "p50": 1.59,
+                "p90": 2.58
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 3.0,
+                "p50": 4.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-13",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.0,
+                "p90": 3.5
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.9,
+                "p50": -0.1,
+                "p90": 1.7
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.6,
+                "p50": 2.37,
+                "p90": 6.21
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 1.59,
+                "p50": 3.12,
+                "p90": 7.2
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.15,
+                "p50": 0.69,
+                "p90": 1.68
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.47
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 2.0,
+                "p50": 3.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-14",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.6,
+                "p50": 0.1,
+                "p90": 2.6
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -4.5,
+                "p50": -3.1,
+                "p90": -1.6
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.18,
+                "p50": 0.6,
+                "p90": 2.52
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.39,
+                "p90": 1.5
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.21,
+                "p90": 0.63
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.06,
+                "p90": 0.63
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 3.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 77.4,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-15",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.5,
+                "p50": 0.7,
+                "p90": 4.1
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -4.2,
+                "p50": -0.2,
+                "p90": 3.8
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.39,
+                "p90": 2.61
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 1.89
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.3
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.06
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 25.8,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-16",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -2.0,
+                "p50": 3.2,
+                "p90": 5.7
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -4.7,
+                "p50": 1.1,
+                "p90": 3.0
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.09,
+                "p90": 1.11
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.39
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 1.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 3.2,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-17",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.3,
+                "p50": 3.6,
+                "p90": 6.3
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -3.4,
+                "p50": 0.5,
+                "p90": 3.7
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.72
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.29
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 1.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 9.7,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-18",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -0.2,
+                "p50": 3.3,
+                "p90": 5.6
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.4,
+                "p50": -0.1,
+                "p90": 2.8
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.09,
+                "p90": 2.31
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.29
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 1.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 6.5,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-19",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.2,
+                "p50": 2.8,
+                "p90": 5.6
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.2,
+                "p50": 0.5,
+                "p90": 3.1
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.09,
+                "p90": 1.59
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.3,
+                "p90": 2.58
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.21
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.21
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 1.0,
+                "p90": 3.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 25.8,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-20",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.8,
+                "p50": 3.2,
+                "p90": 6.3
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -0.7,
+                "p50": 0.9,
+                "p90": 3.2
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.51,
+                "p90": 4.62
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.48,
+                "p90": 4.92
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.27
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.96
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.0,
+                "p90": 3.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 45.2,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-21",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 1.2,
+                "p50": 2.5,
+                "p90": 5.8
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -1.7,
+                "p50": 0.4,
+                "p90": 2.6
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.78,
+                "p90": 3.42
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.6
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 0.54
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.84
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.0,
+                "p90": 3.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 58.1,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-22",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.4,
+                "p50": 2.6,
+                "p90": 4.9
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.3,
+                "p50": 0.0,
+                "p90": 3.4
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.18,
+                "p50": 0.96,
+                "p90": 3.84
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.2,
+                "p90": 6.0
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.66
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.96
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 51.6,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-23",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 2.3,
+                "p90": 6.5
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -3.1,
+                "p50": -0.1,
+                "p90": 3.3
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.2,
+                "p90": 5.4
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.36,
+                "p90": 5.82
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.26
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.96
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 45.2,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-24",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.1,
+                "p50": 2.0,
+                "p90": 7.0
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -3.5,
+                "p50": -0.1,
+                "p90": 2.9
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.78,
+                "p90": 3.18
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.36,
+                "p90": 4.2
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.96
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.68
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 45.2,
+              "n_cold": 31,
+              "n_snow": 31
+            }
+          ]
+        },
+        {
+          "name": "Gliwice",
+          "requested_latitude": 50.29,
+          "requested_longitude": 18.67,
+          "grid_latitude": 50.5,
+          "grid_longitude": 18.5,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 2.8,
+                "p50": 4.2,
+                "p90": 4.5
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.7,
+                "p50": -1.8,
+                "p90": -1.1
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.81,
+                "p50": 2.22,
+                "p90": 3.99
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.99,
+                "p50": 2.79,
+                "p90": 4.59
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.15,
+                "p50": 1.2,
+                "p90": 2.49
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.42,
+                "p50": 1.38,
+                "p90": 2.37
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 3.0,
+                "p50": 5.0,
+                "p90": 8.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-12",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -0.6,
+                "p50": -0.3,
+                "p90": 0.4
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.6,
+                "p50": -1.9,
+                "p90": -1.3
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.57,
+                "p50": 0.99,
+                "p90": 1.8
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 1.47,
+                "p50": 3.51,
+                "p90": 5.31
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.3,
+                "p50": 0.57,
+                "p90": 1.14
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.39,
+                "p50": 1.71,
+                "p90": 3.18
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 4.0,
+                "p50": 7.0,
+                "p90": 10.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-13",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.7,
+                "p50": 1.6,
+                "p90": 3.3
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -1.8,
+                "p50": 0.3,
+                "p90": 2.5
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 1.59,
+                "p50": 3.6,
+                "p90": 7.29
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 1.98,
+                "p50": 3.81,
+                "p90": 6.51
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.12,
+                "p50": 1.14,
+                "p90": 2.58
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.27,
+                "p90": 0.93
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 3.0,
+                "p50": 5.0,
+                "p90": 8.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-14",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -0.7,
+                "p50": 1.3,
+                "p90": 3.0
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -4.3,
+                "p50": -2.9,
+                "p90": -1.0
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.21,
+                "p50": 0.72,
+                "p90": 2.19
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.51,
+                "p90": 2.1
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.15,
+                "p90": 0.96
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.06,
+                "p90": 0.75
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 3.0,
+                "p50": 6.0,
+                "p90": 8.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 74.2,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-15",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.3,
+                "p50": 1.2,
+                "p90": 3.6
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -4.0,
+                "p50": 0.7,
+                "p90": 3.4
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.3,
+                "p90": 3.69
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.09,
+                "p90": 1.8
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.21
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 2.0,
+                "p50": 4.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 32.3,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-16",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -1.3,
+                "p50": 3.3,
+                "p90": 5.8
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -4.7,
+                "p50": 1.4,
+                "p90": 3.3
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.48
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.3
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 3.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 3.2,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-17",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -0.9,
+                "p50": 3.7,
+                "p90": 6.5
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.8,
+                "p50": 1.0,
+                "p90": 4.0
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.69
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.59
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 3.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 9.7,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-18",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -0.2,
+                "p50": 3.2,
+                "p90": 5.9
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -2.2,
+                "p50": 0.0,
+                "p90": 2.9
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.11
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.71
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 9.7,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-19",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.2,
+                "p50": 3.3,
+                "p90": 5.7
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -1.9,
+                "p50": 0.6,
+                "p90": 3.8
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.32
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.09,
+                "p90": 2.1
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.21
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.06
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 19.4,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-20",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.9,
+                "p50": 3.7,
+                "p90": 6.5
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -0.7,
+                "p50": 0.7,
+                "p90": 3.6
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.39,
+                "p90": 4.38
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.87
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.27
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.84
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 41.9,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-21",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 1.7,
+                "p50": 3.2,
+                "p90": 6.0
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -1.3,
+                "p50": 0.6,
+                "p90": 2.7
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.42
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.2,
+                "p90": 3.6
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.72
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.54
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 48.4,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-22",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.5,
+                "p50": 3.0,
+                "p90": 6.2
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -1.8,
+                "p50": 0.4,
+                "p90": 4.2
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.18,
+                "p50": 0.96,
+                "p90": 3.78
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 8.4
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.54
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.6
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 1.0,
+                "p50": 2.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 54.8,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-23",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": 0.3,
+                "p50": 3.4,
+                "p90": 7.1
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -3.4,
+                "p50": 0.1,
+                "p90": 4.5
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 1.02,
+                "p90": 4.8
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 5.4
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.84
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.68
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 2.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 38.7,
+              "n_cold": 31,
+              "n_snow": 31
+            },
+            {
+              "date": "2026-12-24",
+              "members_expected": 31,
+              "members_received": 31,
+              "tmax_c": {
+                "n": 31,
+                "p10": -0.8,
+                "p50": 3.0,
+                "p90": 7.3
+              },
+              "tmin_night_c": {
+                "n": 31,
+                "p10": -3.4,
+                "p50": 0.0,
+                "p90": 3.0
+              },
+              "precip_day_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.96,
+                "p90": 3.6
+              },
+              "precip_night_mm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.84
+              },
+              "snow_day_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.72
+              },
+              "snow_night_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.5
+              },
+              "snow_depth_next_07_cm": {
+                "n": 31,
+                "p10": 0.0,
+                "p50": 2.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 45.2,
+              "n_cold": 31,
+              "n_snow": 31
+            }
+          ]
+        }
+      ],
+      "complete_core_days": {
+        "Częstochowa": 14,
+        "Gliwice": 14
+      },
+      "members_expected": 31
+    },
+    {
+      "name": "ECMWF ENS",
+      "model_id": "ecmwf_ifs025",
+      "status": "ok",
+      "source_url": "https://ensemble-api.open-meteo.com/v1/ensemble",
+      "mode": "operational",
+      "exact_run_utc": null,
+      "metadata_latest_run_before_utc": "2026-12-10T18:00:00+00:00",
+      "variables_requested": [
+        "temperature_2m",
+        "precipitation",
+        "snowfall",
+        "snow_depth",
+        "weather_code"
+      ],
+      "errors": [],
+      "cities": [
+        {
+          "name": "Częstochowa",
+          "requested_latitude": 50.81,
+          "requested_longitude": 19.12,
+          "grid_latitude": 50.75,
+          "grid_longitude": 19.0,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.7,
+                "p50": 3.3,
+                "p90": 3.8
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -3.4,
+                "p50": -2.4,
+                "p90": -1.7
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 1.17,
+                "p50": 1.89,
+                "p90": 3.21
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.78,
+                "p50": 1.47,
+                "p90": 2.4
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.6,
+                "p50": 0.99,
+                "p90": 1.53
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.54,
+                "p50": 1.05,
+                "p90": 1.68
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 2.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-12",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -1.3,
+                "p50": -1.0,
+                "p90": -0.7
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -5.0,
+                "p50": -3.9,
+                "p90": -2.5
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.42,
+                "p50": 0.72,
+                "p90": 1.62
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.51,
+                "p50": 1.62,
+                "p90": 2.79
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.33,
+                "p50": 0.54,
+                "p90": 1.23
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.27,
+                "p50": 1.2,
+                "p90": 1.89
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 4.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-13",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -1.2,
+                "p50": 0.3,
+                "p90": 0.8
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -5.6,
+                "p50": -0.9,
+                "p90": 0.3
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.21,
+                "p50": 1.41,
+                "p90": 2.7
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 1.5,
+                "p50": 3.51,
+                "p90": 6.9
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.12,
+                "p50": 1.02,
+                "p90": 1.98
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.33,
+                "p50": 1.8,
+                "p90": 3.39
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 4.0,
+                "p50": 5.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 98.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-14",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -2.1,
+                "p50": -0.5,
+                "p90": 1.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -7.6,
+                "p50": -5.4,
+                "p90": -1.9
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.42,
+                "p90": 2.19
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.21,
+                "p90": 1.5
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.21,
+                "p90": 0.9
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.27
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 4.0,
+                "p50": 4.0,
+                "p90": 8.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 78.4,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-15",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -1.6,
+                "p50": 1.5,
+                "p90": 3.8
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -5.5,
+                "p50": 1.5,
+                "p90": 3.2
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.21,
+                "p90": 3.96
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 1.02,
+                "p90": 3.39
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.27
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 2.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 19.6,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-16",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.4,
+                "p50": 3.9,
+                "p90": 6.6
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -3.7,
+                "p50": 0.5,
+                "p90": 1.7
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.21,
+                "p90": 1.02
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.6
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 0.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-17",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 1.2,
+                "p50": 3.8,
+                "p90": 6.0
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -1.9,
+                "p50": 0.8,
+                "p90": 2.7
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.62
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 3.6
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 11.8,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-18",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.6,
+                "p50": 4.8,
+                "p90": 7.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": 0.2,
+                "p50": 2.5,
+                "p90": 5.4
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 6.0
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.42
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 15.7,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-19",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 3.1,
+                "p50": 7.0,
+                "p90": 9.6
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -0.7,
+                "p50": 2.2,
+                "p90": 5.0
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.6
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.4
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.3
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.3
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 21.6,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-20",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 5.5,
+                "p90": 8.1
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -1.2,
+                "p50": 0.8,
+                "p90": 2.8
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 2.82
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 3.6
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.12
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.42
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 29.4,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-21",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 1.6,
+                "p50": 3.4,
+                "p90": 7.8
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -2.1,
+                "p50": 0.1,
+                "p90": 3.3
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.58
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.4
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.14
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.72
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 51.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-22",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 0.4,
+                "p50": 2.4,
+                "p90": 7.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -2.1,
+                "p50": -0.1,
+                "p90": 2.2
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 4.44
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 1.02,
+                "p90": 4.44
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.02
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.26
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 62.7,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-23",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -0.3,
+                "p50": 1.9,
+                "p90": 5.2
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -2.8,
+                "p50": -0.6,
+                "p90": 1.0
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.4
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 4.38
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.44
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.8
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 66.7,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-24",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -0.7,
+                "p50": 1.4,
+                "p90": 4.3
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -4.7,
+                "p50": -0.8,
+                "p90": 1.2
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.58
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 4.38
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.44
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.26
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 2.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 72.5,
+              "n_cold": 51,
+              "n_snow": 51
+            }
+          ]
+        },
+        {
+          "name": "Gliwice",
+          "requested_latitude": 50.29,
+          "requested_longitude": 18.67,
+          "grid_latitude": 50.25,
+          "grid_longitude": 18.75,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.8,
+                "p50": 3.3,
+                "p90": 3.8
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -2.7,
+                "p50": -2.0,
+                "p90": -1.0
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 1.38,
+                "p50": 2.07,
+                "p90": 3.3
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.78,
+                "p50": 1.62,
+                "p90": 2.7
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.27,
+                "p50": 0.69,
+                "p90": 1.5
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.63,
+                "p50": 1.11,
+                "p90": 1.89
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 2.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-12",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -1.0,
+                "p50": -0.7,
+                "p90": -0.2
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -3.9,
+                "p50": -2.6,
+                "p90": -1.7
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.3,
+                "p50": 0.93,
+                "p90": 1.89
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 1.02,
+                "p50": 1.71,
+                "p90": 2.52
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.27,
+                "p50": 0.63,
+                "p90": 1.35
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.75,
+                "p50": 1.23,
+                "p90": 1.74
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 4.0,
+                "p90": 5.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 100.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-13",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 0.3,
+                "p50": 0.9,
+                "p90": 1.6
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -0.9,
+                "p50": 0.4,
+                "p90": 0.9
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.42,
+                "p50": 1.71,
+                "p90": 2.91
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 1.74,
+                "p50": 4.2,
+                "p90": 6.81
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.18,
+                "p50": 1.14,
+                "p90": 1.98
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.12,
+                "p50": 1.05,
+                "p90": 3.51
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 4.0,
+                "p90": 7.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 98.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-14",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -0.9,
+                "p50": 0.8,
+                "p90": 2.1
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -6.5,
+                "p50": -3.8,
+                "p90": -1.3
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.72,
+                "p90": 3.81
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.09,
+                "p90": 1.2
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.27,
+                "p90": 1.05
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.24
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 2.0,
+                "p50": 4.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 74.5,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-15",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -1.4,
+                "p50": 1.8,
+                "p90": 3.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -5.3,
+                "p50": 1.5,
+                "p90": 3.2
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.51,
+                "p90": 3.6
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.72,
+                "p90": 2.88
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.21
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 2.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 13.7,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-16",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.6,
+                "p50": 4.8,
+                "p90": 7.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -4.4,
+                "p50": 1.0,
+                "p90": 2.4
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.72
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.42
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 0.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-17",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 1.7,
+                "p50": 3.9,
+                "p90": 6.1
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -1.7,
+                "p50": 1.3,
+                "p90": 3.4
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.38
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 3.6
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 4.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 9.8,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-18",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 3.4,
+                "p50": 5.3,
+                "p90": 7.9
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": 0.6,
+                "p50": 3.1,
+                "p90": 5.9
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 2.58
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.42
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 5.9,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-19",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 3.0,
+                "p50": 7.8,
+                "p90": 9.7
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -0.2,
+                "p50": 2.7,
+                "p90": 5.5
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.64
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 1.8
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.12
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.12
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 23.5,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-20",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 2.7,
+                "p50": 5.3,
+                "p90": 8.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -0.9,
+                "p50": 1.3,
+                "p90": 3.3
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 1.98
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.18,
+                "p90": 3.6
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.12
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.54
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 31.4,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-21",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 1.7,
+                "p50": 4.2,
+                "p90": 7.5
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -1.8,
+                "p50": 0.3,
+                "p90": 3.9
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.82
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.0
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.84
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.96
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 2.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 51.0,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-22",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 0.5,
+                "p50": 2.8,
+                "p90": 7.4
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -1.8,
+                "p50": 0.2,
+                "p90": 2.8
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 4.98
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 1.2,
+                "p90": 5.04
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 0.84
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.5
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 64.7,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-23",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": 0.3,
+                "p50": 2.2,
+                "p90": 6.2
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -3.1,
+                "p50": -0.2,
+                "p90": 1.2
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 2.04
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 5.4
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.08
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.12,
+                "p90": 1.86
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 70.6,
+              "n_cold": 51,
+              "n_snow": 51
+            },
+            {
+              "date": "2026-12-24",
+              "members_expected": 51,
+              "members_received": 51,
+              "tmax_c": {
+                "n": 51,
+                "p10": -0.4,
+                "p50": 1.9,
+                "p90": 5.0
+              },
+              "tmin_night_c": {
+                "n": 51,
+                "p10": -4.2,
+                "p50": -0.6,
+                "p90": 1.7
+              },
+              "precip_day_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 3.0
+              },
+              "precip_night_mm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.6,
+                "p90": 4.98
+              },
+              "snow_day_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.0,
+                "p90": 1.14
+              },
+              "snow_night_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 0.24,
+                "p90": 1.26
+              },
+              "snow_depth_next_07_cm": {
+                "n": 51,
+                "p10": 0.0,
+                "p50": 2.0,
+                "p90": 6.0
+              },
+              "p_tmin_below_minus10_pct": 0.0,
+              "p_snow_at_least_0_1cm_pct": 66.7,
+              "n_cold": 51,
+              "n_snow": 51
+            }
+          ]
+        }
+      ],
+      "complete_core_days": {
+        "Częstochowa": 14,
+        "Gliwice": 14
+      },
+      "members_expected": 51
+    },
+    {
+      "name": "Ogólna",
+      "model_id": "best_match",
+      "status": "ok",
+      "source_url": "https://api.open-meteo.com/v1/forecast",
+      "mode": "best_match",
+      "exact_run_utc": null,
+      "metadata_latest_run_before_utc": null,
+      "variables_requested": [
+        "temperature_2m",
+        "precipitation",
+        "snowfall",
+        "snow_depth",
+        "weather_code",
+        "precipitation_probability"
+      ],
+      "errors": [],
+      "cities": [
+        {
+          "name": "Częstochowa",
+          "requested_latitude": 50.81,
+          "requested_longitude": 19.12,
+          "grid_latitude": 50.800873,
+          "grid_longitude": 19.126526,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "tmax_c": 5.0,
+              "tmin_night_c": -0.5,
+              "precip_day_mm": 2.7,
+              "precip_night_mm": 1.2,
+              "snow_day_cm": 0.98,
+              "snow_night_cm": 0.49,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": 100,
+              "precip_probability_max_night_pct": 88,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-12",
+              "tmax_c": 0.2,
+              "tmin_night_c": -2.4,
+              "precip_day_mm": 1.1,
+              "precip_night_mm": 1.2,
+              "snow_day_cm": 0.56,
+              "snow_night_cm": 0.49,
+              "snow_depth_next_07_cm": 3.0,
+              "precip_probability_max_day_pct": 75,
+              "precip_probability_max_night_pct": 75,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-13",
+              "tmax_c": 0.4,
+              "tmin_night_c": -1.0,
+              "precip_day_mm": 1.78,
+              "precip_night_mm": 3.2,
+              "snow_day_cm": 1.24,
+              "snow_night_cm": 1.68,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": 80,
+              "precip_probability_max_night_pct": 90,
+              "type_day": "śnieg",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-14",
+              "tmax_c": -1.0,
+              "tmin_night_c": -8.2,
+              "precip_day_mm": 0.5,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.35,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": 57,
+              "precip_probability_max_night_pct": 22,
+              "type_day": "śnieg",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-15",
+              "tmax_c": 1.6,
+              "tmin_night_c": 1.6,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.9,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": 35,
+              "precip_probability_max_night_pct": 49,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-16",
+              "tmax_c": 5.0,
+              "tmin_night_c": 1.1,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 28,
+              "precip_probability_max_night_pct": 6,
+              "type_day": "deszcz/mżawka",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-17",
+              "tmax_c": 4.3,
+              "tmin_night_c": 1.3,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 16,
+              "precip_probability_max_night_pct": 24,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-18",
+              "tmax_c": 5.8,
+              "tmin_night_c": 3.8,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 31,
+              "precip_probability_max_night_pct": 32,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-19",
+              "tmax_c": 8.8,
+              "tmin_night_c": 5.0,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 28,
+              "precip_probability_max_night_pct": 22,
+              "type_day": "deszcz/mżawka",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-20",
+              "tmax_c": 6.6,
+              "tmin_night_c": 2.7,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 14,
+              "precip_probability_max_night_pct": 24,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-21",
+              "tmax_c": 7.2,
+              "tmin_night_c": 0.9,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 24,
+              "precip_probability_max_night_pct": 22,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-22",
+              "tmax_c": 2.2,
+              "tmin_night_c": -1.0,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.6,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 33,
+              "precip_probability_max_night_pct": 41,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-23",
+              "tmax_c": 1.6,
+              "tmin_night_c": -1.2,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 29,
+              "precip_probability_max_night_pct": 25,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-24",
+              "tmax_c": 4.1,
+              "tmin_night_c": 0.9,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 7.2,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 3.36,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": 24,
+              "precip_probability_max_night_pct": 25,
+              "type_day": "deszcz/mżawka",
+              "type_night": "śnieg"
+            }
+          ]
+        },
+        {
+          "name": "Gliwice",
+          "requested_latitude": 50.29,
+          "requested_longitude": 18.67,
+          "grid_latitude": 50.28162,
+          "grid_longitude": 18.6779,
+          "rows": [
+            {
+              "date": "2026-12-11",
+              "tmax_c": 4.8,
+              "tmin_night_c": -0.8,
+              "precip_day_mm": 1.2,
+              "precip_night_mm": 2.4,
+              "snow_day_cm": 0.07,
+              "snow_night_cm": 1.47,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": 100,
+              "precip_probability_max_night_pct": 80,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-12",
+              "tmax_c": -0.2,
+              "tmin_night_c": -1.6,
+              "precip_day_mm": 0.3,
+              "precip_night_mm": 3.41,
+              "snow_day_cm": 0.21,
+              "snow_night_cm": 2.38,
+              "snow_depth_next_07_cm": 6.0,
+              "precip_probability_max_day_pct": 25,
+              "precip_probability_max_night_pct": 88,
+              "type_day": "śnieg",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-13",
+              "tmax_c": 1.0,
+              "tmin_night_c": 0.2,
+              "precip_day_mm": 4.6,
+              "precip_night_mm": 6.6,
+              "snow_day_cm": 2.31,
+              "snow_night_cm": 0.42,
+              "snow_depth_next_07_cm": 5.0,
+              "precip_probability_max_day_pct": 95,
+              "precip_probability_max_night_pct": 97,
+              "type_day": "śnieg",
+              "type_night": "śnieg+deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-14",
+              "tmax_c": 0.2,
+              "tmin_night_c": -2.3,
+              "precip_day_mm": 0.6,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.42,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 4.0,
+              "precip_probability_max_day_pct": 86,
+              "precip_probability_max_night_pct": 19,
+              "type_day": "śnieg",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-15",
+              "tmax_c": 2.6,
+              "tmin_night_c": 2.6,
+              "precip_day_mm": 1.5,
+              "precip_night_mm": 1.5,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 2.0,
+              "precip_probability_max_day_pct": 50,
+              "precip_probability_max_night_pct": 55,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-16",
+              "tmax_c": 6.6,
+              "tmin_night_c": 3.7,
+              "precip_day_mm": 0.3,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": 31,
+              "precip_probability_max_night_pct": 14,
+              "type_day": "opad – typ niepotwierdzony",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-17",
+              "tmax_c": 6.1,
+              "tmin_night_c": 1.7,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": 23,
+              "precip_probability_max_night_pct": 25,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-18",
+              "tmax_c": 6.2,
+              "tmin_night_c": 4.6,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 31,
+              "precip_probability_max_night_pct": 32,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-19",
+              "tmax_c": 9.2,
+              "tmin_night_c": 5.2,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 18,
+              "precip_probability_max_night_pct": 21,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-20",
+              "tmax_c": 6.2,
+              "tmin_night_c": 1.9,
+              "precip_day_mm": 1.2,
+              "precip_night_mm": 1.2,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 20,
+              "precip_probability_max_night_pct": 29,
+              "type_day": "deszcz/mżawka",
+              "type_night": "deszcz/mżawka"
+            },
+            {
+              "date": "2026-12-21",
+              "tmax_c": 8.0,
+              "tmin_night_c": 0.6,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 29,
+              "precip_probability_max_night_pct": 27,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-22",
+              "tmax_c": 2.4,
+              "tmin_night_c": 0.4,
+              "precip_day_mm": 5.4,
+              "precip_night_mm": 0.6,
+              "snow_day_cm": 0.42,
+              "snow_night_cm": 0.42,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 33,
+              "precip_probability_max_night_pct": 45,
+              "type_day": "śnieg+deszcz/mżawka",
+              "type_night": "śnieg"
+            },
+            {
+              "date": "2026-12-23",
+              "tmax_c": 2.2,
+              "tmin_night_c": -0.8,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 0.0,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 0.0,
+              "snow_depth_next_07_cm": 0.0,
+              "precip_probability_max_day_pct": 29,
+              "precip_probability_max_night_pct": 31,
+              "type_day": "brak",
+              "type_night": "brak"
+            },
+            {
+              "date": "2026-12-24",
+              "tmax_c": 3.8,
+              "tmin_night_c": 1.8,
+              "precip_day_mm": 0.0,
+              "precip_night_mm": 7.2,
+              "snow_day_cm": 0.0,
+              "snow_night_cm": 1.26,
+              "snow_depth_next_07_cm": 1.0,
+              "precip_probability_max_day_pct": 36,
+              "precip_probability_max_night_pct": 31,
+              "type_day": "brak",
+              "type_night": "śnieg"
+            }
+          ]
+        }
+      ],
+      "complete_core_days": {
+        "Częstochowa": 14,
+        "Gliwice": 14
+      },
+      "members_expected": 1
+    }
+  ]
+}
