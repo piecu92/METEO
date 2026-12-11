@@ -25,7 +25,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Test aggregation
         run: python3 collector.py --self-test
       - name: Fetch forecasts and build reports
