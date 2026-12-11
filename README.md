@@ -21,6 +21,8 @@ Dane NOAA i ECMWF za pośrednictwem [Open-Meteo](https://open-meteo.com/). [Waru
 
 ## Interaktywny raport HTML
 
+**[Otwórz aktualny raport online](https://piecu92.github.io/METEO/)** — publiczna strona z wykresami, bez logowania. Jest publikowana automatycznie po każdym udanym pobraniu prognoz.
+
 `METEO-Slask.html` jest generowany automatycznie po każdym pobraniu. Pobierz go
 z repozytorium lub z sekcji Artifacts ostatniego przebiegu Actions i otwórz
 w przeglądarce. Nie wymaga połączenia z internetem po pobraniu. Możesz zmienić
