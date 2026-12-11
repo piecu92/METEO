@@ -129,17 +129,15 @@ def aggregate_ensemble(rows, expected):
     result['n_cold']=len(cold); result['n_snow']=len(snow)
     return result
 
-def request_data(url, model, day, run=None):
+def request_data(url, model, run=None):
     params = {
         'latitude': ','.join(str(city[1]) for city in CITIES),
         'longitude': ','.join(str(city[2]) for city in CITIES),
         'models': model, 'timezone': 'Europe/Warsaw', 'timeformat': 'unixtime',
     }
+    params['forecast_days'] = REPORT_DAYS + 1
     if run:
-        params.update(run=run, start_date=day.isoformat(),
-                      end_date=(day+timedelta(days=REPORT_DAYS)).isoformat())
-    else:
-        params['forecast_days'] = REPORT_DAYS + 1
+        params['run'] = run
     variable_sets = [BASE+EXTRA, BASE+['weather_code'], BASE, BASE[:2]]
     if model == 'best_match':
         variable_sets = [BASE+EXTRA+['precipitation_probability'], *variable_sets]
@@ -207,7 +205,7 @@ def collect_model(spec, day):
         if timedelta(0) <= now()-cycle <= timedelta(hours=24):
             archive_model = 'gfs025' if label == 'GFS' else model
             try:
-                trial, variables = request_data(SINGLE, archive_model, day, cycle.strftime('%Y-%m-%dT%H:%M'))
+                trial, variables = request_data(SINGLE, archive_model, cycle.strftime('%Y-%m-%dT%H:%M'))
                 candidate = build_cities(trial,day,False,1)
                 if min(complete_rows(candidate,1).values()) != REPORT_DAYS:
                     raise ValueError('Brak całego zakresu temperatury i opadów w pojedynczym przebiegu')
@@ -217,7 +215,7 @@ def collect_model(spec, day):
                 errors.append(f'single_run {iso(cycle)}: {err}')
     if cities is None:
         try:
-            payload, variables = request_data(source,model,day)
+            payload, variables = request_data(source,model)
             cities = build_cities(payload,day,ensemble,expected)
         except (RuntimeError, ValueError, KeyError) as err:
             return {'name':label,'model_id':model,'status':'error','errors':errors+[str(err)],'cities':[]}
@@ -245,7 +243,7 @@ def render(report):
             out.extend(['| Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | '+('P(Tmin<-10) % | P(śnieg>=0,1 cm) %' if ens else 'Typ dzień | Typ noc')+' |','|---|'+'---|'*9])
             keys=['date','tmax_c','tmin_night_c','precip_day_mm','precip_night_mm','snow_day_cm','snow_night_cm','snow_depth_next_07_cm']+(['p_tmin_below_minus10_pct','p_snow_at_least_0_1cm_pct'] if ens else ['type_day','type_night'])
             if m['name'] == 'Ogólna':
-                out[-2] = out[-2].rstrip() + ' Maks. godz. szansa dzień % | Maks. godz. szansa noc % |'
+                out[-2] += ' Maks. godz. szansa dzień % | Maks. godz. szansa noc % |'
                 out[-1] += '---|---|'
                 keys += ['precip_probability_max_day_pct','precip_probability_max_night_pct']
             for r in city['rows']:out.append('| '+' | '.join(f(r.get(k)) for k in keys)+' |')
@@ -303,8 +301,22 @@ def main():
     if all(m['status']=='error' for m in models):
         print('Brak odpowiedzi zawierających dane. Poprzedni raport pozostaje dostępny.',file=sys.stderr)
         return 1
+    previous = p/'latest.json'
+    if previous.exists():
+        try:
+            last = json.loads(previous.read_text(encoding='utf-8'))
+            if last.get('start_date','') < report['start_date'] and last.get('schema_version') == 2:
+                save(p/'previous.md',render(last))
+        except (ValueError, KeyError, TypeError) as err:
+            print(f'Nie można odczytać poprzedniego raportu: {err}',file=sys.stderr)
     save(p/'latest.json',json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
     save(p/'latest.md',render(report))
+    for city_index, filename in enumerate(('czestochowa.md','gliwice.md')):
+        subset = {**report, 'models': [
+            {**model, 'cities':model.get('cities',[])[city_index:city_index+1]}
+            for model in models
+        ]}
+        save(p/filename,render(subset))
     return 0
 
 if __name__=='__main__':
