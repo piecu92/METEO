@@ -1,6 +1,6 @@
 # Monitoring zimy na Śląsku
 
-GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) i Gliwic (50,29°N, 18,67°E). Harmonogram działa codziennie o 06:17, 12:17 i 18:17 czasu polskiego. Przebieg można też uruchomić przez Actions → Monitoring zimy na Śląsku → Run workflow.
+GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) oraz Gliwic (50,29°N, 18,67°E) i Mstowa (50,8320°N, 19,2895°E). Harmonogram działa codziennie o 06:17, 12:17 i 18:17 czasu polskiego. Przebieg można też uruchomić przez Actions → Monitoring zimy na Śląsku → Run workflow.
 
 - `latest.md` i `latest.json` zawierają ostatnią migawkę.
 - `czestochowa.md` i `gliwice.md` zawierają pełne tabele dla danego miasta.
@@ -8,7 +8,7 @@ GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) i
 
 Każda prognoza obejmuje 14 dat i noc po ostatniej dacie. Dzień trwa od 07:00 do 19:00, noc od 19:00 do 07:00 następnego dnia (Europe/Warsaw). Maksimum i minimum uwzględniają obie granice czasowe. Sumy opadów używają wartości za godziny kończące się po początku okresu, aż do końca włącznie. Przy zmianie czasu noc ma 11 albo 13 godzin. Braki to kreska lub null. Szansa w prognozie ogólnej to maksimum godzinowych prawdopodobieństw w danym oknie.
 
-Jawne modele to NOAA GFS (operacyjnie `ncep_gfs_global`), ECMWF IFS 9 km, GEFS 0,5° (31 członków) i ECMWF ENS 0,25° (51 członków). Dokładny cykl podajemy tylko po zweryfikowaniu odpowiedzi Single Runs. Prognoza ogólna pochodzi z Open-Meteo Best Match. Status kompletności dotyczy temperatury i opadów, a dostępność śniegu, jego pokrywy i rodzaju opadu widać osobno. Jeśli wszystkie źródła zawodzą, workflow zgłasza błąd i zachowuje ostatnie pliki z ich pierwotną datą.
+Jawne modele to DWD ICON-EU (krótki termin), NOAA GFS (operacyjnie `ncep_gfs_global`), ECMWF IFS 9 km, GEFS 0,5° (31 członków) i ECMWF ENS 0,25° (51 członków). Dokładny cykl podajemy tylko po zweryfikowaniu odpowiedzi Single Runs. Prognoza ogólna pochodzi z Open-Meteo Best Match. Status kompletności dotyczy temperatury i opadów, a dostępność śniegu, jego pokrywy i rodzaju opadu widać osobno. Jeśli wszystkie źródła zawodzą, workflow zgłasza błąd i zachowuje ostatnie pliki z ich pierwotną datą.
 
 Do uruchomienia lokalnego wystarczy Python 3.10+ (na Windows może być potrzebne `tzdata`).
 
@@ -35,3 +35,30 @@ opadu w zespole.
 ```sh
 python3 dashboard.py
 ```
+
+
+## METEO 2 – IMGW i porównanie modeli
+
+Miejscowości: Częstochowa (TERYT 2464), Gliwice (2466) i Mstów (2404,
+powiat częstochowski, współrzędne centrum miejscowości). ICON-EU (DWD)
+ma krótszy horyzont od modeli globalnych; nie ekstrapolujemy braków.
+Na wykresach liniowych wiązek pokazujemy obszar P10–P90.
+
+Prognozy modeli są pobierane 3 razy dziennie zgodnie z dotychczasowym
+harmonogramem. Ostrzeżenia meteorologiczne IMGW, radar SRI i pomiary SYNOP
+są aktualizowane co godzinę (:17) wraz ze stroną. Ostrzeżenia obejmują
+aktywne i przyszłe komunikaty dopasowane według TERYT. Dane starsze niż
+100 minut lub niedostępny endpoint nie są potwierdzeniem braku zagrożeń.
+Aktualne ostrzeżenia i radar: https://meteo.imgw.pl/.
+
+Ranking D+1 zapisuje pierwszą dostępną migawkę każdego dnia i porównuje
+maksima/minima z kompletnymi godzinowymi pomiarami stacji SYNOP,
+na tych samych dniach dla wszystkich modeli. MAE i bias są podawane
+po co najmniej 7 kompletnych dniach; okno historii 90 dni.
+Stacja Częstochowa jest używana dla Częstochowy i zastępczo dla Mstowa,
+a Katowice jako zastępcza dla Gliwic. To porównanie z próbkami stacji,
+nie pomiar dokładnie w punkcie siatki. Na razie oceniamy temperaturę
+oraz wiatr; okresy sum opadów i pomiary porywów wymagają dodatkowych danych.
+
+Źródło danych pomiarowych i ostrzeżeń: IMGW-PIB,
+https://danepubliczne.imgw.pl/pl/apiinfo. Radar: IMGW-PIB (SRI).

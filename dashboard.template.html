@@ -42,12 +42,27 @@ a{color:var(--green)}
 @media(max-width:770px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.charts{grid-template-columns:minmax(0,1fr)}main{padding-top:14px}}
 @media print{body{background:white}main{padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header .overline,header p{color:var(--ink)}.card{break-inside:avoid}.table-card{break-before:page}.table-scroll{overflow:visible}table{min-width:0;font-size:7pt}th,td{padding:3px}.toolbar{display:none}}
+
+.alert-panel{border:1px solid #dce4e4;background:white;border-radius:14px;padding:16px;margin:12px 0}
+.alert-panel.danger{background:#fff0f0;border:2px solid #c5222e;color:#861522}
+.alert-panel.unknown{background:#fff6e3;border-color:#c59138;color:#694908}
+.alert-panel.good{background:#ecf7ee;border-color:#a2cfaa;color:#265a38}
+.alert-item{padding:10px 0;border-top:1px solid #e6acae;margin-top:8px}
+.alert-panel a{font-weight:650;color:inherit}
+.radar-grid{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.radar-grid img{display:block;width:100%;max-height:430px;object-fit:contain;background:#e6eeed;border-radius:10px;border:1px solid #cbd9d7}
+.section-title{margin:28px 0 6px;font-size:1.35rem}
+.rank-table{min-width:0;text-align:right;margin-top:9px}
+.rank-table th:first-child{position:static}
+.link-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.link-buttons a{display:inline-block;padding:8px 11px;background:#e2eeeb;border-radius:8px;font-weight:650;text-decoration:none}
+@media(max-width:640px){.radar-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<p class="overline">MONITORING ZIMY · CZĘSTOCHOWA I GLIWICE</p>
+<p class="overline">MONITORING ZIMY · CZĘSTOCHOWA · GLIWICE · MSTÓW</p>
 <h1>METEO Śląsk</h1>
 <p id="report-date">Prognoza na 14 dni</p>
 </header>
@@ -55,9 +70,20 @@ a{color:var(--green)}
 <label>Miasto<select id="city"></select></label>
 <label>Model<select id="model"></select></label>
 </div>
+<section id="warnings" class="alert-panel" role="status" aria-live="polite"></section>
 <p id="source-status" aria-live="polite"></p>
 <section class="summary" id="summary" aria-label="Podsumowanie"></section>
 <section class="charts" id="charts" aria-label="Wykresy prognozy"></section>
+<h2 class="section-title">Porównanie modeli</h2>
+<p class="note">Wiązki GEFS oraz ECMWF ENS pokazują medianę (P50); cieniowanie to zakres P10–P90, nie gwarancja wartości.</p>
+<section class="charts" id="compare"></section>
+<h2 class="section-title">Radar i pomiary IMGW</h2>
+<section class="card">
+<div class="link-buttons"><a href="https://meteo.imgw.pl/dyn/" target="_blank" rel="noopener">Radar na żywo · IMGW</a><a href="https://meteo.imgw.pl/" target="_blank" rel="noopener">Portal i ostrzeżenia IMGW</a><a href="https://www.rainviewer.com/pl/radars/poland.html" target="_blank" rel="noopener">Radar pogodowy · RainViewer</a></div>
+<div class="radar-grid"><div id="radar"></div><div id="observations"></div></div>
+</section>
+<h2 class="section-title">Sprawdzalność modeli</h2>
+<section class="card" id="verification"></section>
 <section class="table-card">
 <h2>Dane dzień po dniu</h2>
 <p class="note" id="table-note"></p>
@@ -65,7 +91,7 @@ a{color:var(--green)}
 <table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
 </div>
 </section>
-<footer>Dane: <a href="https://open-meteo.com/">Open-Meteo</a> (NOAA i ECMWF). Czas Europe/Warsaw. Dzień 07–19, noc 19–07 następnego dnia. Opad w mm obejmuje wodny równoważnik śniegu; cm śniegu są osobną miarą. Wiatr na wysokości 10 m. Prognoza jest migawką z podanego czasu.</footer>
+<footer>Dane: <a href="https://open-meteo.com/">Open-Meteo</a> (NOAA, ECMWF i DWD); ostrzeżenia, radar i pomiary: IMGW-PIB. Czas Europe/Warsaw. Dzień 07–19, noc 19–07 następnego dnia. Opad w mm obejmuje wodny równoważnik śniegu; cm śniegu są osobną miarą. Wiatr na wysokości 10 m. Prognoza jest migawką z podanego czasu.</footer>
 <noscript>Włącz JavaScript, aby wyświetlić wykresy i tabele w tym pliku. Dane są zapisane lokalnie w pliku HTML.</noscript>
 </main>
 <script id="data" type="application/json">__METEO_DATA__</script>
@@ -73,7 +99,7 @@ a{color:var(--green)}
 "use strict";
 const report = JSON.parse(document.getElementById("data").textContent);
 const byId = id => document.getElementById(id);
-const cities = [...new Set(report.models.flatMap(model => (model.cities || []).map(city => city.name)))];
+const cities = [...new Set([...Object.keys(report.imgw?.districts || {}), ...report.models.flatMap(model => (model.cities || []).map(city => city.name))])];
 const citySelect = byId("city");
 const modelSelect = byId("model");
 const fmt = new Intl.NumberFormat("pl-PL", {maximumFractionDigits:2});
@@ -100,7 +126,7 @@ const defs = [
 ];
 const option = (select,value,label) => select.add(new Option(label,value));
 cities.forEach(name => option(citySelect,name,name));
-report.models.forEach((m,i) => option(modelSelect,String(i),m.name+(m.status==="error"?" · brak danych":"")));
+report.models.forEach((m,i) => option(modelSelect,String(i),m.name+(m.status==="error"?" · brak danych":m.name==="ICON-EU"?" · krótki termin":"")));
 const initialModel = report.models.findIndex(m => m.name === "Ogólna" && m.cities?.length);
 modelSelect.value = String(initialModel >= 0 ? initialModel : report.models.findIndex(m => m.cities?.length));
 function element(tag,text,cls){
@@ -132,7 +158,9 @@ function chart(rows,def){
   if (active.length<def.series.length) card.append(element("p","Brak danych: "+def.series.filter(s=>!active.includes(s)).map(s=>s.label).join(", ")+".","note"));
   const plot=element("div",undefined,"plot");
   const svg=svgEl("svg",{viewBox:"0 0 470 210",role:"img","aria-label":def.title+" dla 14 dni"});
-  const data=active.flatMap(s=>rows.map(r=>values(r[s.key])).filter(x=>x!==null));
+  const data=active.flatMap(s=>rows.flatMap(r=>{
+    const v=r[s.key];return v && typeof v==="object" && (def.band!==false) && def.style==="line" ? [v.p10,v.p50,v.p90].filter(Number.isFinite) : [values(v)].filter(x=>x!==null);
+  }));
   const min=Math.min(0,...data), max=Math.max(0,...data);
   const desired=Math.max((max-min)/4,def.unit==="°C"?1:.1);
   const power=10**Math.floor(Math.log10(desired));
@@ -150,6 +178,22 @@ function chart(rows,def){
     if((i%2===0&&i!==rows.length-2)||i===rows.length-1)
       svg.append(svgEl("text",{x:x(i),y:201,"text-anchor":"middle"},date(r.date)));
   });
+  if(def.style==="line"&&def.band!==false){
+    for(const s of active){
+      let segments=[],part=[];
+      rows.forEach((r,i)=>{
+        const v=r[s.key];
+        if(v&&typeof v==="object"&&Number.isFinite(v.p10)&&Number.isFinite(v.p90))part.push({i,v});
+        else if(part.length){segments.push(part);part=[];}
+      });
+      if(part.length)segments.push(part);
+      for(const seg of segments){
+        if(seg.length<2)continue;
+        const points=[...seg.map(({i,v})=>x(i)+","+y(v.p90)),...seg.slice().reverse().map(({i,v})=>x(i)+","+y(v.p10))].join(" ");
+        svg.append(svgEl("polygon",{points,fill:s.color,opacity:0.13,"pointer-events":"none"}));
+      }
+    }
+  }
   active.forEach((s,j)=>{
     let path="", connected=false;
     rows.forEach((r,i)=>{
@@ -187,14 +231,69 @@ const tableCols = [
  ["snow_day_cm","Śnieg dzień cm"],["snow_night_cm","Śnieg noc cm"],["snow_depth_next_07_cm","Pokrywa 07:00 cm"],
  ["type_day","Typ opadu dzień"],["type_night","Typ opadu noc"]
 ];
+function fresh(stamp,maxMinutes=100){
+  const age=Date.now()-Date.parse(stamp);
+  return Number.isFinite(age)&&age>=-300000&&age<=maxMinutes*60000;
+}
+function stampText(v){return v&&Number.isFinite(Date.parse(v))?time.format(new Date(v)):"—";}
+function renderWarnings(){
+  const panel=byId("warnings"), feed=report.imgw?.warnings;
+  const items=(feed?.cities?.[citySelect.value]||[]).filter(w=>Date.parse(w.end)>Date.now());
+  const checked=fresh(feed?.checked_utc);
+  const title=items.length?"⚠ Ostrzeżenia IMGW · "+citySelect.value:feed?.status==="ok"&&checked?"IMGW · brak aktualnych ostrzeżeń dla "+citySelect.value:"⚠ Nie można potwierdzić aktualnych ostrzeżeń IMGW";
+  panel.className="alert-panel "+(items.length?"danger":feed?.status==="ok"&&checked?"good":"unknown");
+  panel.replaceChildren(element("h2",title),element("p","Sprawdzono: "+stampText(feed?.checked_utc)+(checked?"":" · dane nieaktualne lub niedostępne"),"sub"));
+  for(const w of items){
+    const block=element("div",undefined,"alert-item");
+    block.append(element("strong",w.name+" · stopień "+w.level+(Date.parse(w.start)>Date.now()?" · nadchodzące":" · obowiązuje")),
+      element("p",stampText(w.start)+" – "+stampText(w.end)+" · prawdopodobieństwo "+w.probability+"%"),
+      element("p",w.description));
+    panel.append(block);
+  }
+  const link=element("a","Sprawdź oficjalne ostrzeżenia IMGW →");link.href="https://meteo.imgw.pl/";link.target="_blank";link.rel="noopener";panel.append(link);
+}
+function renderComparison(){
+  const models=report.models;
+  const allDates=[...new Set(models.flatMap(m=>(m.cities?.find(c=>c.name===citySelect.value)?.rows||[]).map(r=>r.date)))].sort();
+  const colors=["#1969a2","#a33b27","#00836d","#73549d","#aa7818","#344b4d"];
+  const items=["tmax_c","tmin_night_c"].map((key,j)=>{
+    const rows=allDates.map(d=>{
+      const o={date:d};models.forEach((m,i)=>{o["m"+i]=m.cities?.find(c=>c.name===citySelect.value)?.rows.find(r=>r.date===d)?.[key]??null;});return o;
+    });
+    return chart(rows,{title:j?"Temperatura minimalna w nocy":"Temperatura maksymalna w dzień",unit:"°C",note:"Niezależne serie; Best Match może pokrywać się z innym modelem.",style:"line",series:models.map((m,i)=>({key:"m"+i,label:m.name,color:colors[i%colors.length],dashed:m.name==="Ogólna"||m.name.includes("ENS")||m.name==="GEFS"}))});
+  });
+  byId("compare").replaceChildren(...items);
+}
+function renderImgw(){
+  const radar=report.imgw?.radar, r=byId("radar");
+  r.replaceChildren(element("h2","Radar opadów IMGW · SRI"),element("p","Obraz z: "+stampText(radar?.image_utc)+(fresh(radar?.image_utc,90)?"":" · może być nieaktualny"),"note"));
+  if(radar?.status==="ok"&&/^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)){
+    const img=element("img");img.src=radar.image_url;img.alt="Zobrazowanie natężenia opadów IMGW";img.loading="lazy";img.addEventListener("error",()=>{img.replaceWith(element("p","Obraz radaru niedostępny. Otwórz mapę na żywo powyżej.","note"));});r.append(img);
+  }else r.append(element("p","Brak obrazu radaru. Użyj mapy na żywo.","note"));
+  const o=byId("observations"),data=report.imgw?.observations, station=report.imgw?.station_map?.[citySelect.value], obs=data?.stations?.[station?.id];
+  o.replaceChildren(element("h2","Ostatni pomiar SYNOP"),element("p",station?"Stacja "+station.name+(station.proxy?" · stacja zastępcza, nie pomiar w miejscowości":""):"Brak przypisanej stacji","sub"));
+  if(obs){o.append(element("p",stampText(obs.time_utc)+(fresh(obs.time_utc,150)?"":" · starszy pomiar"),"sub"),element("h2",metric(obs.temperature_c)+" °C"),element("p","Wiatr: "+metric(obs.wind_kmh)+" km/h"));}
+  else o.append(element("p","Brak aktualnego pomiaru.","note"));
+  const v=byId("verification"), rank=report.imgw?.verification?.[citySelect.value];
+  v.replaceChildren(element("h2",rank?"Pomiary: "+rank.station+(rank.proxy?" (stacja zastępcza)":""):"Brak danych"),
+    element("p","Porównanie prognoz D+1 z kompletnymi godzinowymi pomiarami temperatury i wiatru. MAE = średni błąd bezwzględny, mniej znaczy lepiej. Wyniki porównują te same daty. Opady i porywy nie są jeszcze oceniane.","note"));
+  if(rank)for(const m of rank.metrics){
+    const heading=element("h2",m.label+" · "+m.unit+" · n="+m.n);heading.style.marginTop="14px";v.append(heading);
+    if(m.n<7){v.append(element("p","Zbieranie danych: minimum 7 kompletnych dni do rankingu.","note"));continue;}
+    const table=element("table",undefined,"rank-table"),thead=element("thead"),tr=element("tr");
+    ["Model","MAE","Bias","n"].forEach(t=>tr.append(element("th",t)));thead.append(tr);table.append(thead);
+    const tbody=element("tbody");m.rows.forEach(x=>{const tr=element("tr");[x.model,metric(x.mae),metric(x.bias),String(x.n)].forEach(t=>tr.append(element("td",t)));tbody.append(tr);});table.append(tbody);v.append(table);
+  }
+}
 function refresh(){
   const m=report.models[Number(modelSelect.value)];
+  renderWarnings();renderComparison();renderImgw();
   const rows=m.cities?.find(city=>city.name===citySelect.value)?.rows || [];
   const ensemble=m.name==="GEFS"||m.name==="ECMWF ENS";
-  byId("report-date").textContent=(rows.length?date(rows[0].date)+"–"+date(rows.at(-1).date)+" · ":"")+"Pobrano "+time.format(new Date(report.generated_utc));
+  byId("report-date").textContent=(rows.length?date(rows[0].date)+"–"+date(rows.at(-1).date)+" · ":"")+"Pobrano "+time.format(new Date(report.generated_utc))+(fresh(report.generated_utc,1440)?"":" · UWAGA: prognoza starsza niż 24 h");
   const status={ok:"pełne dane temperatury i opadów",partial:"dane częściowe",error:"brak danych"}[m.status] || "status nieznany";
   const run=m.exact_run_utc?" · cykl "+time.format(new Date(m.exact_run_utc)):" · seria operacyjna";
-  byId("source-status").textContent=m.model_id+" · "+status+(m.mode==="best_match"?" · prognoza ogólna":run);
+  byId("source-status").textContent=m.model_id+" · "+(m.name==="ICON-EU"?"model krótkoterminowy; dalsze daty bez danych":status)+(m.mode==="best_match"?" · prognoza ogólna":run);
   const tMin=extrema(rows,["tmin_night_c"],"min"), tMax=extrema(rows,["tmax_c"],"max");
   const gust=extrema(rows,["gust_day_max_kmh","gust_night_max_kmh"],"max");
   const precip=rows.flatMap(r=>[values(r.precip_day_mm),values(r.precip_night_mm)]);
@@ -220,11 +319,25 @@ function refresh(){
     for(const [key] of cols) tr.append(element("td",key.startsWith("type_")?(r[key]||"—"):metric(r[key])));
     return tr;
   }));
-  byId("table-note").textContent=ensemble?"Na wykresach P50. W tabeli P50 [P10; P90] · n = liczba członków z danymi. Kreska oznacza brak danych.":m.mode==="best_match"?"Szansa opadu to maksymalne prawdopodobieństwo godzinowe w danym oknie. Kreska oznacza brak danych.":"Wartości wiatru i porywów to maksima okresów. Kreska oznacza brak danych.";
+  byId("table-note").textContent=ensemble?"Na wykresach P50; cieniowanie P10–P90 dla serii liniowych. W tabeli P50 [P10; P90] · n = liczba członków z danymi. Kreska oznacza brak danych.":m.mode==="best_match"?"Szansa opadu to maksymalne prawdopodobieństwo godzinowe w danym oknie. Kreska oznacza brak danych.":"Wartości wiatru i porywów to maksima okresów. Kreska oznacza brak danych.";
 }
 citySelect.addEventListener("change",refresh);
 modelSelect.addEventListener("change",refresh);
 refresh();
+setInterval(renderWarnings,60000);
+async function updateImgw(){
+  if(location.protocol!=="https:"&&location.protocol!=="http:")return;
+  try{
+    const response=await fetch("./imgw.json",{cache:"no-store"});
+    if(!response.ok)return;
+    const next=await response.json();
+    if(next?.warnings?.checked_utc&&Date.parse(next.warnings.checked_utc)>=Date.parse(report.imgw?.warnings?.checked_utc||"1970-01-01")){
+      report.imgw=next;renderWarnings();renderImgw();
+    }
+  }catch(_){/* The embedded snapshot and its freshness label remain visible. */}
+}
+setInterval(updateImgw,300000);
 </script>
 </body>
 </html>
+

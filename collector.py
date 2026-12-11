@@ -11,12 +11,13 @@ import argparse, json, math, re, sys, time
 
 TZ = ZoneInfo('Europe/Warsaw')
 UTC = timezone.utc
-CITIES = [('Częstochowa', 50.81, 19.12), ('Gliwice', 50.29, 18.67)]
+CITIES = [('Częstochowa', 50.81, 19.12), ('Gliwice', 50.29, 18.67), ('Mstów', 50.8320, 19.2895)]
 MODELS = [
     ('GFS', 'ncep_gfs_global', 'ncep_gfs025', False, 1),
     ('ECMWF IFS', 'ecmwf_ifs', 'ecmwf_ifs', False, 1),
     ('GEFS', 'gfs05', 'ncep_gefs05', True, 31),
     ('ECMWF ENS', 'ecmwf_ifs025', 'ecmwf_ifs025_ensemble', True, 51),
+    ('ICON-EU', 'icon_eu', 'dwd_icon_eu', False, 1),
     ('Ogólna', 'best_match', None, False, 1),
 ]
 BASE = ['temperature_2m', 'precipitation', 'snowfall']
@@ -141,7 +142,7 @@ def request_data(url, model, run=None):
         'longitude': ','.join(str(city[2]) for city in CITIES),
         'models': model, 'timezone': 'Europe/Warsaw', 'timeformat': 'unixtime', 'wind_speed_unit': 'kmh',
     }
-    params['forecast_days'] = REPORT_DAYS + 1
+    params['forecast_days'] = 5 if model == 'icon_eu' else REPORT_DAYS + 1
     if run:
         params['run'] = run
     preferred = BASE+EXTRA+(['precipitation_probability'] if model == 'best_match' else [])
@@ -157,7 +158,7 @@ def request_data(url, model, run=None):
                 raise
             continue
         if not isinstance(result, list) or len(result) != len(CITIES):
-            raise ValueError('Oczekiwano odpowiedzi dla obu miast')
+            raise ValueError('Oczekiwano odpowiedzi dla wszystkich lokalizacji')
         for data, city in zip(result, CITIES):
             if abs(data['latitude']-city[1]) > .8 or abs(data['longitude']-city[2]) > .8:
                 raise ValueError('Nieoczekiwane współrzędne punktu siatki')
@@ -205,7 +206,7 @@ def collect_model(spec, day):
     source = ENSEMBLE if ensemble else FORECAST
     selected_model = model
     cities = None
-    if not ensemble and domain:
+    if not ensemble and domain and label != 'ICON-EU':
         cycle = now()-timedelta(hours=6)
         cycle = cycle.replace(hour=cycle.hour//6*6,minute=0,second=0,microsecond=0)
         if meta_run(before) and valid(before.get('last_run_availability_time')) and (now().timestamp()-before['last_run_availability_time'] >= 600):
@@ -240,7 +241,7 @@ def render(report):
     def f(v):
         if isinstance(v,dict):return f"{v['p50']} [{v['p10']}; {v['p90']}] (n={v['n']})"
         return '—' if v is None else str(v)
-    out=['# Śląsk – prognozy modeli','',f"Pobrano UTC: {report['generated_utc']}",f"Daty od {report['start_date']}; okresy 07–19 i 19–07 CET/CEST.", 'Źródło: Open-Meteo (NOAA / ECMWF), https://open-meteo.com/','']
+    out=['# Śląsk – prognozy modeli','',f"Pobrano UTC: {report['generated_utc']}",f"Daty od {report['start_date']}; okresy 07–19 i 19–07 CET/CEST.", 'Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/','']
     for m in report['models']:
         out.extend([f"## {m['name']} – {m['status']}",f"Model: `{m['model_id']}`; tryb: {m.get('mode','—')}; dokładny run: {m.get('exact_run_utc') or 'niepotwierdzony'}; ostatni run wg metadanych: {m.get('metadata_latest_run_before_utc') or '—'}."])
         if m.get('complete_core_days'):out.append('Kompletne dni (temperatura i opady): '+str(m['complete_core_days']))
@@ -309,7 +310,7 @@ def main():
     for model in models:
         print(model['name'],model['status'],model.get('complete_core_days'),model['errors'],flush=True)
     report={'schema_version':2,'generated_utc':iso(now()),'start_date':day.isoformat(),
-            'timezone':'Europe/Warsaw','source':'Open-Meteo (NOAA and ECMWF data)','models':models}
+            'timezone':'Europe/Warsaw','source':'Open-Meteo (NOAA, ECMWF and DWD data)','models':models}
     p=Path(args.output)
     p.mkdir(parents=True,exist_ok=True)
     if all(m['status']=='error' for m in models):
@@ -325,7 +326,7 @@ def main():
             print(f'Nie można odczytać poprzedniego raportu: {err}',file=sys.stderr)
     save(p/'latest.json',json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
     save(p/'latest.md',render(report))
-    for city_index, filename in enumerate(('czestochowa.md','gliwice.md')):
+    for city_index, filename in enumerate(('czestochowa.md','gliwice.md','mstow.md')):
         subset = {**report, 'models': [
             {**model, 'cities':model.get('cities',[])[city_index:city_index+1]}
             for model in models
@@ -335,3 +336,4 @@ def main():
 
 if __name__=='__main__':
     sys.exit(main())
+

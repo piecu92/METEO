@@ -11,6 +11,8 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("METEO-Slask.html"))
     args = parser.parse_args()
     report = json.loads(args.input.read_text(encoding="utf-8"))
+    supplement = args.input.with_name("imgw.json")
+    report["imgw"] = json.loads(supplement.read_text(encoding="utf-8")) if supplement.exists() else {}
     report["models"] = [
         {key: model.get(key) for key in ("name", "model_id", "mode", "status", "exact_run_utc", "cities")}
         for model in report["models"]
@@ -27,3 +29,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

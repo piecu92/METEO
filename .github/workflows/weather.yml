@@ -6,11 +6,14 @@ on:
     branches: [main]
     paths:
       - collector.py
+      - imgw.py
       - dashboard.py
       - dashboard.template.html
       - .github/workflows/weather.yml
   schedule:
     - cron: '17 6,12,18 * * *'
+      timezone: Europe/Warsaw
+    - cron: '17 0-5,7-11,13-17,19-23 * * *'
       timezone: Europe/Warsaw
 
 permissions:
@@ -30,22 +33,32 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Test aggregation
-        run: python3 collector.py --self-test
+        run: |
+          python3 collector.py --self-test
+          python3 imgw.py --self-test
       - name: Fetch forecasts and build reports
-        run: python3 collector.py
+        if: github.event_name != 'schedule' || github.event.schedule == '17 6,12,18 * * *'
+        run: |
+          if ! python3 collector.py; then
+            test -s latest.json && test -s mstow.md || exit 1
+            echo "::warning::Forecast download failed; retaining previous forecast. IMGW update continues."
+          fi
+      - name: Fetch IMGW warnings, radar and measurements
+        run: python3 imgw.py
       - name: Build offline HTML dashboard
         run: python3 dashboard.py
       - name: Save forecasts to the repository
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add latest.json latest.md czestochowa.md gliwice.md METEO-Slask.html
+          git add latest.json latest.md czestochowa.md gliwice.md mstow.md METEO-Slask.html imgw.json verification.json
           if test -f previous.md; then git add previous.md; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update weather forecast $(date -u +%FT%TZ)"
             git push
           fi
       - name: Upload downloadable dashboard
+        if: github.event_name != 'schedule' || github.event.schedule == '17 6,12,18 * * *'
         uses: actions/upload-artifact@v4
         with:
           name: METEO-Slask
@@ -59,6 +72,7 @@ jobs:
           mkdir -p public-site
           cp METEO-Slask.html public-site/index.html
           cp METEO-Slask.html public-site/METEO-Slask.html
+          cp imgw.json public-site/imgw.json
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
@@ -77,3 +91,4 @@ jobs:
       - name: Deploy METEO to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
