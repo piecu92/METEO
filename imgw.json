@@ -1,7 +1,7 @@
 {
   "warnings": {
     "status": "ok",
-    "checked_utc": "2026-12-11T08:19:26+00:00",
+    "checked_utc": "2026-12-11T08:24:06+00:00",
     "cities": {
       "Częstochowa": [],
       "Gliwice": [],
@@ -10,13 +10,13 @@
   },
   "radar": {
     "status": "ok",
-    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026121108150000.png",
-    "image_utc": "2026-12-11T08:15:00+00:00",
-    "checked_utc": "2026-12-11T08:19:26+00:00"
+    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026121108200000.png",
+    "image_utc": "2026-12-11T08:20:00+00:00",
+    "checked_utc": "2026-12-11T08:24:06+00:00"
   },
   "observations": {
     "status": "ok",
-    "checked_utc": "2026-12-11T08:19:26+00:00",
+    "checked_utc": "2026-12-11T08:24:06+00:00",
     "stations": {
       "12550": {
         "time_utc": "2026-12-11T08:00:00+00:00",
