@@ -1,0 +1,162 @@
+{
+  "warnings": {
+    "status": "ok",
+    "checked_utc": "2026-12-11T08:19:26+00:00",
+    "cities": {
+      "Częstochowa": [],
+      "Gliwice": [],
+      "Mstów": []
+    }
+  },
+  "radar": {
+    "status": "ok",
+    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026121108150000.png",
+    "image_utc": "2026-12-11T08:15:00+00:00",
+    "checked_utc": "2026-12-11T08:19:26+00:00"
+  },
+  "observations": {
+    "status": "ok",
+    "checked_utc": "2026-12-11T08:19:26+00:00",
+    "stations": {
+      "12550": {
+        "time_utc": "2026-12-11T08:00:00+00:00",
+        "temperature_c": 0.3,
+        "wind_kmh": 18.0
+      },
+      "12560": {
+        "time_utc": "2026-12-11T08:00:00+00:00",
+        "temperature_c": 1.2,
+        "wind_kmh": 14.4
+      }
+    }
+  },
+  "verification": {
+    "Częstochowa": {
+      "station": "Częstochowa",
+      "proxy": false,
+      "station_id": "12550",
+      "metrics": [
+        {
+          "key": "tmax_c",
+          "label": "T maks. dzień",
+          "unit": "°C",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "tmin_night_c",
+          "label": "T min. noc",
+          "unit": "°C",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "wind_day_max_kmh",
+          "label": "Wiatr maks. dzień",
+          "unit": "km/h",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "wind_night_max_kmh",
+          "label": "Wiatr maks. noc",
+          "unit": "km/h",
+          "rows": [],
+          "n": 0
+        }
+      ]
+    },
+    "Mstów": {
+      "station": "Częstochowa",
+      "proxy": true,
+      "station_id": "12550",
+      "metrics": [
+        {
+          "key": "tmax_c",
+          "label": "T maks. dzień",
+          "unit": "°C",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "tmin_night_c",
+          "label": "T min. noc",
+          "unit": "°C",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "wind_day_max_kmh",
+          "label": "Wiatr maks. dzień",
+          "unit": "km/h",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "wind_night_max_kmh",
+          "label": "Wiatr maks. noc",
+          "unit": "km/h",
+          "rows": [],
+          "n": 0
+        }
+      ]
+    },
+    "Gliwice": {
+      "station": "Katowice",
+      "proxy": true,
+      "station_id": "12560",
+      "metrics": [
+        {
+          "key": "tmax_c",
+          "label": "T maks. dzień",
+          "unit": "°C",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "tmin_night_c",
+          "label": "T min. noc",
+          "unit": "°C",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "wind_day_max_kmh",
+          "label": "Wiatr maks. dzień",
+          "unit": "km/h",
+          "rows": [],
+          "n": 0
+        },
+        {
+          "key": "wind_night_max_kmh",
+          "label": "Wiatr maks. noc",
+          "unit": "km/h",
+          "rows": [],
+          "n": 0
+        }
+      ]
+    }
+  },
+  "districts": {
+    "Częstochowa": "2464",
+    "Gliwice": "2466",
+    "Mstów": "2404"
+  },
+  "station_map": {
+    "Częstochowa": {
+      "id": "12550",
+      "name": "Częstochowa",
+      "proxy": false
+    },
+    "Mstów": {
+      "id": "12550",
+      "name": "Częstochowa",
+      "proxy": true
+    },
+    "Gliwice": {
+      "id": "12560",
+      "name": "Katowice",
+      "proxy": true
+    }
+  }
+}

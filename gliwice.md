@@ -1,12 +1,12 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-11T08:01:49+00:00
+Pobrano UTC: 2026-12-11T08:19:25+00:00
 Daty od 2026-12-11; okresy 07–19 i 19–07 CET/CEST.
-Źródło: Open-Meteo (NOAA / ECMWF), https://open-meteo.com/
+Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
 ## GFS – ok
 Model: `ncep_gfs_global`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-11T00:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 Diagnostyka: single_run 2026-12-11T00:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu
 
 ### Gliwice
@@ -28,7 +28,7 @@ Diagnostyka: single_run 2026-12-11T00:00:00+00:00: Brak całego zakresu temperat
 | 2026-12-24 | 3.7 | 3.0 | 7.5 | 1.2 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 21.8 | 39.4 | 60.1 | 68.0 |
 ## ECMWF IFS – ok
 Model: `ecmwf_ifs`; tryb: single_run; dokładny run: 2026-12-11T00:00:00+00:00; ostatni run wg metadanych: 2026-12-11T00:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
@@ -49,7 +49,7 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
 | 2026-12-24 | 3.8 | 1.8 | 0.3 | 7.02 | 0.0 | 1.38 | 1.0 | deszcz/mżawka | śnieg | 13.9 | 23.3 | 31.0 | 43.6 |
 ## GEFS – ok
 Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-11T00:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Gliwice
 Wartości: P50 [P10; P90], n = liczba kompletnych członków.
@@ -71,7 +71,7 @@ Wartości: P50 [P10; P90], n = liczba kompletnych członków.
 | 2026-12-24 | 3.0 [-0.8; 7.3] (n=31) | 0.0 [-3.4; 3.0] (n=31) | 0.96 [0.0; 3.6] (n=31) | 0.6 [0.0; 3.84] (n=31) | 0.0 [0.0; 0.72] (n=31) | 0.0 [0.0; 1.5] (n=31) | 2.0 [0.0; 7.0] (n=31) | 0.0 | 45.2 | 18.4 [9.4; 37.3] (n=31) | 17.4 [11.2; 33.1] (n=31) | 37.4 [18.0; 61.9] (n=31) | 37.8 [21.6; 56.2] (n=31) |
 ## ECMWF ENS – ok
 Model: `ecmwf_ifs025`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-10T18:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Gliwice
 Wartości: P50 [P10; P90], n = liczba kompletnych członków.
@@ -91,9 +91,30 @@ Wartości: P50 [P10; P90], n = liczba kompletnych członków.
 | 2026-12-22 | 2.8 [0.5; 7.4] (n=51) | 0.2 [-1.8; 2.8] (n=51) | 0.6 [0.0; 4.98] (n=51) | 1.2 [0.0; 5.04] (n=51) | 0.0 [0.0; 0.84] (n=51) | 0.12 [0.0; 1.5] (n=51) | 0.0 [0.0; 6.0] (n=51) | 0.0 | 64.7 | 15.5 [10.5; 23.8] (n=51) | 16.1 [9.2; 22.8] (n=51) | 33.8 [22.0; 48.2] (n=51) | 32.0 [23.0; 48.2] (n=51) |
 | 2026-12-23 | 2.2 [0.3; 6.2] (n=51) | -0.2 [-3.1; 1.2] (n=51) | 0.6 [0.0; 2.04] (n=51) | 0.6 [0.0; 5.4] (n=51) | 0.0 [0.0; 1.08] (n=51) | 0.12 [0.0; 1.86] (n=51) | 0.0 [0.0; 6.0] (n=51) | 0.0 | 70.6 | 14.0 [10.1; 21.5] (n=51) | 12.5 [8.7; 20.8] (n=51) | 33.8 [22.3; 46.4] (n=51) | 30.2 [19.4; 47.2] (n=51) |
 | 2026-12-24 | 1.9 [-0.4; 5.0] (n=51) | -0.6 [-4.2; 1.7] (n=51) | 0.6 [0.0; 3.0] (n=51) | 0.6 [0.0; 4.98] (n=51) | 0.0 [0.0; 1.14] (n=51) | 0.24 [0.0; 1.26] (n=51) | 2.0 [0.0; 6.0] (n=51) | 0.0 | 66.7 | 13.2 [8.3; 20.9] (n=51) | 12.5 [7.9; 21.8] (n=51) | 28.1 [19.4; 46.4] (n=51) | 33.5 [17.6; 49.7] (n=51) |
+## ICON-EU – partial
+Model: `icon_eu`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-11T03:00:00+00:00.
+Kompletne dni (temperatura i opady): {'Częstochowa': 4, 'Gliwice': 4, 'Mstów': 4}
+
+### Gliwice
+| Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 | 4.6 | -1.1 | 4.3 | 3.8 | 1.47 | 2.66 | 5.0 | śnieg+deszcz/mżawka | śnieg | 25.6 | 23.1 | 53.3 | 41.4 |
+| 2026-12-12 | -0.4 | -2.3 | 0.7 | 3.9 | 0.49 | 2.73 | 7.0 | śnieg | śnieg | 23.1 | 17.0 | 41.4 | 31.3 |
+| 2026-12-13 | 1.0 | 0.2 | 4.6 | 6.6 | 2.31 | 0.42 | 5.0 | śnieg | śnieg+deszcz/mżawka | 17.7 | 25.0 | 31.0 | 46.4 |
+| 2026-12-14 | 0.2 | -2.3 | 0.6 | 0.0 | 0.42 | 0.0 | 4.0 | śnieg | brak | 17.1 | 3.3 | 20.9 | 7.2 |
+| 2026-12-15 | 2.6 | — | 1.5 | — | 0.0 | — | — | deszcz/mżawka | deszcz/mżawka | 8.1 | — | 14.4 | — |
+| 2026-12-16 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-17 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-18 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-19 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-20 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-21 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-22 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-23 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-24 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 ## Ogólna – ok
 Model: `best_match`; tryb: best_match; dokładny run: niepotwierdzony; ostatni run wg metadanych: —.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |

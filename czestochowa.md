@@ -1,12 +1,12 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-11T08:01:49+00:00
+Pobrano UTC: 2026-12-11T08:19:25+00:00
 Daty od 2026-12-11; okresy 07–19 i 19–07 CET/CEST.
-Źródło: Open-Meteo (NOAA / ECMWF), https://open-meteo.com/
+Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
 ## GFS – ok
 Model: `ncep_gfs_global`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-11T00:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 Diagnostyka: single_run 2026-12-11T00:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu
 
 ### Częstochowa
@@ -28,7 +28,7 @@ Diagnostyka: single_run 2026-12-11T00:00:00+00:00: Brak całego zakresu temperat
 | 2026-12-24 | 2.6 | 1.3 | 5.1 | 5.1 | 0.0 | 0.21 | 0.0 | deszcz/mżawka | śnieg+deszcz/mżawka | 22.2 | 35.1 | 48.6 | 68.4 |
 ## ECMWF IFS – ok
 Model: `ecmwf_ifs`; tryb: single_run; dokładny run: 2026-12-11T00:00:00+00:00; ostatni run wg metadanych: 2026-12-11T00:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Częstochowa
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
@@ -49,7 +49,7 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
 | 2026-12-24 | 4.1 | 0.8 | 0.42 | 6.9 | 0.0 | 3.12 | 2.0 | deszcz/mżawka | śnieg | 17.0 | 16.8 | 33.8 | 29.9 |
 ## GEFS – ok
 Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-11T00:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Częstochowa
 Wartości: P50 [P10; P90], n = liczba kompletnych członków.
@@ -71,7 +71,7 @@ Wartości: P50 [P10; P90], n = liczba kompletnych członków.
 | 2026-12-24 | 2.0 [-1.1; 7.0] (n=31) | -0.1 [-3.5; 2.9] (n=31) | 0.78 [0.0; 3.18] (n=31) | 0.36 [0.0; 4.2] (n=31) | 0.0 [0.0; 0.96] (n=31) | 0.0 [0.0; 1.68] (n=31) | 1.0 [0.0; 6.0] (n=31) | 0.0 | 45.2 | 22.7 [13.8; 41.7] (n=31) | 21.9 [13.0; 36.4] (n=31) | 41.0 [23.4; 65.9] (n=31) | 39.2 [20.9; 60.1] (n=31) |
 ## ECMWF ENS – ok
 Model: `ecmwf_ifs025`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-10T18:00:00+00:00.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Częstochowa
 Wartości: P50 [P10; P90], n = liczba kompletnych członków.
@@ -91,9 +91,30 @@ Wartości: P50 [P10; P90], n = liczba kompletnych członków.
 | 2026-12-22 | 2.4 [0.4; 7.4] (n=51) | -0.1 [-2.1; 2.2] (n=51) | 0.6 [0.0; 4.44] (n=51) | 1.02 [0.0; 4.44] (n=51) | 0.0 [0.0; 1.02] (n=51) | 0.12 [0.0; 1.26] (n=51) | 0.0 [0.0; 4.0] (n=51) | 0.0 | 62.7 | 16.7 [10.6; 27.1] (n=51) | 16.6 [10.2; 25.2] (n=51) | 35.6 [22.3; 53.3] (n=51) | 32.8 [23.0; 51.8] (n=51) |
 | 2026-12-23 | 1.9 [-0.3; 5.2] (n=51) | -0.6 [-2.8; 1.0] (n=51) | 0.6 [0.0; 2.4] (n=51) | 0.6 [0.0; 4.38] (n=51) | 0.0 [0.0; 1.44] (n=51) | 0.12 [0.0; 1.8] (n=51) | 0.0 [0.0; 5.0] (n=51) | 0.0 | 66.7 | 15.8 [11.0; 27.1] (n=51) | 13.9 [8.7; 21.4] (n=51) | 33.1 [24.8; 50.0] (n=51) | 30.6 [20.2; 50.4] (n=51) |
 | 2026-12-24 | 1.4 [-0.7; 4.3] (n=51) | -0.8 [-4.7; 1.2] (n=51) | 0.6 [0.0; 2.58] (n=51) | 0.6 [0.0; 4.38] (n=51) | 0.12 [0.0; 1.44] (n=51) | 0.12 [0.0; 1.26] (n=51) | 2.0 [0.0; 6.0] (n=51) | 0.0 | 72.5 | 14.8 [9.2; 22.7] (n=51) | 14.9 [9.3; 21.3] (n=51) | 31.7 [19.4; 46.1] (n=51) | 32.0 [20.5; 47.2] (n=51) |
+## ICON-EU – partial
+Model: `icon_eu`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-11T03:00:00+00:00.
+Kompletne dni (temperatura i opady): {'Częstochowa': 4, 'Gliwice': 4, 'Mstów': 4}
+
+### Częstochowa
+| Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-11 | 4.2 | -1.4 | 0.8 | 1.4 | 0.21 | 0.98 | 2.0 | śnieg+deszcz/mżawka | śnieg | 22.1 | 18.8 | 54.7 | 44.6 |
+| 2026-12-12 | -0.9 | -1.9 | 0.2 | 2.8 | 0.14 | 1.96 | 4.0 | śnieg | śnieg | 18.5 | 12.7 | 43.2 | 32.4 |
+| 2026-12-13 | 0.5 | -0.6 | 3.7 | 5.9 | 2.38 | 1.33 | 5.0 | śnieg | śnieg+deszcz/mżawka | 10.9 | 15.0 | 25.2 | 35.6 |
+| 2026-12-14 | -0.6 | -2.8 | 0.0 | 0.0 | 0.0 | 0.0 | 4.0 | brak | brak | 13.1 | 7.2 | 25.9 | 16.6 |
+| 2026-12-15 | 1.6 | — | 1.8 | — | 0.0 | — | — | deszcz/mżawka | deszcz/mżawka | 7.6 | — | 16.9 | — |
+| 2026-12-16 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-17 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-18 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-19 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-20 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-21 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-22 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-23 | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-12-24 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 ## Ogólna – ok
 Model: `best_match`; tryb: best_match; dokładny run: niepotwierdzony; ostatni run wg metadanych: —.
-Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14}
+Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Częstochowa
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
