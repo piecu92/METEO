@@ -1,6 +1,6 @@
 # Monitoring zimy na Śląsku
 
-GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) oraz Gliwic (50,29°N, 18,67°E) i Mstowa (50,8320°N, 19,2895°E). Harmonogram uruchamia pełną aktualizację co godzinę, o :17 czasu polskiego. Przebieg można też uruchomić przez Actions → Monitoring zimy na Śląsku → Run workflow.
+GitHub Actions pobiera z Open-Meteo dane dla Częstochowy (50,81°N, 19,12°E) oraz Gliwic (50,29°N, 18,67°E) i Mstowa (50,8320°N, 19,2895°E). Harmonogram uruchamia pełną aktualizację co godzinę, o :57 czasu polskiego. Przebieg można też uruchomić przez Actions → Monitoring zimy na Śląsku → Run workflow.
 
 - `latest.md` i `latest.json` zawierają ostatnią migawkę.
 - `czestochowa.md` i `gliwice.md` zawierają pełne tabele dla danego miasta.
@@ -45,9 +45,10 @@ ma krótszy horyzont od modeli globalnych; nie ekstrapolujemy braków.
 Na wykresach liniowych wiązek pokazujemy obszar P10–P90.
 
 Prognozy modeli, ostrzeżenia meteorologiczne IMGW, radar SRI, pomiary SYNOP
-i dostępne warstwy mapy są aktualizowane co godzinę (:17) wraz ze stroną. Ostrzeżenia obejmują
+i dostępne warstwy mapy są aktualizowane co godzinę (:57) wraz ze stroną. Ostrzeżenia obejmują
 aktywne i przyszłe komunikaty dopasowane według TERYT. Dane starsze niż
 100 minut lub niedostępny endpoint nie są potwierdzeniem braku zagrożeń.
+Otwarta strona sprawdza ostrzeżenia bezpośrednio w IMGW przy wejściu i co pięć minut.
 Aktualne ostrzeżenia i radar: https://meteo.imgw.pl/.
 
 Warunki lokalne pochodzą z 15-minutowej prognozy Open-Meteo. Bieżący opad

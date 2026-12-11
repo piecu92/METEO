@@ -11,8 +11,7 @@ on:
       - dashboard.template.html
       - .github/workflows/weather.yml
   schedule:
-    - cron: '17 * * * *'
-      timezone: Europe/Warsaw
+    - cron: '57 * * * *'
 
 permissions:
   contents: write
@@ -68,7 +67,7 @@ jobs:
           mkdir -p public-site
           cp METEO-Slask.html public-site/index.html
           cp METEO-Slask.html public-site/METEO-Slask.html
-          cp imgw.json public-site/imgw.json
+          cp imgw.json latest.json public-site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

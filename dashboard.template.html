@@ -205,7 +205,10 @@ const defs = [
 ];
 const option = (select,value,label) => select.add(new Option(label,value));
 cities.forEach(name => option(citySelect,name,name));
-report.models.forEach((m,i) => option(modelSelect,String(i),m.name+(m.status==="error"?" · brak danych":m.name==="ICON-EU"?" · krótki termin":"")));
+function addModelOptions() {
+  report.models.forEach((m,i) => option(modelSelect,String(i),m.name+(m.status==="error"?" · brak danych":m.name==="ICON-EU"?" · krótki termin":"")));
+}
+addModelOptions();
 const initialModel = report.models.findIndex(m => m.name === "Ogólna" && m.cities?.length);
 modelSelect.value = String(initialModel >= 0 ? initialModel : report.models.findIndex(m => m.cities?.length));
 function element(tag,text,cls){
@@ -315,17 +318,23 @@ function fresh(stamp,maxMinutes=100){
   return Number.isFinite(age)&&age>=-300000&&age<=maxMinutes*60000;
 }
 function stampText(v){return v&&Number.isFinite(Date.parse(v))?time.format(new Date(v)):"—";}
+let liveWarnings = null;
 function renderWarnings(){
-  const panel=byId("warnings"), feed=report.imgw?.warnings;
+  const panel=byId("warnings");
+  const snapshot = report.imgw?.warnings;
+  const liveTime = Date.parse(liveWarnings?.checked_utc);
+  const snapshotTime = Date.parse(snapshot?.checked_utc);
+  const feed = liveWarnings && (!Number.isFinite(snapshotTime) || liveTime >= snapshotTime || snapshot?.status !== "ok") ?
+    liveWarnings : snapshot;
   const items=(feed?.cities?.[citySelect.value]||[]).filter(w=>Date.parse(w.end)>Date.now());
-  const checked=fresh(feed?.checked_utc);
-  const title=items.length?"⚠ Ostrzeżenia IMGW · "+citySelect.value:feed?.status==="ok"&&checked?"IMGW · brak aktualnych ostrzeżeń dla "+citySelect.value:"⚠ Nie można potwierdzić aktualnych ostrzeżeń IMGW";
+  const checked=fresh(feed?.checked_utc, feed?.live ? 25 : 100);
+  const title=items.length?"⚠ Ostrzeżenia IMGW · "+citySelect.value:feed?.status==="ok"&&checked?"IMGW · brak aktualnych ostrzeżeń · "+citySelect.value:"⚠ Nie można potwierdzić aktualnych ostrzeżeń IMGW";
   panel.className="alert-panel "+(items.length?"danger":feed?.status==="ok"&&checked?"good":"unknown");
-  panel.replaceChildren(element("h2",title),element("p","Sprawdzono: "+stampText(feed?.checked_utc)+(checked?"":" · dane nieaktualne lub niedostępne"),"sub"));
+  panel.replaceChildren(element("h2",title),element("p",(feed?.live?"Dane IMGW z: ":"Ostatni odczyt: ")+stampText(feed?.checked_utc)+(checked?"":" · dane nieaktualne lub niedostępne"),"sub"));
   for(const w of items){
     const block=element("div",undefined,"alert-item");
     block.append(element("strong",w.name+" · stopień "+w.level+(Date.parse(w.start)>Date.now()?" · nadchodzące":" · obowiązuje")),
-      element("p",stampText(w.start)+" – "+stampText(w.end)+" · prawdopodobieństwo "+w.probability+"%"),
+      element("p",stampText(w.start)+" – "+stampText(w.end)+(w.probability == null ? "" : " · prawdopodobieństwo "+w.probability+"%")),
       element("p",w.description));
     panel.append(block);
   }
@@ -519,7 +528,7 @@ function refresh(){
   renderWarnings();renderComparison();renderImgw();
   const rows=m.cities?.find(city=>city.name===citySelect.value)?.rows || [];
   const ensemble=m.name==="GEFS"||m.name==="ECMWF ENS";
-  byId("report-date").textContent=(rows.length?date(rows[0].date)+"–"+date(rows.at(-1).date)+" · ":"")+"Pobrano "+time.format(new Date(report.generated_utc))+(fresh(report.generated_utc,1440)?"":" · UWAGA: prognoza starsza niż 24 h");
+  byId("report-date").textContent=(rows.length?date(rows[0].date)+"–"+date(rows.at(-1).date)+" · ":"")+"Pobrano "+time.format(new Date(report.generated_utc))+(fresh(report.generated_utc)?"":" · UWAGA: prognoza starsza niż 100 min");
   const status={ok:"pełne dane temperatury i opadów",partial:"dane częściowe",error:"brak danych"}[m.status] || "status nieznany";
   const run=m.exact_run_utc?" · cykl "+time.format(new Date(m.exact_run_utc)):" · seria operacyjna";
   byId("source-status").textContent=m.model_id+" · "+(m.name==="ICON-EU"?"model krótkoterminowy; dalsze daty bez danych":status)+(m.mode==="best_match"?" · prognoza ogólna":run);
@@ -554,18 +563,99 @@ citySelect.addEventListener("change",refresh);
 modelSelect.addEventListener("change",refresh);
 refresh();
 setInterval(renderWarnings,60000);
-async function updateImgw(){
-  if(location.protocol!=="https:"&&location.protocol!=="http:")return;
-  try{
-    const response=await fetch("./imgw.json",{cache:"no-store"});
-    if(!response.ok)return;
-    const next=await response.json();
-    if(next?.warnings?.checked_utc&&Date.parse(next.warnings.checked_utc)>=Date.parse(report.imgw?.warnings?.checked_utc||"1970-01-01")){
-      report.imgw=next;renderWarnings();renderImgw();
-    }
-  }catch(_){/* The embedded snapshot and its freshness label remain visible. */}
+const online = location.protocol === "https:" || location.protocol === "http:";
+async function readJson(url) {
+  const response = await fetch(url, {
+    cache: "no-store",
+    credentials: "omit",
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.json();
 }
-setInterval(updateImgw,300000);
+
+let refreshingWarnings = false;
+async function updateWarnings() {
+  if (refreshingWarnings) return;
+  refreshingWarnings = true;
+  try {
+    const source = await readJson("https://meteo.imgw.pl/api/meteo/messages/v1/osmet/latest/osmet-teryt");
+    const {warnings, teryt, program} = source;
+    const exported = program?.LxExportTime;
+    if (!warnings || Array.isArray(warnings) || typeof warnings !== "object" ||
+        !teryt || Array.isArray(teryt) || typeof teryt !== "object" || !fresh(exported, 25)) {
+      throw new Error("Nieaktualna lub niepoprawna odpowiedź IMGW");
+    }
+    const districts = report.imgw?.districts || {"Częstochowa":"2464", "Gliwice":"2466", "Mstów":"2404"};
+    const cities = {};
+    for (const [city, district] of Object.entries(districts)) {
+      const ids = teryt[district] ?? [];
+      if (!Array.isArray(ids)) throw new Error("Nieprawidłowa lista ostrzeżeń IMGW");
+      cities[city] = [...new Set(ids)].map(id => {
+        const warning = warnings[id];
+        const start = warning?.LxValidFrom, end = warning?.LxValidTo;
+        if (typeof warning?.PhenomenonName !== "string" ||
+            !Number.isFinite(Date.parse(start)) || !Number.isFinite(Date.parse(end)) ||
+            Date.parse(end) <= Date.parse(start)) {
+          throw new Error("Nieprawidłowe ostrzeżenie IMGW");
+        }
+        return {id, start, end, name: warning.PhenomenonName, level: warning.Level,
+          probability: warning.Probability, description: warning.Content};
+      });
+    }
+    liveWarnings = {status:"ok", checked_utc:exported, cities, live:true};
+  } catch {
+    // Preserve the last confirmed snapshot and show its age.
+  } finally {
+    refreshingWarnings = false;
+    renderWarnings();
+  }
+}
+
+function acceptImgw(next) {
+  const found = Date.parse(next?.warnings?.checked_utc);
+  const known = Date.parse(report.imgw?.warnings?.checked_utc);
+  if (!Number.isFinite(found) || (Number.isFinite(known) && found <= known)) return false;
+  report.imgw = next;
+  return true;
+}
+
+function acceptForecast(next) {
+  const generated = Date.parse(next?.generated_utc);
+  if (!Number.isFinite(generated) || generated <= Date.parse(report.generated_utc) ||
+      !Array.isArray(next.models) || !next.models.length ||
+      next.models.some(model => !model || typeof model.name !== "string" || !Array.isArray(model.cities))) return false;
+  const selectedModel = report.models[Number(modelSelect.value)]?.name;
+  report.generated_utc = next.generated_utc;
+  report.models = next.models;
+  modelSelect.replaceChildren();
+  addModelOptions();
+  const index = report.models.findIndex(model => model.name === selectedModel);
+  if (index >= 0) modelSelect.value = String(index);
+  return true;
+}
+
+let refreshingDashboard = false;
+async function updateDashboard() {
+  if (refreshingDashboard) return;
+  refreshingDashboard = true;
+  try {
+    const [imgw, forecast] = await Promise.allSettled([readJson("./imgw.json"), readJson("./latest.json")]);
+    const imgwChanged = imgw.status === "fulfilled" && acceptImgw(imgw.value);
+    const forecastChanged = forecast.status === "fulfilled" && acceptForecast(forecast.value);
+    if (forecastChanged) refresh();
+    else if (imgwChanged) { renderWarnings(); renderImgw(); }
+  } finally {
+    refreshingDashboard = false;
+  }
+}
+
+if (online) {
+  const update = () => { updateWarnings(); updateDashboard(); };
+  update();
+  setInterval(update, 300000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+}
 </script>
 </body>
 </html>
