@@ -22,6 +22,7 @@ SHORT_FIELDS = (
     "wind_speed_10m", "wind_direction_10m", "wind_gusts_10m", "pressure_msl",
     "relative_humidity_2m", "cloud_cover",
 )
+HOURLY_FIELDS = ("temperature_2m", "precipitation")
 MAP_FIELDS = (
     "t-2-agl", "rh-2-agl", "press-0-amsl", "spd-10-agl", "gust-10-agl",
     "tcc-0-sfc", "ra-0-sfc", "sn-0-sfc", "precip-0-sfc",
@@ -37,7 +38,8 @@ def short_forecast(stamp):
         "longitude": ",".join(str(city[2]) for city in CITIES),
         "current": variables, "minutely_15": variables,
         "forecast_minutely_15": 6, "past_minutely_15": 1,
-        "timeformat": "unixtime", "wind_speed_unit": "kmh",
+        "hourly": ",".join(HOURLY_FIELDS), "forecast_hours": 14,
+        "timezone": "GMT", "timeformat": "unixtime", "wind_speed_unit": "kmh",
     }
     result = {"status": "error", "checked_utc": iso(stamp), "cities": {}}
     try:
@@ -47,6 +49,16 @@ def short_forecast(stamp):
         for (city, lat, lon), data in zip(CITIES, payload):
             if abs(data["latitude"] - lat) > .1 or abs(data["longitude"] - lon) > .1:
                 continue
+            hourly = data.get("hourly", {})
+            outlook = [
+                {"time": end, "temperature": temp if valid(temp) else None,
+                 "precipitation": rain if valid(rain) and rain >= 0 else None}
+                for end, temp, rain in zip(hourly.get("time", []),
+                                           hourly.get("temperature_2m", []),
+                                           hourly.get("precipitation", []))
+                if isinstance(end, int) and not isinstance(end, bool)
+            ]
+            result["cities"][city] = {"hourly": outlook, "current": None, "next": None}
             current = data.get("current", {})
             base = current.get("time")
             if not isinstance(base, int) or current.get("interval") != 900:
@@ -75,10 +87,10 @@ def short_forecast(stamp):
                     future[field] = round(aggregate(samples), 3) if None not in samples else None
                 future["weather_codes"] = [value_at("weather_code", index) for index in window]
                 future.update(time_utc=iso(datetime.fromtimestamp(base + 3600, UTC)), minutes=60)
-            result["cities"][city] = {"current": snapshot, "next": future}
+            result["cities"][city].update(current=snapshot, next=future)
     except (RuntimeError, ValueError, TypeError, KeyError) as error:
         print("Open-Meteo short forecast unavailable:", error)
-    if result["cities"]:
+    if any(place["current"] or place["hourly"] for place in result["cities"].values()):
         result["status"] = "ok"
     return result
 

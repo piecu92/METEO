@@ -72,9 +72,20 @@ https://danepubliczne.imgw.pl/pl/apiinfo. Radar: IMGW-PIB (SRI).
 
 ## Źródła lokalne i odświeżanie awaryjne
 
-Pola „Warunki teraz” i „Prognoza +1 h” pozwalają wybrać Open-Meteo,
-prognozę MET Norway (CC BY 4.0) lub pomiar IMGW SYNOP dla bieżących warunków.
-Dostępność parametrów zależy od wybranego źródła. Strona pobiera te dane po
-wyborze źródła. Gdy migawka GitHub Pages jest starsza niż 75 minut, strona
-pobiera prognozę ogólną i dane godzinowe bezpośrednio z Open-Meteo.
+Źródło bieżącej pogody i model prognozy godzinowej wybiera się osobno.
+Dostępne są Best Match, DWD ICON-EU, DMI HARMONIE-AROME i Météo-France
+ARPEGE Europe przez Open-Meteo oraz MET Norway (CC BY 4.0) bezpośrednio
+z jego API. Dla bieżącej pogody można wybrać też pomiar IMGW SYNOP.
+Karta IMGW wskazuje nazwę stacji i oznacza stacje zastępcze.
+
+Wybrany model godzinowy zasila kartę najbliższego terminu i wykres 12 godzin.
+Linia pokazuje temperaturę w °C, a słupki sumę opadu w mm za godzinę
+kończącą się o wskazanej porze. Pod wykresem można rozwinąć tabelę. Brak
+wartości jest oznaczony kreską. Godziny są wyświetlane w strefie Europe/Warsaw.
+Domyślna prognoza jest zapisana w HTML. Strona online pobiera dane wybranego
+modelu na żądanie i uzupełnia domyślną prognozę godzinową bezpośrednio z API,
+gdy w migawce brakuje aktualnych terminów.
+
+Gdy migawka GitHub Pages jest starsza niż 75 minut, strona pobiera prognozę
+ogólną bezpośrednio z Open-Meteo.
 Po zmianie `refresh-request.txt` GitHub Actions wykonuje pełną aktualizację.

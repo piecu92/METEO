@@ -64,11 +64,24 @@ a{color:var(--green)}
 .radar-place text{font:650 27px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
 .radar-leader{fill:none;stroke:#fff;stroke-width:3.2}
 [hidden]{display:none!important}
-.short-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:9px 0 18px}
+.short-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:9px 0 12px}
 .short-card h3{margin:0;font-size:1.04rem}
-.short-card dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:9px 0 0;font-size:.88rem}
+.short-temperature{display:block;color:var(--green);font-size:clamp(1.65rem,4vw,2.4rem);font-weight:730;letter-spacing:-.04em;margin:4px 0}
+.short-card dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:9px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:.88rem}
 .short-card dd{margin:0;text-align:right;font-weight:650}
 .short-card dt{color:var(--muted)}
+.hourly-card{box-shadow:0 3px 12px #172a3808}
+.hourly-card .legend{font-size:.86rem}
+.hourly-card .plot svg{overflow:hidden}
+.hourly-detail{display:block;min-height:1.5em;margin-top:3px;font-size:.88rem;font-weight:650}
+.hourly-table{margin-top:10px;font-size:.88rem}
+.hourly-table summary{cursor:pointer;color:var(--green);width:fit-content}
+.hourly-table table{min-width:0;margin-top:8px}
+.hourly-table th:first-child{position:static}
+.hourly-hit{cursor:pointer}
+.hourly-hit:focus-visible{outline:none;stroke:var(--green);stroke-width:2}
+.forecast-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin:24px 0 6px}
+.forecast-heading h2{margin:0}
 .map-options{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .map-options label{flex:1 1 152px;font-size:.86rem}
 .map-display{display:flex;align-items:flex-start;gap:6px}
@@ -92,20 +105,27 @@ a{color:var(--green)}
 <h1>METEO Śląsk</h1>
 <p id="report-date">Prognoza na 14 dni</p>
 </header>
-<div class="toolbar" aria-label="Wybór prognozy">
+<div class="toolbar" aria-label="Wybór lokalizacji">
 <label>Miasto<select id="city"></select></label>
-<label>Model<select id="model"></select></label>
 </div>
 <section id="warnings" class="alert-panel" role="status" aria-live="polite"></section>
 <section aria-labelledby="short-title">
-<h2 id="short-title">Warunki lokalne i prognoza na godzinę</h2>
+<h2 id="short-title">Pogoda teraz i na najbliższe godziny</h2>
 <div class="map-options" aria-label="Źródła warunków lokalnych">
-<label>Warunki teraz<select id="now-provider"><option value="openmeteo">Open-Meteo</option><option value="imgw">IMGW · pomiar stacji</option><option value="metno">MET Norway · prognoza</option></select></label>
-<label>Prognoza +1 h<select id="next-provider"><option value="openmeteo">Open-Meteo</option><option value="metno">MET Norway</option></select></label>
+<label>Źródło bieżącej pogody<select id="now-provider"></select></label>
+<label>Model prognozy godzinowej<select id="next-provider"></select></label>
 </div>
-<p id="short-meta" class="note"></p>
 <div id="short-cards" class="short-grid"></div>
+<article class="card hourly-card" aria-labelledby="hourly-title">
+<h2 id="hourly-title">Najbliższe 12 godzin</h2>
+<p id="hourly-meta" class="note" role="status"></p>
+<div id="hourly-data"></div>
+</article>
 </section>
+<div class="forecast-heading">
+<h2 class="section-title">Prognoza 14-dniowa</h2>
+<label>Model długoterminowy<select id="model"></select></label>
+</div>
 <p id="source-status" aria-live="polite"></p>
 <section class="summary" id="summary" aria-label="Podsumowanie"></section>
 <section class="charts" id="charts" aria-label="Wykresy prognozy"></section>
@@ -133,7 +153,7 @@ a{color:var(--green)}
 <table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
 </div>
 </section>
-<footer>Źródła warunków lokalnych: Open-Meteo, IMGW-PIB i <a href="https://www.met.no/en">MET Norway (CC BY 4.0)</a>. Dane: <a href="https://open-meteo.com/">Open-Meteo</a> (NOAA, ECMWF i DWD); ostrzeżenia, radar i pomiary: IMGW-PIB. Czas Europe/Warsaw. Dzień 07–19, noc 19–07 następnego dnia. Opad w mm obejmuje wodny równoważnik śniegu; cm śniegu są osobną miarą. Wiatr na wysokości 10 m. Prognoza jest migawką z podanego czasu.</footer>
+<footer>Prognozy: <a href="https://open-meteo.com/">Open-Meteo</a> (NOAA, ECMWF, DWD, DMI, Météo-France) i <a href="https://www.met.no/en">MET Norway (CC BY 4.0)</a>. Ostrzeżenia, radar i pomiary: IMGW-PIB. Czas Europe/Warsaw. Dzień 07–19, noc 19–07 następnego dnia. Opad w mm obejmuje wodny równoważnik śniegu. Wiatr na wysokości 10 m.</footer>
 <noscript>Włącz JavaScript, aby wyświetlić wykresy i tabele w tym pliku. Dane są zapisane lokalnie w pliku HTML.</noscript>
 </main>
 <!-- Granice: Natural Earth 1:50m. Zasięg i projekcja EPSG:3857: cfg.radar.imageBounds, meteo.imgw.pl/dyn/js/config.js. -->
@@ -373,7 +393,9 @@ function precipitationType(sample) {
 }
 function shortCard(label, windowLabel, sample, source, provider = "openmeteo") {
   const panel = element("article", undefined, "card short-card");
-  panel.append(element("h3", label), element("p", stampText(sample?.time_utc), "note"));
+  panel.append(element("h3", label));
+  if (sample) panel.append(element("strong", withUnit(sample.temperature_2m, "°C"), "short-temperature"));
+  if (sample?.time_utc) panel.append(element("p", stampText(sample.time_utc), "note"));
   if (source) panel.append(element("p", source, "note"));
   if (provider === "imgw" && sample?.time_utc && !fresh(sample.time_utc,150)) panel.append(element("p","Pomiar starszy niż 150 min","note"));
   if (!sample) {
@@ -385,7 +407,6 @@ function shortCard(label, windowLabel, sample, source, provider = "openmeteo") {
   const rain = Number.isFinite(sample.rain) && Number.isFinite(sample.showers) ?
     sample.rain + sample.showers : null;
   const rows = [
-    ["Temperatura", withUnit(sample.temperature_2m, "°C")],
     ["Opad · " + windowLabel, (sample.weatherName || precipitationType(sample)) + " · " + withUnit(sample.precipitation, "mm")],
     ["Deszcz / śnieg", withUnit(rain, "mm") + " / " + withUnit(sample.snowfall, "cm")],
     ["Wiatr", withUnit(sample.wind_speed_10m, "km/h") + windDirection],
@@ -394,33 +415,13 @@ function shortCard(label, windowLabel, sample, source, provider = "openmeteo") {
   ];
   const details = element("dl");
   for (const [i,[term,value]] of rows.entries()) {
-    if (provider === "imgw" && [1,2,4].includes(i)) continue;
-    if (provider === "metno" && [2,4].includes(i)) continue;
+    if (provider === "imgw" && [0,1,3].includes(i)) continue;
+    if (provider === "metno" && [1,3].includes(i)) continue;
     details.append(element("dt",term),element("dd",value));
   }
   panel.append(details);
   return panel;
 }
-function renderShortForecast() {
-  const saved = report.imgw?.short_forecast;
-  const data = directLocal && (!saved?.checked_utc || Date.parse(directLocal.checked_utc) > Date.parse(saved.checked_utc)) ? directLocal : saved;
-  const place = data?.cities?.[citySelect.value];
-  const checked = data?.checked_utc;
-  byId("short-meta").textContent = "Open-Meteo · prognoza modelowa · pobrano " + stampText(checked) +
-    (data?.status === "fallback" ? " · ostatnia dostępna prognoza" : data?.status === "direct" ? " · odczyt bezpośredni" : "") +
-    (checked && !fresh(checked) ? " · dane starsze niż 100 min" : "");
-  byId("short-cards").replaceChildren(
-    shortCard("Na czas odczytu", "ostatnie 15 min", place?.current, "Open-Meteo"),
-    shortCard("Godzinę później", "kolejne 60 min", place?.next, "Open-Meteo")
-  );
-  if (online && (nowProvider.value !== "openmeteo" || nextProvider.value !== "openmeteo")) {
-    if (nowProvider.value !== "openmeteo" && nextProvider.value !== "openmeteo") byId("short-meta").textContent = "";
-    renderSelectedProviders();
-  } else {
-    sourceVersion++;
-  }
-}
-
 const mapFields = {
   "radar": ["Radar opadów · SRI", "mm/h"],
   "t-2-agl": ["Temperatura na 2 m", "°C"],
@@ -583,88 +584,313 @@ function refresh(){
   byId("table-note").textContent=ensemble?"Na wykresach P50; cieniowanie P10–P90 dla serii liniowych. W tabeli P50 [P10; P90] · n = liczba członków z danymi. Kreska oznacza brak danych.":m.mode==="best_match"?"Szansa opadu to maksymalne prawdopodobieństwo godzinowe w danym oknie. Kreska oznacza brak danych.":"Wartości wiatru i porywów to maksima okresów. Kreska oznacza brak danych.";
 }
 const nowProvider = byId("now-provider"), nextProvider = byId("next-provider");
+const providers = {
+  openmeteo: "Open-Meteo · Best Match",
+  metno: "MET Norway",
+  imgw: "IMGW · pomiar stacji",
+  icon_eu: "DWD · ICON-EU",
+  dmi_harmonie_arome_europe: "DMI · HARMONIE-AROME",
+  meteofrance_arpege_europe: "Météo-France · ARPEGE Europe",
+};
+for (const [id,label] of Object.entries(providers)) {
+  option(nowProvider,id,label);
+  if (id !== "imgw") option(nextProvider,id,label);
+}
+
 const providerCache = new Map();
 let sourceVersion = 0;
 async function providerData(key,url,ttl) {
-  const old = providerCache.get(key);
-  if (old && Date.now() < old.until) return old.data;
-  const response = await fetch(url,{credentials:"omit",referrerPolicy:"origin",signal:AbortSignal.timeout(12000)});
-  if (!response.ok) throw new Error("HTTP "+response.status);
-  const data = await response.json();
-  const expiry = Date.parse(response.headers.get("Expires"));
-  providerCache.set(key,{data,until:Math.max(Date.now()+ttl,Number.isFinite(expiry)?expiry:0)});
-  return data;
+  const cached = providerCache.get(key);
+  if (cached && Date.now() < cached.until) return cached.request;
+  const entry = {until:Infinity};
+  entry.request = (async () => {
+    try {
+      const response = await fetch(url,{credentials:"omit",referrerPolicy:"origin",signal:AbortSignal.timeout(12000)});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      const expires = Date.parse(response.headers.get("Expires"));
+      entry.until = Math.max(Date.now()+ttl,Number.isFinite(expires)?expires:0);
+      return {data,checked:new Date().toISOString()};
+    } catch (error) {
+      providerCache.delete(key);
+      throw error;
+    }
+  })();
+  providerCache.set(key,entry);
+  return entry.request;
 }
-function metWeather(point,interval,minutes) {
+
+const hourSeconds = 3600;
+const utcHour = () => Math.floor(Date.now()/3600000)*hourSeconds;
+const hourText = new Intl.DateTimeFormat("pl-PL",{timeZone:"Europe/Warsaw",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const hourlySample = (data,i,key) => Number.isFinite(data[key]?.[i]) ? data[key][i] : null;
+function hourlyPoints(data,limit=15) {
+  const first = utcHour();
+  return (data?.time || []).flatMap((t,i) => Number.isInteger(t) && t >= first && t < first+limit*hourSeconds ?
+    [{time:t,temperature:hourlySample(data,i,"temperature_2m"),precipitation:hourlySample(data,i,"precipitation")}] : []);
+}
+function nextHours(points) {
+  const byTime = new Map((points || []).map(point => [point.time,point]));
+  const start = utcHour();
+  return Array.from({length:12},(_,i) => {
+    const t = start+(i+1)*hourSeconds;
+    return byTime.get(t) || {time:t,temperature:null,precipitation:null};
+  });
+}
+function metWeather(point,interval) {
   if (!point) return null;
   const v=point.data?.instant?.details || {};
   const symbol=interval?.summary?.symbol_code || "";
   const precipitation=interval?.details?.precipitation_amount ?? null;
-  const weatherName=precipitation===0?"Bez opadów":/sleet/.test(symbol)?"Deszcz ze śniegiem":/snow/.test(symbol)?"Śnieg":/rain/.test(symbol)?"Deszcz":precipitation==null?"Brak danych":"Opad";
-  return {time_utc:point.time, minutes, temperature_2m:v.air_temperature,
+  const weatherName=precipitation==null?"Brak danych":precipitation===0?"Bez opadów":/sleet/.test(symbol)?"Deszcz ze śniegiem":/snow/.test(symbol)?"Śnieg":/rain/.test(symbol)?"Deszcz":"Opad";
+  return {time_utc:point.time, temperature_2m:v.air_temperature,
     pressure_msl:v.air_pressure_at_sea_level, wind_direction_10m:v.wind_from_direction,
     wind_speed_10m:Number.isFinite(v.wind_speed)?Math.round(v.wind_speed*36)/10:null,
     precipitation,weatherName};
 }
-async function renderSelectedProviders() {
+
+async function hourlyProvider(id, coords) {
+  const [lat,lon] = coords;
+  if (id === "metno") {
+    const {data} = await providerData(id+":"+coords,
+      "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+lat+"&lon="+lon,900000);
+    const timeline = new Map(data.properties.timeseries.map(point => [Date.parse(point.time)/1000,point]));
+    const at = t => metWeather(timeline.get(t),timeline.get(t-hourSeconds)?.data?.next_1_hours);
+    const hour = utcHour();
+    const hourly = Array.from({length:12},(_,i) => {
+      const t = hour+(i+1)*hourSeconds;
+      const sample = at(t);
+      return {time:t,temperature:sample?.temperature_2m ?? null,precipitation:sample?.precipitation ?? null};
+    });
+    return {current:at(hour),next:at(hour+hourSeconds),hourly,
+      source:providers[id]+" · wydanie "+stampText(data.properties.meta.updated_at)};
+  }
+  const query = new URLSearchParams({latitude:lat,longitude:lon,timezone:"GMT",timeformat:"unixtime",
+    wind_speed_unit:"kmh",forecast_hours:"14",past_hours:"1",hourly:shortFields});
+  if (id === "openmeteo") {
+    Object.entries({current:shortFields,minutely_15:shortFields,forecast_minutely_15:"6",past_minutely_15:"1"})
+      .forEach(([key,value]) => query.set(key,value));
+  } else {
+    query.set("models",id);
+  }
+  const {data,checked} = await providerData(id+":"+coords,forecastApi+"?"+query,600000);
+  const dataset = data.hourly;
+  const hour = utcHour();
+  const hourly = hourlyPoints(dataset);
+  const at = t => {
+    const i = dataset.time.indexOf(t);
+    if (i < 0) return null;
+    return {...Object.fromEntries(shortFields.split(",").map(key => [key,hourlySample(dataset,i,key)])),
+      time_utc:new Date(t*1000).toISOString()};
+  };
+  const locals = id === "openmeteo" ? directShort(data,Date.now()) : {current:at(hour),next:at(hour+hourSeconds)};
+  return {...locals,hourly,source:providers[id]+" · pobrano "+stampText(checked)};
+}
+
+async function stationWeather(place) {
+  const station = report.imgw?.station_map?.[place];
+  if (!station?.id) throw new Error("Brak stacji");
+  const source = "Pomiar IMGW · "+(station.name || station.id)+(station.proxy?" · stacja zastępcza":"");
+  const saved = report.imgw?.observations?.stations?.[station.id];
+  const snapshot = saved ? {time_utc:saved.time_utc,temperature_2m:saved.temperature_c,wind_speed_10m:saved.wind_kmh} : null;
+  if (online) {
+    try {
+      const {data} = await providerData("imgw:"+station.id,
+        "https://danepubliczne.imgw.pl/api/data/synop/id/"+station.id,900000);
+      const term = new Date(data.data_pomiaru+"T"+String(data.godzina_pomiaru).padStart(2,"0")+":00:00Z");
+      const speed = parseFloat(data.predkosc_wiatru);
+      if (!saved || term.getTime() >= Date.parse(saved.time_utc)) {
+        return {source,current:{time_utc:term.toISOString(),temperature_2m:parseFloat(data.temperatura),
+          wind_speed_10m:Number.isFinite(speed)?Math.round(speed*36)/10:null,
+          wind_direction_10m:parseFloat(data.kierunek_wiatru),pressure_msl:parseFloat(data.cisnienie)}};
+      }
+    } catch { /* The embedded station observation remains available. */ }
+  }
+  return {source,current:snapshot};
+}
+
+let drawHourly = null, hourlySignature = "";
+function renderHourly(points, source) {
+  const rows = nextHours(points);
+  const signature = JSON.stringify([citySelect.value,nextProvider.value,source,rows]);
+  if (signature === hourlySignature) return;
+  hourlySignature = signature;
+  const data = byId("hourly-data");
+  const meta = byId("hourly-meta");
+  drawHourly = null;
+  const temperatures = rows.map(r => r.temperature).filter(Number.isFinite);
+  const amounts = rows.map(r => r.precipitation).filter(Number.isFinite);
+  if (!temperatures.length && !amounts.length) {
+    meta.textContent = "Prognoza godzinowa jest chwilowo niedostępna. "+source;
+    data.replaceChildren();
+    return;
+  }
+  meta.textContent = source+(temperatures.length < 12 || amounts.length < 12 ? " · dane częściowe" : "");
+  const legend = element("div",undefined,"legend");
+  for (const [label,color] of [["Temperatura · °C",palette.orange],["Opad · mm",palette.blue]]) {
+    const item = element("span",label), swatch = element("i");
+    swatch.style.background = color;
+    item.prepend(swatch);
+    legend.append(item);
+  }
+  const plot = element("div",undefined,"plot");
+  const detail = element("output",undefined,"hourly-detail");
+  detail.setAttribute("aria-live","polite");
+  const table = element("table");
+  const head = element("thead"), headings = element("tr"), body = element("tbody");
+  for (const title of ["Godzina","Temperatura","Opad"]) {
+    const th = element("th",title);
+    th.scope = "col";
+    headings.append(th);
+  }
+  head.append(headings);
+  for (const row of rows) {
+    const tr = element("tr"), th = element("th",stampText(new Date(row.time*1000).toISOString()));
+    th.scope = "row";
+    tr.append(th,element("td",withUnit(row.temperature,"°C")),element("td",withUnit(row.precipitation,"mm")));
+    body.append(tr);
+  }
+  table.append(head,body);
+  const details = element("details",undefined,"hourly-table");
+  details.append(element("summary","Tabela godzinowa"),table);
+
+  let width = 0;
+  let active = rows.findIndex(row => Number.isFinite(row.temperature) || Number.isFinite(row.precipitation));
+  const select = i => {
+    active = i;
+    const {time,temperature,precipitation} = rows[i];
+    detail.textContent = stampText(new Date(time*1000).toISOString())+" · "+withUnit(temperature,"°C")+
+      " · opad "+withUnit(precipitation,"mm");
+  };
+  drawHourly = () => {
+    const measured = Math.max(240,plot.clientWidth);
+    if (measured === width) return;
+    width = measured;
+    const height=175, left=34, right=width-36, top=24, bottom=144, slot=(right-left)/rows.length;
+    const x = i => left+(i+.5)*slot;
+    const low = temperatures.length ? Math.floor(Math.min(...temperatures)) : 0;
+    const high = Math.max(low+2,Math.ceil(Math.max(...temperatures,low)));
+    const precipMax = Math.max(1,Math.ceil(Math.max(...amounts,0)));
+    const scale = f => bottom-f*(bottom-top);
+    const tempY = t => scale((t-low)/(high-low));
+    const precipY = p => scale(p/precipMax);
+    const svg = svgEl("svg",{viewBox:"0 0 "+width+" "+height,role:"group","aria-label":"Temperatura i opady przez 12 godzin"});
+    for (let step=0;step<=4;step++) {
+      const f=step/4, y=scale(f);
+      svg.append(svgEl("line",{x1:left,x2:right,y1:y,y2:y,stroke:"#dde6e5"}));
+      if (temperatures.length) svg.append(svgEl("text",{x:left-5,y:y+4,"text-anchor":"end"},fmt.format(low+f*(high-low))));
+      if (amounts.length) svg.append(svgEl("text",{x:right+5,y:y+4},fmt.format(f*precipMax)));
+    }
+    svg.append(svgEl("text",{x:left-5,y:12,"text-anchor":"end"},"°C"),
+      svgEl("text",{x:right+5,y:12},"mm"));
+    let path="", connected=false;
+    const markers=[], targets=[];
+    rows.forEach((row,i) => {
+      const center=x(i);
+      if ((i % (width < 400 ? 3 : 2) === 0 && i < 10) || i === rows.length-1)
+        svg.append(svgEl("text",{x:center,y:165,"text-anchor":"middle"},hourText.format(row.time*1000)));
+      if (row.precipitation>0) {
+        const y=precipY(row.precipitation);
+        svg.append(svgEl("rect",{x:center-slot*.31,y,width:slot*.62,height:bottom-y,rx:2,fill:palette.blue,opacity:.8}));
+      }
+      if (Number.isFinite(row.temperature)) {
+        const y=tempY(row.temperature);
+        path+=(connected?" L":" M")+center+" "+y;
+        connected=true;
+        markers.push(svgEl("circle",{cx:center,cy:y,r:3,fill:palette.orange}));
+      } else {
+        connected=false;
+      }
+      const target = svgEl("rect",{x:left+i*slot,y:top,width:slot,height:bottom-top,
+        fill:"transparent",tabindex:0,role:"button",class:"hourly-hit",
+        "aria-label":stampText(new Date(row.time*1000).toISOString())+", "+withUnit(row.temperature,"°C")+
+          ", opad "+withUnit(row.precipitation,"mm")});
+      const show = () => {
+        select(i);
+        targets.forEach((mark,j) => mark.setAttribute("fill",i===j?"#00695d14":"transparent"));
+      };
+      for (const event of ["pointerenter","click","focus"]) target.addEventListener(event,show);
+      target.addEventListener("keydown",event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          show();
+        }
+      });
+      targets.push(target);
+    });
+    const selection = targets[active];
+    if (selection) selection.setAttribute("fill","#00695d14");
+    svg.append(svgEl("path",{d:path,fill:"none",stroke:palette.orange,"stroke-width":2.5}),...markers,...targets);
+    plot.replaceChildren(svg);
+  };
+  data.replaceChildren(legend,plot,detail,element("p","Słupek oznacza opad w godzinie kończącej się o podanej porze.","note"),details);
+  select(active);
+  drawHourly();
+}
+
+function renderShortForecast() {
   const version = ++sourceVersion;
   const place = citySelect.value;
-  const now = nowProvider.value, next = nextProvider.value;
-  if (now === "openmeteo" && next === "openmeteo") return;
-  const currentPanel = byId("short-cards").children[0];
-  const nextPanel = byId("short-cards").children[1];
-  if (now !== "openmeteo") currentPanel.replaceWith(providerNotice("Odczytuję dane źródłowe…"));
-  if (next === "metno") nextPanel.replaceWith(providerNotice("Odczytuję prognozę MET Norway…"));
-  const met = now === "metno" || next === "metno" ? (async()=>{
-    const [lat,lon] = placeCoordinates[place];
-    const raw = await providerData("metno:"+place,"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+lat+"&lon="+lon,3600000);
-    const timeline = raw.properties.timeseries;
-    const time = Math.floor(Date.now()/3600000)*3600000;
-    const index = timeline.findIndex(p=>Date.parse(p.time)===time);
-    if (index < 0) throw new Error("Brak bieżącego terminu MET Norway");
-    const current=timeline[index], following=timeline[index+1], interval=current.data?.next_1_hours;
-    return {current:metWeather(current,timeline[index-1]?.data?.next_1_hours,60),
-      next:Date.parse(following?.time)===time+3600000 ? metWeather(following,interval,60) : null,
-      updated:raw.properties.meta.updated_at};
-  })() : Promise.resolve(null);
-  const synop = now === "imgw" ? (async()=>{
-    const station = report.imgw?.station_map?.[place];
-    if (!station?.id) throw new Error("Brak stacji");
-    const observation = await providerData("imgw:"+station.id,"https://danepubliczne.imgw.pl/api/data/synop/id/"+station.id,900000);
-    const term = new Date(observation.data_pomiaru+"T"+String(observation.godzina_pomiaru).padStart(2,"0")+":00:00Z");
-    const speed = Number(observation.predkosc_wiatru);
-    const data = {time_utc:term.toISOString(), temperature_2m:parseFloat(observation.temperatura),
-      pressure_msl:parseFloat(observation.cisnienie), wind_direction_10m:parseFloat(observation.kierunek_wiatru),
-      wind_speed_10m:observation.predkosc_wiatru!=null && Number.isFinite(speed)?Math.round(speed*36)/10:null};
-    const label = "Pomiar IMGW · "+(observation.stacja || station.name || station.id);
-    return {data,label:label+(station.proxy?" · stacja zastępcza":"")};
-  })() : Promise.resolve(null);
-  const [m,s] = await Promise.allSettled([met,synop]);
-  if (version !== sourceVersion) return;
+  const selected = [nowProvider.value,nextProvider.value];
+  const saved = report.imgw?.short_forecast;
+  const stored = [saved,directLocal].filter(item => item?.cities?.[place])
+    .sort((a,b) => Date.parse(b.checked_utc)-Date.parse(a.checked_utc))[0];
+  const snapshot = stored?.cities[place];
+  const checked = stored?.checked_utc;
+  const storedLabel = providers.openmeteo+" · pobrano "+stampText(checked)+
+    (checked && !fresh(checked)?" · dane starsze niż 100 min":"");
+  const choices = new Map();
+  const get = id => {
+    if (!choices.has(id)) choices.set(id,id === "imgw" ? stationWeather(place) : hourlyProvider(id,placeCoordinates[place]));
+    return choices.get(id);
+  };
   const cards = byId("short-cards");
-  if (now === "imgw") cards.children[0].replaceWith(s.status==="fulfilled" ?
-    shortCard("Bieżące warunki","",s.value.data,s.value.label,"imgw") : providerNotice("Nie można pobrać pomiaru IMGW."));
-  if (now === "metno") cards.children[0].replaceWith(m.status==="fulfilled" ?
-    shortCard("Bieżące warunki","poprzednia godzina",m.value.current,"Prognoza MET Norway · wydanie "+stampText(m.value.updated),"metno") :
-    providerNotice("Prognoza MET Norway jest chwilowo niedostępna."));
-  if (next === "metno") cards.children[1].replaceWith(m.status==="fulfilled" ?
-    shortCard("Godzinę później","kolejna godzina",m.value.next,"Prognoza MET Norway · wydanie "+stampText(m.value.updated),"metno") :
-    providerNotice("Prognoza MET Norway jest chwilowo niedostępna."));
+  const title = ["Teraz",selected[1] === "openmeteo" ? "Godzinę po odczycie" : "Następna pełna godzina"];
+  const hourlyId = selected[1];
+  const thisHour = utcHour();
+  const snapshotHours = nextHours(snapshot?.hourly);
+  const fullOutlook = snapshotHours.every(r => Number.isFinite(r.temperature) && Number.isFinite(r.precipitation));
+  const nowLive = !fresh(snapshot?.current?.time_utc,45);
+  const nextLive = !snapshot?.next?.time_utc || Date.parse(snapshot.next.time_utc)<(thisHour+hourSeconds)*1000;
+  const defaultLive = selected.some((id,i) => id==="openmeteo" && (i===0?nowLive:nextLive||!fullOutlook));
+  cards.replaceChildren(...selected.map((id,i) => {
+    if (id !== "openmeteo") return providerNotice("Pobieram dane · "+providers[id]+"…");
+    return shortCard(title[i],i===0?"ostatnie 15 min":"kolejne 60 min",i===0?snapshot?.current:snapshot?.next,"Prognoza · "+storedLabel);
+  }));
+  if (hourlyId === "openmeteo") renderHourly(snapshot?.hourly,storedLabel);
+  else if (byId("hourly-data").dataset.selection !== place+":"+hourlyId) {
+    drawHourly = null;
+    hourlySignature = "";
+    byId("hourly-meta").textContent = "Pobieram prognozę · "+providers[hourlyId]+"…";
+    byId("hourly-data").replaceChildren();
+  }
+  byId("hourly-data").dataset.selection = place+":"+hourlyId;
+  selected.forEach((id,i) => {
+    if (id === "openmeteo" && (!online || !defaultLive)) return;
+    get(id).then(result => {
+      if (sourceVersion !== version) return;
+      const sample = i===0 ? result.current : result.next;
+      const windowLabel = i===0 && id==="openmeteo" ? "ostatnie 15 min" : i===1 && id==="openmeteo" ? "kolejne 60 min" : "godzina do wskazanej pory";
+      if (sample || id !== "openmeteo") cards.children[i].replaceWith(shortCard(title[i],windowLabel,sample,
+        (id === "imgw" ? "" : "Prognoza · ")+result.source,id));
+      if (i===1 && result.hourly?.some(r => Number.isFinite(r.temperature)||Number.isFinite(r.precipitation))) {
+        renderHourly(result.hourly,result.source);
+      } else if (i===1 && id!=="openmeteo") {
+        renderHourly([],result.source);
+      }
+    }).catch(() => {
+      if (sourceVersion !== version || id === "openmeteo") return;
+      cards.children[i].replaceWith(providerNotice("Dane chwilowo niedostępne · "+providers[id]+"."));
+      if (i===1) renderHourly([],providers[id]);
+    });
+  });
 }
 function providerNotice(message) {
   const card = element("article",undefined,"card short-card");
   card.append(element("p",message,"note"));
   return card;
 }
-nowProvider.addEventListener("change",renderShortForecast);
-nextProvider.addEventListener("change",renderShortForecast);
 
-citySelect.addEventListener("change",refresh);
-modelSelect.addEventListener("change",refresh);
-const online = location.protocol === "https:" || location.protocol === "http:";
-nowProvider.disabled = nextProvider.disabled = !online;
-refresh();
-setInterval(renderWarnings,60000);
 async function readJson(url) {
   const response = await fetch(url, {
     cache: "no-store",
@@ -803,8 +1029,7 @@ async function updateDirectForecastIfNeeded() {
     const [name,[lat,lon]] = points[i];
     if (!Number.isFinite(data.latitude) || !Number.isFinite(data.longitude) ||
         Math.abs(data.latitude-lat) > .1 || Math.abs(data.longitude-lon) > .1) throw new Error("Nieoczekiwany punkt danych");
-    const near = directShort(data,stamp);
-    if (near) local[name] = near;
+    local[name] = {...directShort(data,stamp),hourly:hourlyPoints(data.hourly)};
     return {name, rows:directRows(data.hourly,stamp)};
   });
   if (cities.some(city => !city.rows.some(row => Number.isFinite(row.tmax_c)))) throw new Error("Brak prognozy dziennej");
@@ -814,10 +1039,18 @@ async function updateDirectForecastIfNeeded() {
 }
 
 function acceptImgw(next) {
-  const found = Date.parse(next?.warnings?.checked_utc);
-  const known = Date.parse(report.imgw?.warnings?.checked_utc);
-  if (!Number.isFinite(found) || (Number.isFinite(known) && found <= known)) return false;
-  report.imgw = next;
+  const previous = report.imgw || {};
+  const changed = {};
+  for (const key of ["warnings","radar","observations","map_catalog","short_forecast"]) {
+    const found = Date.parse(next?.[key]?.checked_utc);
+    const known = Date.parse(previous[key]?.checked_utc);
+    if (Number.isFinite(found) && (!Number.isFinite(known) || found > known)) changed[key] = next[key];
+  }
+  if (!Object.keys(changed).length) return false;
+  report.imgw = {...previous,...next};
+  for (const key of ["warnings","radar","observations","map_catalog","short_forecast"]) {
+    report.imgw[key] = changed[key] || previous[key];
+  }
   return true;
 }
 
@@ -846,6 +1079,7 @@ async function updateDashboard() {
     const forecastChanged = forecast.status === "fulfilled" && acceptForecast(forecast.value);
     if (forecastChanged) refresh();
     else if (imgwChanged) { renderWarnings(); renderImgw(); }
+    else renderShortForecast();
     try {
       if (await updateDirectForecastIfNeeded()) refresh();
     } catch { /* Leave the dated snapshot in place. */ }
@@ -853,6 +1087,16 @@ async function updateDashboard() {
     refreshingDashboard = false;
   }
 }
+
+const online = location.protocol === "https:" || location.protocol === "http:";
+nowProvider.disabled = nextProvider.disabled = !online;
+nowProvider.addEventListener("change",renderShortForecast);
+nextProvider.addEventListener("change",renderShortForecast);
+citySelect.addEventListener("change",refresh);
+modelSelect.addEventListener("change",refresh);
+new ResizeObserver(() => drawHourly?.()).observe(byId("hourly-data"));
+refresh();
+setInterval(renderWarnings,60000);
 
 if (online) {
   const update = () => { updateWarnings(); updateDashboard(); };
