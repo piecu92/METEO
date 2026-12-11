@@ -18,3 +18,18 @@ python3 collector.py --output .
 ```
 
 Dane NOAA i ECMWF za pośrednictwem [Open-Meteo](https://open-meteo.com/). [Warunki publicznego API](https://open-meteo.com/en/terms).
+
+## Interaktywny raport HTML
+
+`METEO-Slask.html` jest generowany automatycznie po każdym pobraniu. Pobierz go
+z repozytorium lub z sekcji Artifacts ostatniego przebiegu Actions i otwórz
+w przeglądarce. Nie wymaga połączenia z internetem po pobraniu. Możesz zmienić
+miasto i model, zobaczyć wykresy temperatury, opadów, śniegu i wiatru oraz
+pełną tabelę dzienną i nocną. Wiatr i porywy są w km/h na wysokości 10 m;
+podano maksima okresów. Dla zespołów P50 [P10; P90] obliczono z maksimów
+poszczególnych członków. Suma median okresów nie jest medianą łącznej sumy
+opadu w zespole.
+
+```sh
+python3 dashboard.py
+```

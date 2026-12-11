@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METEO Śląsk – prognoza 14-dniowa</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#4e626e;--line:#dce4e4;--paper:#f0f3f0;--card:#fff;--green:#00695d;--blue:#285a9c;--orange:#ad492c;--violet:#73549d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1220px;margin:auto;padding:28px clamp(14px,4vw,48px) 48px}
+header{background:#183c3b;color:white;border-radius:20px;padding:clamp(20px,4vw,40px);margin-bottom:20px}
+h1,h2,p{margin:0}
+header .overline{color:#abded3;letter-spacing:.08em;font-size:.81rem;font-weight:650}
+h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.04;margin:9px 0 12px}
+header p{color:#deeeeb}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:18px 0 9px}
+label{display:grid;gap:4px;font-weight:650;flex:0 1 270px;min-width:0}
+select{font:inherit;color:inherit;background:white;border:1px solid #aebebe;padding:8px 11px;border-radius:9px;min-width:0}
+:focus-visible{outline:3px solid #a35816;outline-offset:3px}
+#source-status,.sub,p.note{color:var(--muted);font-size:.87rem}
+.summary,.charts{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0}
+.charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.table-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.summary .value{font-size:clamp(1.38rem,3vw,2rem);font-weight:720;letter-spacing:-.03em;display:block;margin:3px 0}
+h2{font-size:1.13rem;line-height:1.3}
+.legend{display:flex;gap:5px 13px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:.78rem}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:7px;border-radius:2px;display:inline-block}
+.plot svg{display:block;width:100%;height:auto;margin-top:4px;overflow:visible}
+.plot text{fill:var(--muted);font:12px system-ui,sans-serif}
+.table-card{margin-top:16px}
+.table-scroll{overflow:auto;max-width:100%;margin-top:9px}
+table{width:100%;border-collapse:collapse;min-width:950px;font-variant-numeric:tabular-nums;font-size:.84rem;text-align:right}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:#e8f0ed;vertical-align:bottom}
+tbody tr:nth-child(even){background:#f6f8f6}
+th:first-child{text-align:left;position:sticky;left:0;background:#f2f6f3}
+tr:last-child td,tr:last-child th{border-bottom:0}
+footer{color:var(--muted);font-size:.83rem;margin-top:16px}
+a{color:var(--green)}
+@media(max-width:770px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.charts{grid-template-columns:minmax(0,1fr)}main{padding-top:14px}}
+@media print{body{background:white}main{padding:0}header{background:white;color:var(--ink);border:1px solid var(--line)}header .overline,header p{color:var(--ink)}.card{break-inside:avoid}.table-card{break-before:page}.table-scroll{overflow:visible}table{min-width:0;font-size:7pt}th,td{padding:3px}.toolbar{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="overline">MONITORING ZIMY · CZĘSTOCHOWA I GLIWICE</p>
+<h1>METEO Śląsk</h1>
+<p id="report-date">Prognoza na 14 dni</p>
+</header>
+<div class="toolbar" aria-label="Wybór prognozy">
+<label>Miasto<select id="city"></select></label>
+<label>Model<select id="model"></select></label>
+</div>
+<p id="source-status" aria-live="polite"></p>
+<section class="summary" id="summary" aria-label="Podsumowanie"></section>
+<section class="charts" id="charts" aria-label="Wykresy prognozy"></section>
+<section class="table-card">
+<h2>Dane dzień po dniu</h2>
+<p class="note" id="table-note"></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Dane prognozy, przewijanie poziome">
+<table><thead id="table-head"></thead><tbody id="table-body"></tbody></table>
+</div>
+</section>
+<footer>Dane: <a href="https://open-meteo.com/">Open-Meteo</a> (NOAA i ECMWF). Czas Europe/Warsaw. Dzień 07–19, noc 19–07 następnego dnia. Opad w mm obejmuje wodny równoważnik śniegu; cm śniegu są osobną miarą. Wiatr na wysokości 10 m. Prognoza jest migawką z podanego czasu.</footer>
+<noscript>Włącz JavaScript, aby wyświetlić wykresy i tabele w tym pliku. Dane są zapisane lokalnie w pliku HTML.</noscript>
+</main>
+<script id="data" type="application/json">__METEO_DATA__</script>
+<script>
+"use strict";
+const report = JSON.parse(document.getElementById("data").textContent);
+const byId = id => document.getElementById(id);
+const cities = [...new Set(report.models.flatMap(model => (model.cities || []).map(city => city.name)))];
+const citySelect = byId("city");
+const modelSelect = byId("model");
+const fmt = new Intl.NumberFormat("pl-PL", {maximumFractionDigits:2});
+const time = new Intl.DateTimeFormat("pl-PL",{timeZone:"Europe/Warsaw",dateStyle:"medium",timeStyle:"short"});
+const date = value => String(value).slice(5).split("-").reverse().join(".");
+const values = cell => typeof cell === "number" ? cell : cell?.p50 ?? null;
+const metric = cell => {
+  if (typeof cell === "number") return fmt.format(cell);
+  if (!cell) return "—";
+  return fmt.format(cell.p50) + " [" + fmt.format(cell.p10) + "; " + fmt.format(cell.p90) + "] · n=" + cell.n;
+};
+const palette = {green:"#00695d",blue:"#285a9c",orange:"#ad492c",violet:"#73549d"};
+const series = (key,label,color,dashed=false) => ({key,label,color:palette[color],dashed});
+const defs = [
+  {title:"Temperatura",unit:"°C",note:"Maksimum dnia i minimum nocy",style:"line",series:[
+    series("tmax_c","Maks. dzień","orange"),series("tmin_night_c","Min. noc","blue")]},
+  {title:"Opady",unit:"mm",note:"Suma opadu w ciągu dnia i nocy",style:"bar",series:[
+    series("precip_day_mm","Dzień","green"),series("precip_night_mm","Noc","blue")]},
+  {title:"Wiatr",unit:"km/h",note:"Maksimum prędkości i porywów w każdym okresie",style:"line",series:[
+    series("wind_day_max_kmh","Wiatr dzień","green"),series("wind_night_max_kmh","Wiatr noc","blue"),
+    series("gust_day_max_kmh","Porywy dzień","orange",true),series("gust_night_max_kmh","Porywy noc","violet",true)]},
+  {title:"Śnieg",unit:"cm",note:"Opad śniegu i pokrywa o 07:00 następnego dnia",style:"line",series:[
+    series("snow_day_cm","Opad dzień","green"),series("snow_night_cm","Opad noc","blue"),series("snow_depth_next_07_cm","Pokrywa","violet",true)]}
+];
+const option = (select,value,label) => select.add(new Option(label,value));
+cities.forEach(name => option(citySelect,name,name));
+report.models.forEach((m,i) => option(modelSelect,String(i),m.name+(m.status==="error"?" · brak danych":"")));
+const initialModel = report.models.findIndex(m => m.name === "Ogólna" && m.cities?.length);
+modelSelect.value = String(initialModel >= 0 ? initialModel : report.models.findIndex(m => m.cities?.length));
+function element(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(cls) node.className=cls;
+  return node;
+}
+function svgEl(tag,attrs={},text){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,String(v)));
+  if(text!==undefined) node.textContent=text;
+  return node;
+}
+function chart(rows,def){
+  const card=element("article",undefined,"card");
+  card.append(element("h2",def.title+" · "+def.unit),element("p",def.note,"sub"));
+  const legend=element("div",undefined,"legend");
+  const active=def.series.filter(s=>rows.some(r=>values(r[s.key])!==null));
+  for (const s of active){
+    const swatch=element("i");
+    swatch.style.background=s.color;
+    const label=element("span",s.label);
+    label.prepend(swatch);
+    legend.append(label);
+  }
+  if(!active.length){card.append(element("p","Brak danych z wybranego modelu.","note"));return card;}
+  card.append(legend);
+  if (active.length<def.series.length) card.append(element("p","Brak danych: "+def.series.filter(s=>!active.includes(s)).map(s=>s.label).join(", ")+".","note"));
+  const plot=element("div",undefined,"plot");
+  const svg=svgEl("svg",{viewBox:"0 0 470 210",role:"img","aria-label":def.title+" dla 14 dni"});
+  const data=active.flatMap(s=>rows.map(r=>values(r[s.key])).filter(x=>x!==null));
+  const min=Math.min(0,...data), max=Math.max(0,...data);
+  const desired=Math.max((max-min)/4,def.unit==="°C"?1:.1);
+  const power=10**Math.floor(Math.log10(desired));
+  const step=[1,2,2.5,5,10].find(c=>c*power>=desired)*power;
+  const lo=Math.floor(min/step)*step, hi=Math.max(lo+step,Math.ceil(max/step)*step);
+  const left=41,right=454,top=14,bottom=181,slot=(right-left)/rows.length;
+  const x = i=>left+(i+.5)*slot;
+  const y = v=>bottom-(v-lo)/(hi-lo)*(bottom-top);
+  for(let n=0;n<=Math.round((hi-lo)/step);n++){
+    const v=lo+n*step;
+    svg.append(svgEl("line",{x1:left,x2:right,y1:y(v),y2:y(v),stroke:v===0?"#95aba9":"#dde6e5"}));
+    svg.append(svgEl("text",{x:left-6,y:y(v)+4,"text-anchor":"end"},fmt.format(Math.abs(v)<1e-8?0:v)));
+  }
+  rows.forEach((r,i)=>{
+    if((i%2===0&&i!==rows.length-2)||i===rows.length-1)
+      svg.append(svgEl("text",{x:x(i),y:201,"text-anchor":"middle"},date(r.date)));
+  });
+  active.forEach((s,j)=>{
+    let path="", connected=false;
+    rows.forEach((r,i)=>{
+      const v=values(r[s.key]);
+      if(v===null){connected=false;return;}
+      let mark;
+      if(def.style==="bar"){
+        const w=Math.min(11,slot*.36);
+        mark=svgEl("rect",{x:x(i)+(j-(active.length-1)/2)*(w+2)-w/2,y:y(v),width:w,height:Math.max(.7,y(0)-y(v)),rx:2,fill:s.color});
+      }else{
+        path+=(connected?" L":" M")+x(i)+" "+y(v);
+        connected=true;
+        mark=svgEl("circle",{cx:x(i),cy:y(v),r:3,fill:s.color});
+      }
+      mark.append(svgEl("title",{},date(r.date)+" · "+s.label+" · "+metric(r[s.key])+" "+def.unit));
+      svg.append(mark);
+    });
+    if(path) svg.append(svgEl("path",{d:path,fill:"none",stroke:s.color,"stroke-width":2,"stroke-dasharray":s.dashed?"4 3":"","pointer-events":"none"}));
+  });
+  plot.append(svg);card.append(plot);return card;
+}
+function summaryCard(label,v,unit,detail){
+  const card=element("div",undefined,"card");
+  card.append(element("p",label,"sub"),element("strong",v===null?"—":fmt.format(v)+" "+unit,"value"),element("p",detail,"sub"));
+  return card;
+}
+function extrema(rows,keys,which){
+  const entries=rows.flatMap(r=>keys.map(key=>({v:values(r[key]),date:r.date,key}))).filter(e=>e.v!==null);
+  const entry=entries.reduce((a,b)=>a===null||(which==="min"?b.v<a.v:b.v>a.v)?b:a,null);
+  return [entry?.v??null, entry?date(entry.date)+(entry.key.includes("night")?" · noc":" · dzień"):"Brak pełnych danych"];
+}
+const tableCols = [
+ ["tmax_c","T maks. dzień °C"],["tmin_night_c","T min. noc °C"],["precip_day_mm","Opad dzień mm"],["precip_night_mm","Opad noc mm"],
+ ["wind_day_max_kmh","Wiatr dzień km/h"],["wind_night_max_kmh","Wiatr noc km/h"],["gust_day_max_kmh","Poryw dzień km/h"],["gust_night_max_kmh","Poryw noc km/h"],
+ ["snow_day_cm","Śnieg dzień cm"],["snow_night_cm","Śnieg noc cm"],["snow_depth_next_07_cm","Pokrywa 07:00 cm"],
+ ["type_day","Typ opadu dzień"],["type_night","Typ opadu noc"]
+];
+function refresh(){
+  const m=report.models[Number(modelSelect.value)];
+  const rows=m.cities?.find(city=>city.name===citySelect.value)?.rows || [];
+  const ensemble=m.name==="GEFS"||m.name==="ECMWF ENS";
+  byId("report-date").textContent=(rows.length?date(rows[0].date)+"–"+date(rows.at(-1).date)+" · ":"")+"Pobrano "+time.format(new Date(report.generated_utc));
+  const status={ok:"pełne dane temperatury i opadów",partial:"dane częściowe",error:"brak danych"}[m.status] || "status nieznany";
+  const run=m.exact_run_utc?" · cykl "+time.format(new Date(m.exact_run_utc)):" · seria operacyjna";
+  byId("source-status").textContent=m.model_id+" · "+status+(m.mode==="best_match"?" · prognoza ogólna":run);
+  const tMin=extrema(rows,["tmin_night_c"],"min"), tMax=extrema(rows,["tmax_c"],"max");
+  const gust=extrema(rows,["gust_day_max_kmh","gust_night_max_kmh"],"max");
+  const precip=rows.flatMap(r=>[values(r.precip_day_mm),values(r.precip_night_mm)]);
+  const complete=precip.length===28&&precip.every(v=>v!==null);
+  byId("summary").replaceChildren(
+    summaryCard("Najcieplejszy dzień",tMax[0],"°C",tMax[1]),
+    summaryCard("Najzimniejsza noc",tMin[0],"°C",tMin[1]),
+    summaryCard(ensemble?"Suma median okresów":"Łączny opad przez 14 dni",complete?precip.reduce((a,b)=>a+b,0):null,"mm",complete?"Dzień i noc":"Brak kompletu okresów"),
+    summaryCard("Najsilniejszy poryw",gust[0],"km/h",gust[1])
+  );
+  byId("charts").replaceChildren(...defs.map(def=>chart(rows,def)));
+  const cols=tableCols.filter(([key])=>!(ensemble&&key.startsWith("type_")));
+  if (ensemble) cols.push(["p_tmin_below_minus10_pct","Mróz poniżej −10°C %"],["p_snow_at_least_0_1cm_pct","Śnieg ≥0,1 cm %"]);
+  if (m.mode==="best_match") cols.push(["precip_probability_max_day_pct","Szansa opadu dzień %"],["precip_probability_max_night_pct","Szansa opadu noc %"]);
+  const head=element("tr");
+  for (const title of ["Data",...cols.map(c=>c[1])]){
+    const cell=element("th",title);cell.scope="col";head.append(cell);
+  }
+  byId("table-head").replaceChildren(head);
+  byId("table-body").replaceChildren(...rows.map(r=>{
+    const tr=element("tr");
+    const day=element("th",r.date);day.scope="row";tr.append(day);
+    for(const [key] of cols) tr.append(element("td",key.startsWith("type_")?(r[key]||"—"):metric(r[key])));
+    return tr;
+  }));
+  byId("table-note").textContent=ensemble?"Na wykresach P50. W tabeli P50 [P10; P90] · n = liczba członków z danymi. Kreska oznacza brak danych.":m.mode==="best_match"?"Szansa opadu to maksymalne prawdopodobieństwo godzinowe w danym oknie. Kreska oznacza brak danych.":"Wartości wiatru i porywów to maksima okresów. Kreska oznacza brak danych.";
+}
+citySelect.addEventListener("change",refresh);
+modelSelect.addEventListener("change",refresh);
+refresh();
+</script>
+</body>
+</html>

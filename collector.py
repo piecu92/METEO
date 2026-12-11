@@ -21,6 +21,8 @@ MODELS = [
 ]
 BASE = ['temperature_2m', 'precipitation', 'snowfall']
 EXTRA = ['snow_depth', 'weather_code']
+WIND_VARIABLES = ['wind_speed_10m', 'wind_gusts_10m']
+WIND_KEYS = ('wind_day_max_kmh','wind_night_max_kmh','gust_day_max_kmh','gust_night_max_kmh')
 CORE = ('tmax_c', 'tmin_night_c', 'precip_day_mm', 'precip_night_mm')
 REPORT_DAYS = 14
 FORECAST = 'https://api.open-meteo.com/v1/forecast'
@@ -107,6 +109,10 @@ def row(h,times,day,suffix=''):
        'snow_day_cm':metric(get('snowfall'),pd,sum,day_hours),
        'snow_night_cm':metric(get('snowfall'),pn,sum,night_hours),
        'snow_depth_next_07_cm':snowdepth(get('snow_depth'),times,c),
+       'wind_day_max_kmh':metric(get('wind_speed_10m'),td,max,day_hours+1),
+       'wind_night_max_kmh':metric(get('wind_speed_10m'),tn,max,night_hours+1),
+       'gust_day_max_kmh':metric(get('wind_gusts_10m'),pd,max,day_hours),
+       'gust_night_max_kmh':metric(get('wind_gusts_10m'),pn,max,night_hours),
        'precip_probability_max_day_pct':metric(get('precipitation_probability'),pd,max,day_hours),
        'precip_probability_max_night_pct':metric(get('precipitation_probability'),pn,max,night_hours)}
     r['type_day']=kind(get('weather_code'),pd,r['precip_day_mm'],r['snow_day_cm'])
@@ -119,7 +125,7 @@ def quantile(values,p):
 
 def aggregate_ensemble(rows, expected):
     result={'date':rows[0]['date'] if rows else None,'members_expected':expected,'members_received':len(rows)}
-    for key in ('tmax_c','tmin_night_c','precip_day_mm','precip_night_mm','snow_day_cm','snow_night_cm','snow_depth_next_07_cm'):
+    for key in ('tmax_c','tmin_night_c','precip_day_mm','precip_night_mm','snow_day_cm','snow_night_cm','snow_depth_next_07_cm',*WIND_KEYS):
         values=[r[key] for r in rows if valid(r.get(key))]
         result[key]={'n':len(values),'p10':quantile(values,.1),'p50':quantile(values,.5),'p90':quantile(values,.9)} if values else None
     cold=[r['tmin_night_c'] for r in rows if valid(r.get('tmin_night_c'))]
@@ -133,14 +139,16 @@ def request_data(url, model, run=None):
     params = {
         'latitude': ','.join(str(city[1]) for city in CITIES),
         'longitude': ','.join(str(city[2]) for city in CITIES),
-        'models': model, 'timezone': 'Europe/Warsaw', 'timeformat': 'unixtime',
+        'models': model, 'timezone': 'Europe/Warsaw', 'timeformat': 'unixtime', 'wind_speed_unit': 'kmh',
     }
     params['forecast_days'] = REPORT_DAYS + 1
     if run:
         params['run'] = run
-    variable_sets = [BASE+EXTRA, BASE+['weather_code'], BASE, BASE[:2]]
-    if model == 'best_match':
-        variable_sets = [BASE+EXTRA+['precipitation_probability'], *variable_sets]
+    preferred = BASE+EXTRA+(['precipitation_probability'] if model == 'best_match' else [])
+    variable_sets = [
+        preferred+WIND_VARIABLES, preferred+WIND_VARIABLES[:1], preferred,
+        BASE+WIND_VARIABLES, BASE+WIND_VARIABLES[:1], BASE, BASE[:2],
+    ]
     for index, variables in enumerate(variable_sets):
         try:
             result = get_json(url, {**params, 'hourly': ','.join(variables)})
@@ -246,6 +254,9 @@ def render(report):
                 out[-2] += ' Maks. godz. szansa dzień % | Maks. godz. szansa noc % |'
                 out[-1] += '---|---|'
                 keys += ['precip_probability_max_day_pct','precip_probability_max_night_pct']
+            out[-2] += ' Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |'
+            out[-1] += '---|---|---|---|'
+            keys += list(WIND_KEYS)
             for r in city['rows']:out.append('| '+' | '.join(f(r.get(k)) for k in keys)+' |')
     return '\n'.join(out)+'\n'
 
@@ -254,11 +265,14 @@ def self_test():
     start=datetime.combine(day,dtime(0),TZ).astimezone(UTC)
     times=[start+timedelta(hours=i) for i in range(48)]
     h={'temperature_2m':[float(i) for i in range(48)],'precipitation':[1.0]*48,
-       'snowfall':[.5]*48,'snow_depth':[.2]*48,'weather_code':[71]*48}
+       'snowfall':[.5]*48,'snow_depth':[.2]*48,'weather_code':[71]*48,
+       'wind_speed_10m':[15]*48,'wind_gusts_10m':[35]*48}
     r=row(h,times,day)
     assert r['tmax_c']==19 and r['tmin_night_c']==19 and r['precip_day_mm']==12
     assert r['precip_night_mm']==12 and r['snow_depth_next_07_cm']==20
-    e=aggregate_ensemble([r,dict(r,tmin_night_c=-15)],31)
+    assert r['wind_day_max_kmh']==15 and r['gust_night_max_kmh']==35
+    e=aggregate_ensemble([r,dict(r,tmin_night_c=-15,gust_night_max_kmh=45)],31)
+    assert e['gust_night_max_kmh']['p50']==40
     assert e['p_tmin_below_minus10_pct']==50 and e['p_snow_at_least_0_1cm_pct']==100
     assert e['tmin_night_c']['p50']==2
     h['precipitation'][8]=None
