@@ -7,6 +7,7 @@ on:
     paths:
       - collector.py
       - imgw.py
+      - refresh-request.txt
       - dashboard.py
       - dashboard.template.html
       - .github/workflows/weather.yml

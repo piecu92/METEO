@@ -69,3 +69,12 @@ oraz wiatr; okresy sum opadów i pomiary porywów wymagają dodatkowych danych.
 
 Źródło danych pomiarowych i ostrzeżeń: IMGW-PIB,
 https://danepubliczne.imgw.pl/pl/apiinfo. Radar: IMGW-PIB (SRI).
+
+## Źródła lokalne i odświeżanie awaryjne
+
+Pola „Warunki teraz” i „Prognoza +1 h” pozwalają wybrać Open-Meteo,
+prognozę MET Norway (CC BY 4.0) lub pomiar IMGW SYNOP dla bieżących warunków.
+Dostępność parametrów zależy od wybranego źródła. Strona pobiera te dane po
+wyborze źródła. Gdy migawka GitHub Pages jest starsza niż 75 minut, strona
+pobiera prognozę ogólną i dane godzinowe bezpośrednio z Open-Meteo.
+Po zmianie `refresh-request.txt` GitHub Actions wykonuje pełną aktualizację.
