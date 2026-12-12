@@ -87,7 +87,7 @@ a{color:var(--green)}
 .map-display{display:flex;align-items:flex-start;gap:6px}
 .map-display .radar-map{flex:1 1 0;min-width:0}
 .map-legend{display:grid;justify-items:center;gap:4px;padding-top:5px;font-size:.72rem;color:var(--muted)}
-.map-legend img{width:36px;max-height:320px;object-fit:contain}
+.map-legend img{width:clamp(64px,18vw,120px);max-height:320px;object-fit:contain}
 @media(max-width:640px){.short-grid{grid-template-columns:minmax(0,1fr)}}
 .radar-credit{font-size:.77rem;color:var(--muted);margin-top:4px}
 .section-title{margin:28px 0 6px;font-size:1.35rem}
@@ -139,7 +139,7 @@ a{color:var(--green)}
 <h2>Mapa pogody IMGW</h2>
 <div class="map-options">
 <label>Warstwa<select id="map-layer"></select></label>
-<label id="map-term-label" hidden>Termin mapy<select id="map-term"><option value="current">Godzina aktualizacji</option><option value="next">Następna pełna godzina</option></select></label>
+<label id="map-term-label" hidden>Termin mapy<select id="map-term"><option value="current">Bieżąca pełna godzina</option><option value="next">Następna pełna godzina</option></select></label>
 </div>
 <div id="map-content"></div>
 </div><div id="observations"></div></div>
@@ -455,7 +455,9 @@ function modelTiles(image, map, key, notice) {
   const sx = map.viewBox.baseVal.width / (east - west);
   const sy = map.viewBox.baseVal.height / (south - north);
   const tiles = svgEl("g");
-  let failures = 0;
+  // Never show a partially downloaded mosaic as a complete forecast.
+  tiles.style.opacity = "0";
+  const urls = [];
   let count = 0;
   for (let row = Math.floor(north); row < Math.ceil(south); row++) {
     for (let column = Math.floor(west); column < Math.ceil(east); column++) {
@@ -464,16 +466,36 @@ function modelTiles(image, map, key, notice) {
         width: sx, height: sy, preserveAspectRatio: "none",
       });
       count++;
-      tile.addEventListener("error", () => {
-        tile.remove();
-        notice.textContent = ++failures === count ? "Warstwa IMGW jest niedostępna." : "Część kafelków IMGW jest niedostępna.";
-      });
-      tile.setAttribute("href", "https://tilesources-a.imgw.pl/tileserver.php?/index.json?/" +
-        key + "/" + zoom + "/" + row + "/" + column + ".png");
+      const url = "https://tilesources-a.imgw.pl/tileserver.php?/index.json?/" +
+        key + "/" + zoom + "/" + row + "/" + column + ".png";
+      urls.push([tile,url]);
       tiles.append(tile);
     }
   }
   image.replaceWith(tiles);
+  notice.textContent = "Ładowanie wszystkich kafelków IMGW…";
+  const requests = urls.map(([tile,url]) => new Promise(resolve => {
+    let done = false;
+    const finish = ok => {
+      if (done) return;
+      done = true; clearTimeout(timer);
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(false),12000);
+    tile.addEventListener("load", () => finish(true), {once:true});
+    tile.addEventListener("error", () => finish(false), {once:true});
+    tile.setAttribute("href",url);
+  }));
+  Promise.all(requests).then(results => {
+    if (!tiles.isConnected) return;
+    if (results.length === count && results.every(Boolean)) {
+      tiles.style.opacity = "1";
+      notice.textContent = "Przezroczyste obszary mogą oznaczać brak opadu lub brak danych źródłowych.";
+    } else {
+      tiles.remove();
+      notice.textContent = "Niekompletna warstwa IMGW ("+results.filter(Boolean).length+"/"+count+" kafelków). Nie pokazujemy niepełnej mapy.";
+    }
+  });
 }
 
 function renderRadarMap() {
@@ -490,16 +512,22 @@ function renderRadarMap() {
   }
   const image = map.querySelector(".radar-echo");
   const notice = element("p", undefined, "note");
-  const radar = report.imgw?.radar;
-  const frame = report.imgw?.map_catalog?.frames?.[layer]?.[mapTerm.value];
+  const radar = liveRadar || report.imgw?.radar;
+  const catalog = liveMapCatalog || report.imgw?.map_catalog;
+  const frame = catalog?.frames?.[layer]?.[mapTerm.value];
   const validTime = radarMode ? radar?.image_utc : frame?.valid_utc;
-  const isStale = radarMode ? !fresh(validTime, 90) : !fresh(report.imgw?.map_catalog?.checked_utc);
+  const expected = (utcHour() + (mapTerm.value === "next" ? hourSeconds : 0))*1000;
+  const isStale = radarMode ? !fresh(validTime, 90) :
+    !fresh(catalog?.checked_utc,100) || Date.parse(validTime) !== expected;
   const source = radarMode ? "Radar IMGW-PIB" : "Prognoza ICON 2,5 km · IMGW-PIB";
   const stamp = element("p", source + " · " + stampText(validTime) +
     (validTime && isStale ? " · dane mogą być nieaktualne" : ""), "note");
   const display = element("div", undefined, "map-display");
   display.append(fragment);
-  if (radarMode && radar?.status === "ok" && /^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)) {
+  if (isStale && validTime) {
+    image.remove();
+    notice.textContent = "Zapisana mapa dotyczy nieaktualnego terminu. Czekamy na bieżące dane IMGW — brak warstwy nie oznacza braku opadów.";
+  } else if (radarMode && radar?.status === "ok" && /^https:\/\/res4\.imgw\.pl\/products\/radars\//.test(radar.image_url)) {
     image.addEventListener("error", () => {
       image.remove();
       notice.textContent = "Obraz radaru jest niedostępny.";
@@ -512,7 +540,7 @@ function renderRadarMap() {
     image.remove();
     notice.textContent = radarMode ? "Brak klatki radarowej." : "IMGW nie udostępnia tej warstwy dla wybranego terminu.";
   }
-  if (image.hasAttribute("href") || (!radarMode && !notice.textContent)) {
+  if (image.hasAttribute("href") || (!radarMode && !isStale && frame?.key)) {
     const legend = element("div", undefined, "map-legend");
     legend.append(element("span", unit));
     const scale = element("img");
@@ -528,10 +556,7 @@ function renderRadarMap() {
 function renderImgw(){
   renderRadarMap();
   renderShortForecast();
-  const o=byId("observations"),data=report.imgw?.observations, station=report.imgw?.station_map?.[citySelect.value], obs=data?.stations?.[station?.id];
-  o.replaceChildren(element("h2","Ostatni pomiar SYNOP"),element("p",station?"Stacja "+station.name+(station.proxy?" · stacja zastępcza, nie pomiar w miejscowości":""):"Brak przypisanej stacji","sub"));
-  if(obs){o.append(element("p",stampText(obs.time_utc)+(fresh(obs.time_utc,150)?"":" · starszy pomiar"),"sub"),element("h2",metric(obs.temperature_c)+" °C"),element("p","Wiatr: "+metric(obs.wind_kmh)+" km/h"));}
-  else o.append(element("p","Brak aktualnego pomiaru.","note"));
+  renderObservations();
   const v=byId("verification"), rank=report.imgw?.verification?.[citySelect.value];
   v.replaceChildren(element("h2",rank?"Pomiary: "+rank.station+(rank.proxy?" (stacja zastępcza)":""):"Brak danych"),
     element("p","Porównanie prognoz D+1 z kompletnymi godzinowymi pomiarami temperatury i wiatru. MAE = średni błąd bezwzględny, mniej znaczy lepiej. Wyniki porównują te same daty. Opady i porywy nie są jeszcze oceniane.","note"));
@@ -699,7 +724,8 @@ async function stationWeather(place) {
         "https://danepubliczne.imgw.pl/api/data/synop/id/"+station.id,900000);
       const term = new Date(data.data_pomiaru+"T"+String(data.godzina_pomiaru).padStart(2,"0")+":00:00Z");
       const speed = parseFloat(data.predkosc_wiatru);
-      if (!saved || term.getTime() >= Date.parse(saved.time_utc)) {
+      if (Number.isFinite(term.getTime()) && term.getTime() <= Date.now()+300000 &&
+          (!saved || term.getTime() >= Date.parse(saved.time_utc))) {
         return {source,current:{time_utc:term.toISOString(),temperature_2m:parseFloat(data.temperatura),
           wind_speed_10m:Number.isFinite(speed)?Math.round(speed*36)/10:null,
           wind_direction_10m:parseFloat(data.kierunek_wiatru),pressure_msl:parseFloat(data.cisnienie)}};
@@ -901,6 +927,67 @@ async function readJson(url) {
   return response.json();
 }
 
+let liveMapCatalog = null, liveRadar = null, refreshingMapSources = false;
+let observationVersion = 0;
+function renderObservations() {
+  const place = citySelect.value, version = ++observationVersion;
+  const station = report.imgw?.station_map?.[place];
+  const o = byId("observations");
+  const saved = report.imgw?.observations?.stations?.[station?.id];
+  const draw = sample => {
+    if (version !== observationVersion) return;
+    o.replaceChildren(element("h2","Ostatni pomiar SYNOP"),element("p",station?
+      "Stacja "+station.name+(station.proxy?" · stacja zastępcza, nie pomiar w miejscowości":""):
+      "Brak przypisanej stacji","sub"));
+    if (sample) {
+      o.append(element("p",stampText(sample.time_utc)+(fresh(sample.time_utc,150)?"":" · starszy pomiar"),"sub"),
+        element("h2",metric(sample.temperature_2m)+" °C"),element("p","Wiatr: "+metric(sample.wind_speed_10m)+" km/h"));
+    } else o.append(element("p","Brak aktualnego pomiaru.","note"));
+  };
+  draw(saved ? {time_utc:saved.time_utc,temperature_2m:saved.temperature_c,wind_speed_10m:saved.wind_kmh} : null);
+  if (online && station?.id) stationWeather(place).then(result => draw(result.current)).catch(()=>{});
+}
+async function liveCatalog() {
+  const response = await fetch("https://tilesources-a.imgw.pl/vector/tms.xml",
+    {credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(12000)});
+  if (!response.ok) throw new Error("IMGW catalog HTTP "+response.status);
+  const xml = new DOMParser().parseFromString(await response.text(),"application/xml");
+  const titles = new Set(Array.from(xml.querySelectorAll("TileMap"),node=>node.getAttribute("title")));
+  if (!titles.size) throw new Error("Empty IMGW map catalog");
+  const frames = {};
+  for (const layer of Object.keys(mapFields).filter(layer=>layer!=="radar")) {
+    frames[layer] = {};
+    for (const [label,offset] of [["current",0],["next",1]]) {
+      const valid = new Date((utcHour()+offset*hourSeconds)*1000);
+      const key = "icon2k5-"+layer+"-"+valid.toISOString().replace(/[-:]/g,"").replace(".000","");
+      if (titles.has(key)) frames[layer][label] = {key,valid_utc:valid.toISOString()};
+    }
+  }
+  if (!Object.values(frames).some(frame=>Object.keys(frame).length)) throw new Error("No current map terms");
+  return {status:"ok",checked_utc:new Date().toISOString(),frames};
+}
+async function liveRadarFrame() {
+  const raw = await readJson("https://meteo.imgw.pl/api/radars/v1/list/sri");
+  const frame = raw?.sri?.list?.reduce((latest,item)=>!latest||item.date>latest.date?item:latest,null);
+  if (!frame || !Number.isFinite(frame.date)) throw new Error("Missing radar frame");
+  const url = new URL(frame.url);
+  if (url.hostname!=="res4.imgw.pl" || !url.pathname.startsWith("/products/radars/") || !url.pathname.endsWith(".png")) throw new Error("Invalid radar URL");
+  const valid = new Date(frame.date*1000).toISOString();
+  if (!fresh(valid,90)) throw new Error("Stale radar");
+  return {status:"ok",checked_utc:new Date().toISOString(),image_utc:valid,image_url:"https://res4.imgw.pl"+url.pathname};
+}
+async function updateMapSources() {
+  if (refreshingMapSources) return;
+  refreshingMapSources = true;
+  try {
+    const [catalog,radar] = await Promise.allSettled([liveCatalog(),liveRadarFrame()]);
+    liveMapCatalog = catalog.status==="fulfilled" ? catalog.value : null;
+    liveRadar = radar.status==="fulfilled" ? radar.value : null;
+    renderRadarMap();
+    renderObservations();
+  } finally { refreshingMapSources = false; }
+}
+
 let refreshingWarnings = false;
 async function updateWarnings() {
   if (refreshingWarnings) return;
@@ -1099,7 +1186,7 @@ refresh();
 setInterval(renderWarnings,60000);
 
 if (online) {
-  const update = () => { updateWarnings(); updateDashboard(); };
+  const update = () => { updateWarnings(); updateDashboard(); updateMapSources(); };
   update();
   setInterval(update, 300000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
