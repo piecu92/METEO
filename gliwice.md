@@ -1,13 +1,13 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-13T19:21:16+00:00
+Pobrano UTC: 2026-12-13T21:21:46+00:00
 Daty od 2026-12-13; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
 ## GFS – ok
 Model: `ncep_gfs_global`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-13T12:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
-Diagnostyka: single_run 2026-12-13T12:00:00+00:00: HTTP 400: {"error":true,"reason":"The requested model run is not available. Model: ncep_gfs025, run: 2026-12-13T12:00Z"}
+Diagnostyka: single_run 2026-12-13T12:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu
 
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
@@ -120,8 +120,8 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-13 | 0.9 | -1.9 | 3.8 | 2.6 | 2.38 | 0.49 | 3.0 | śnieg+deszcz/mżawka | śnieg+deszcz/mżawka | 100 | 100 | 14.8 | 12.2 | 30.6 | 25.2 |
-| 2026-12-14 | -1.7 | -4.3 | 0.0 | 0.0 | 0.0 | 0.0 | 3.0 | brak | brak | 3 | 10 | 11.4 | 7.5 | 23.4 | 15.5 |
+| 2026-12-13 | 0.9 | -1.8 | 3.8 | 3.4 | 2.38 | 0.49 | 3.0 | śnieg+deszcz/mżawka | śnieg+deszcz/mżawka | 100 | 100 | 14.8 | 12.2 | 30.6 | 25.2 |
+| 2026-12-14 | -1.7 | -4.3 | 0.0 | 0.0 | 0.0 | 0.0 | 3.0 | brak | brak | 3 | 10 | 11.2 | 7.5 | 23.4 | 15.5 |
 | 2026-12-15 | 2.6 | 2.6 | 0.1 | 0.7 | 0.0 | 0.0 | 3.0 | deszcz/mżawka | deszcz/mżawka | 50 | 58 | 10.2 | 11.9 | 21.2 | 22.7 |
 | 2026-12-16 | 6.5 | 3.7 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 0 | 0 | 11.7 | 15.8 | 23.0 | 31.0 |
 | 2026-12-17 | 5.9 | 2.4 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 0 | 3 | 15.8 | 11.4 | 28.8 | 21.6 |
