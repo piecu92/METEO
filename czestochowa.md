@@ -1,31 +1,31 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-15T04:21:01+00:00
+Pobrano UTC: 2026-12-15T06:21:21+00:00
 Daty od 2026-12-15; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
 ## GFS – ok
-Model: `ncep_gfs_global`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-14T18:00:00+00:00.
+Model: `ncep_gfs_global`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-15T00:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
-Diagnostyka: single_run 2026-12-14T18:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu
+Diagnostyka: single_run 2026-12-15T00:00:00+00:00: HTTP 400: {"error":true,"reason":"The requested model run is not available. Model: ncep_gfs025, run: 2026-12-15T00:00Z"}
 
 ### Częstochowa
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 | 1.6 | 1.6 | 0.2 | 1.6 | 0.0 | 0.0 | 4.0 | deszcz/mżawka | deszcz/mżawka | 18.6 | 20.2 | 36.7 | 41.0 |
-| 2026-12-16 | 3.1 | 1.9 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 17.9 | 26.1 | 39.2 | 58.0 |
-| 2026-12-17 | 3.3 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 28.6 | 15.6 | 48.2 | 24.8 |
-| 2026-12-18 | 3.1 | 2.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 14.1 | 21.7 | 32.8 | 54.0 |
-| 2026-12-19 | 6.8 | 3.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 26.3 | 21.3 | 56.5 | 51.5 |
-| 2026-12-20 | 6.0 | 6.0 | 0.3 | 7.2 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 15.8 | 11.3 | 37.4 | 13.7 |
-| 2026-12-21 | 6.7 | 2.7 | 0.9 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 16.1 | 17.1 | 35.3 | 41.0 |
-| 2026-12-22 | 6.2 | 2.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 22.4 | 19.8 | 51.1 | 54.7 |
-| 2026-12-23 | 6.0 | 4.9 | 1.5 | 3.9 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 11.7 | 12.0 | 26.3 | 27.0 |
-| 2026-12-24 | 4.9 | 3.4 | 0.6 | 0.9 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 18.7 | 18.4 | 29.9 | 28.8 |
-| 2026-12-25 | 3.7 | -0.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 15.0 | 9.5 | 22.0 | 20.5 |
-| 2026-12-26 | 0.7 | -1.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 11.0 | 10.8 | 16.9 | 22.0 |
-| 2026-12-27 | 1.0 | -0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 15.8 | 15.0 | 33.5 | 42.5 |
-| 2026-12-28 | 0.9 | -0.2 | 0.6 | 8.1 | 0.21 | 5.67 | 6.0 | śnieg+deszcz/mżawka | śnieg | 19.5 | 20.9 | 38.9 | 34.2 |
+| 2026-12-15 | 1.6 | 1.6 | 0.0 | 1.5 | 0.0 | 0.0 | 5.0 | brak | deszcz/mżawka | 18.7 | 18.2 | 36.4 | 38.5 |
+| 2026-12-16 | 3.5 | 1.7 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 17.1 | 24.9 | 40.3 | 58.0 |
+| 2026-12-17 | 3.5 | 0.9 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 27.2 | 18.4 | 49.7 | 39.2 |
+| 2026-12-18 | 3.6 | 2.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 16.9 | 15.1 | 43.6 | 51.5 |
+| 2026-12-19 | 7.6 | 4.7 | 0.0 | 0.2 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 20.2 | 14.3 | 48.2 | 33.5 |
+| 2026-12-20 | 6.9 | 5.7 | 0.0 | 2.1 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 12.8 | 14.1 | 32.4 | 29.5 |
+| 2026-12-21 | 5.7 | 3.3 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 8.6 | 8.0 | 15.5 | 7.9 |
+| 2026-12-22 | 6.9 | 6.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 17.8 | 15.7 | 40.0 | 42.5 |
+| 2026-12-23 | 6.9 | 4.1 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 12.3 | 10.9 | 32.4 | 13.3 |
+| 2026-12-24 | 6.0 | 4.4 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 20.6 | 15.6 | 37.1 | 44.3 |
+| 2026-12-25 | 6.1 | 3.6 | 0.0 | 5.4 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 11.7 | 12.9 | 20.5 | 24.1 |
+| 2026-12-26 | 4.3 | 1.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 14.1 | 14.5 | 24.5 | 26.3 |
+| 2026-12-27 | 3.0 | 2.3 | 0.0 | 0.3 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 12.7 | 10.0 | 23.0 | 18.7 |
+| 2026-12-28 | 2.3 | 1.1 | 0.0 | 0.9 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 14.5 | 13.0 | 23.4 | 23.4 |
 ## ECMWF IFS – ok
 Model: `ecmwf_ifs`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-14T18:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
@@ -49,7 +49,7 @@ Diagnostyka: single_run 2026-12-14T18:00:00+00:00: Brak całego zakresu temperat
 | 2026-12-27 | -1.1 | -7.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 9.2 | 9.4 | 18.0 | 19.8 |
 | 2026-12-28 | 0.1 | -1.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 10.6 | 12.7 | 23.8 | 25.9 |
 ## GEFS – ok
-Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-14T18:00:00+00:00.
+Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-14T00:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Częstochowa
@@ -93,17 +93,17 @@ Wartości: P50 [P10; P90], n = liczba kompletnych członków.
 | 2026-12-27 | 2.5 [-1.0; 5.3] (n=51) | 0.1 [-4.0; 1.6] (n=51) | 0.0 [0.0; 1.62] (n=51) | 0.0 [0.0; 2.22] (n=51) | 0.0 [0.0; 0.42] (n=51) | 0.0 [0.0; 0.42] (n=51) | 0.0 [0.0; 2.0] (n=51) | 0.0 | 35.3 | 13.4 [8.0; 21.8] (n=51) | 14.1 [7.1; 26.3] (n=51) | 27.0 [18.4; 50.0] (n=51) | 29.5 [17.3; 52.9] (n=51) |
 | 2026-12-28 | 2.7 [0.5; 5.9] (n=51) | 0.5 [-2.3; 3.5] (n=51) | 0.0 [0.0; 2.82] (n=51) | 0.18 [0.0; 3.42] (n=51) | 0.0 [0.0; 0.42] (n=51) | 0.0 [0.0; 0.96] (n=51) | 0.0 [0.0; 2.0] (n=51) | 0.0 | 35.3 | 16.6 [9.4; 27.4] (n=51) | 16.7 [9.5; 25.6] (n=51) | 34.6 [20.5; 53.6] (n=51) | 33.8 [20.5; 56.9] (n=51) |
 ## ICON-EU – partial
-Model: `icon_eu`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-14T21:00:00+00:00.
+Model: `icon_eu`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-15T03:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 4, 'Gliwice': 4, 'Mstów': 4}
 
 ### Częstochowa
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 | 2.0 | 2.0 | 0.0 | 3.3 | 0.0 | 0.0 | 5.0 | brak | deszcz/mżawka | 10.7 | 10.5 | 23.8 | 23.4 |
-| 2026-12-16 | 5.0 | 2.6 | 0.0 | 0.0 | 0.0 | 0.0 | 3.0 | brak | brak | 8.7 | 12.6 | 18.7 | 28.8 |
-| 2026-12-17 | 4.8 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 2.0 | brak | brak | 12.7 | 7.2 | 28.8 | 14.8 |
-| 2026-12-18 | 3.4 | 3.2 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 9.4 | 10.2 | 20.5 | 23.0 |
-| 2026-12-19 | 9.9 | — | 0.0 | — | 0.0 | — | — | brak | — | 12.6 | — | 27.7 | — |
+| 2026-12-15 | 1.9 | 1.9 | 0.2 | 2.8 | 0.0 | 0.0 | 5.0 | deszcz/mżawka | deszcz/mżawka | 9.7 | 10.2 | 21.6 | 23.0 |
+| 2026-12-16 | 4.8 | 2.3 | 0.0 | 0.0 | 0.0 | 0.0 | 3.0 | brak | brak | 8.7 | 13.5 | 18.7 | 30.6 |
+| 2026-12-17 | 5.0 | 1.8 | 0.0 | 0.0 | 0.0 | 0.0 | 2.0 | brak | brak | 12.7 | 11.1 | 28.4 | 24.8 |
+| 2026-12-18 | 5.1 | 4.1 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 11.4 | 12.4 | 24.8 | 27.4 |
+| 2026-12-19 | 10.2 | — | 0.0 | — | 0.0 | — | — | brak | — | 15.8 | — | 37.8 | — |
 | 2026-12-20 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | 2026-12-21 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | 2026-12-22 | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -120,9 +120,9 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów
 ### Częstochowa
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-15 | 2.6 | 2.6 | 0.0 | 3.0 | 0.0 | 0.0 | 3.0 | brak | deszcz/mżawka | 18 | 74 | 12.6 | 14.0 | 23.4 | 26.6 |
-| 2026-12-16 | 5.0 | 2.4 | 0.2 | 0.0 | 0.0 | 0.0 | 1.0 | deszcz/mżawka | brak | 38 | 0 | 11.9 | 13.7 | 22.3 | 25.9 |
-| 2026-12-17 | 4.5 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 0 | 0 | 14.8 | 14.6 | 27.4 | 26.3 |
+| 2026-12-15 | 2.5 | 2.5 | 0.0 | 2.8 | 0.0 | 0.0 | 3.0 | brak | deszcz/mżawka | 18 | 74 | 11.9 | 13.7 | 23.0 | 26.3 |
+| 2026-12-16 | 5.2 | 2.5 | 0.1 | 0.0 | 0.0 | 0.0 | 1.0 | deszcz/mżawka | brak | 38 | 0 | 13.0 | 14.4 | 24.1 | 27.4 |
+| 2026-12-17 | 5.0 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 0 | 0 | 15.1 | 14.6 | 29.2 | 26.3 |
 | 2026-12-18 | 7.8 | 5.8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 2 | 8 | 20.2 | 21.4 | 39.2 | 43.2 |
 | 2026-12-19 | 10.8 | 5.1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 4 | 4 | 21.8 | 19.3 | 42.5 | 37.1 |
 | 2026-12-20 | 11.2 | 5.5 | 0.0 | 1.8 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 10 | 25 | 15.3 | 20.0 | 32.0 | 38.5 |
