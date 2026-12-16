@@ -1,6 +1,6 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-16T03:21:40+00:00
+Pobrano UTC: 2026-12-16T05:21:16+00:00
 Daty od 2026-12-16; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
@@ -49,7 +49,7 @@ Diagnostyka: single_run 2026-12-15T18:00:00+00:00: Brak całego zakresu temperat
 | 2026-12-28 | 3.8 | 2.2 | 0.0 | 4.8 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 20.4 | 22.1 | 39.2 | 41.0 |
 | 2026-12-29 | 5.8 | 4.4 | 1.2 | 3.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 23.4 | 21.6 | 43.9 | 42.8 |
 ## GEFS – ok
-Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-15T18:00:00+00:00.
+Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-15T00:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
 
 ### Mstów
@@ -99,11 +99,11 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 4, 'Gliwice': 4, 'Mstów':
 ### Mstów
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-16 | 5.1 | 2.8 | 0.7 | 0.0 | 0.0 | 0.0 | 2.0 | deszcz/mżawka | brak | 15.0 | 16.1 | 27.4 | 29.5 |
-| 2026-12-17 | 5.3 | 2.6 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 16.4 | 13.0 | 31.0 | 26.6 |
-| 2026-12-18 | 4.8 | 4.8 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 11.6 | 15.6 | 20.9 | 21.2 |
-| 2026-12-19 | 9.5 | 4.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 11.3 | 6.2 | 21.2 | 14.4 |
-| 2026-12-20 | 9.1 | — | 0.0 | — | 0.0 | — | — | brak | — | 9.0 | — | 15.8 | — |
+| 2026-12-16 | 5.1 | 2.8 | 0.7 | 0.0 | 0.0 | 0.0 | 2.0 | deszcz/mżawka | brak | 15.0 | 15.8 | 27.4 | 29.5 |
+| 2026-12-17 | 5.3 | 2.6 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 16.1 | 14.3 | 31.0 | 26.6 |
+| 2026-12-18 | 4.8 | 4.8 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | brak | brak | 11.2 | 11.0 | 20.9 | 21.2 |
+| 2026-12-19 | 9.5 | 4.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 11.6 | 10.0 | 21.2 | 14.4 |
+| 2026-12-20 | 9.1 | — | 0.0 | — | 0.0 | — | — | brak | — | 8.6 | — | 15.8 | — |
 | 2026-12-21 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | 2026-12-22 | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | 2026-12-23 | — | — | — | — | — | — | — | — | — | — | — | — | — |
