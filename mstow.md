@@ -1,6 +1,6 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-18T07:40:00+00:00
+Pobrano UTC: 2026-12-18T09:21:28+00:00
 Daty od 2026-12-18; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
@@ -119,9 +119,9 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów
 ### Mstów
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-18 | 4.3 | 0.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 2 | 2 | 16.2 | 27.0 | 26.3 | 43.6 |
-| 2026-12-19 | 8.6 | 3.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 10 | 7 | 33.1 | 18.7 | 54.0 | 38.2 |
-| 2026-12-20 | 11.0 | 7.4 | 0.0 | 0.2 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 2 | 35 | 22.0 | 13.7 | 36.4 | 25.9 |
+| 2026-12-18 | 4.2 | 0.8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 2 | 2 | 18.0 | 26.3 | 28.1 | 42.1 |
+| 2026-12-19 | 8.6 | 4.1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 10 | 7 | 29.5 | 22.3 | 49.3 | 37.1 |
+| 2026-12-20 | 9.3 | 7.4 | 0.0 | 0.2 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 2 | 35 | 22.3 | 13.7 | 37.1 | 25.9 |
 | 2026-12-21 | 8.4 | 4.2 | 6.2 | 2.7 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 36 | 62 | 13.7 | 12.5 | 24.5 | 22.7 |
 | 2026-12-22 | 4.3 | 2.4 | 5.1 | 0.3 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 54 | 11 | 10.1 | 7.8 | 20.9 | 15.1 |
 | 2026-12-23 | 5.4 | -0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 12 | 11 | 7.7 | 12.0 | 17.6 | 22.0 |
