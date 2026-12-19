@@ -1,6 +1,6 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-19T22:21:18+00:00
+Pobrano UTC: 2026-12-19T22:43:24+00:00
 Daty od 2026-12-19; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
