@@ -1,6 +1,6 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-20T13:21:20+00:00
+Pobrano UTC: 2026-12-20T14:00:18+00:00
 Daty od 2026-12-20; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
@@ -119,8 +119,8 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-20 | 11.4 | 8.8 | 0.0 | 0.9 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 0 | 88 | 11.6 | 11.3 | 24.1 | 23.0 |
-| 2026-12-21 | 8.8 | 6.0 | 4.41 | 7.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 88 | 65 | 7.2 | 6.2 | 14.0 | 13.0 |
+| 2026-12-20 | 11.4 | 8.8 | 0.0 | 0.7 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 0 | 88 | 11.6 | 11.3 | 24.1 | 23.0 |
+| 2026-12-21 | 8.8 | 6.0 | 4.23 | 7.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 88 | 65 | 7.2 | 6.2 | 14.0 | 13.0 |
 | 2026-12-22 | 6.1 | 3.9 | 4.08 | 0.3 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 73 | 57 | 9.9 | 13.1 | 19.8 | 26.3 |
 | 2026-12-23 | 4.6 | 1.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 36 | 10 | 9.4 | 11.0 | 19.1 | 22.0 |
 | 2026-12-24 | 5.4 | 4.8 | 6.9 | 1.96 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 35 | 43 | 19.8 | 13.0 | 40.3 | 17.6 |
