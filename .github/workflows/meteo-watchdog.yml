@@ -80,6 +80,8 @@ jobs:
 
           def assess(latest, imgw, at):
               errors = []
+              latest = latest if isinstance(latest, dict) else {}
+              imgw = imgw if isinstance(imgw, dict) else {}
               for label, obj, key in (
                   ("forecast", latest, "generated_utc"),
                   ("IMGW map", imgw.get("map_catalog", {}), "checked_utc"),
@@ -96,7 +98,13 @@ jobs:
               return errors
 
           def health():
-              return assess(read_file("latest.json"), read_file("imgw.json"), now())
+              def snapshot(name):
+                  try:
+                      return read_file(name)
+                  except (ValueError, KeyError, TypeError) as exc:
+                      print(f"Invalid snapshot {name}: {type(exc).__name__}")
+                      return {}
+              return assess(snapshot("latest.json"), snapshot("imgw.json"), now())
 
           def runs():
               return api(WEATHER + "/runs?branch=main&per_page=30")["workflow_runs"]
@@ -139,6 +147,7 @@ jobs:
               assert assess(*fixture(5, "error"), at)
               assert assess(*fixture(-6), at)
               assert assess({}, {}, at)
+              assert assess(None, {"map_catalog": None}, at)
               print("Freshness self-tests passed")
 
           def main():
