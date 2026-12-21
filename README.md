@@ -89,3 +89,22 @@ gdy w migawce brakuje aktualnych terminów.
 Gdy migawka GitHub Pages jest starsza niż 75 minut, strona pobiera prognozę
 ogólną bezpośrednio z Open-Meteo.
 Po zmianie `refresh-request.txt` GitHub Actions wykonuje pełną aktualizację.
+
+
+### Watchdog GitHub Actions
+
+Niezależny workflow [METEO – watchdog](https://github.com/piecu92/METEO/actions/workflows/meteo-watchdog.yml)
+sprawdza co godzinę (:27) aktualność `latest.json` i znaczników czasu
+map oraz obserwacji w `imgw.json` na gałęzi `main`. Próg to 75 minut;
+kontrolowany jest też status obu źródeł IMGW. Przy zdrowych danych nic nie uruchamia.
+W razie problemu wywołuje istniejący `weather.yml` przez `workflow_dispatch`
+i sprawdza jego zakończenie oraz świeże dane. Nie uruchamia drugiego
+kolektora, gdy trwa już aktualizacja; stosuje 15-minutową karencję po
+zakończonym przebiegu i 45-minutową karencję po wywołaniu awaryjnym.
+Nie modyfikuje pliku `refresh-request.txt`.
+
+Jeśli odzyskiwanie nie powiedzie się, workflow kończy się błędem i otwiera
+jedno zgłoszenie GitHub Issues przypisane właścicielowi (bez duplikatów);
+zamyka je po przywróceniu zdrowych danych. Dostarczenie powiadomienia zależy
+od ustawień powiadomień GitHub. Harmonogramy Actions mogą być opóźniane
+przez GitHub; watchdog nie gwarantuje alertu podczas awarii całej platformy.
