@@ -1,7 +1,7 @@
 {
   "short_forecast": {
     "status": "ok",
-    "checked_utc": "2026-12-21T11:21:13+00:00",
+    "checked_utc": "2026-12-21T11:27:27+00:00",
     "cities": {
       "Częstochowa": {
         "hourly": [
@@ -343,7 +343,7 @@
   },
   "map_catalog": {
     "status": "ok",
-    "checked_utc": "2026-12-21T11:21:13+00:00",
+    "checked_utc": "2026-12-21T11:27:27+00:00",
     "frames": {
       "t-2-agl": {
         "current": {
@@ -439,7 +439,7 @@
   },
   "warnings": {
     "status": "ok",
-    "checked_utc": "2026-12-21T11:21:13+00:00",
+    "checked_utc": "2026-12-21T11:27:27+00:00",
     "cities": {
       "Częstochowa": [],
       "Gliwice": [],
@@ -448,13 +448,13 @@
   },
   "radar": {
     "status": "ok",
-    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026122111150000.png",
-    "image_utc": "2026-12-21T11:15:00+00:00",
-    "checked_utc": "2026-12-21T11:21:13+00:00"
+    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026122111250000.png",
+    "image_utc": "2026-12-21T11:25:00+00:00",
+    "checked_utc": "2026-12-21T11:27:27+00:00"
   },
   "observations": {
     "status": "ok",
-    "checked_utc": "2026-12-21T11:21:13+00:00",
+    "checked_utc": "2026-12-21T11:27:27+00:00",
     "stations": {
       "12550": {
         "time_utc": "2026-12-21T11:00:00+00:00",
