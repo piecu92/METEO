@@ -1,20 +1,10 @@
 {
   "short_forecast": {
     "status": "ok",
-    "checked_utc": "2026-12-21T09:21:18+00:00",
+    "checked_utc": "2026-12-21T11:21:13+00:00",
     "cities": {
       "Częstochowa": {
         "hourly": [
-          {
-            "time": 1797843600,
-            "temperature": 8.3,
-            "precipitation": 0.2
-          },
-          {
-            "time": 1797847200,
-            "temperature": 8.2,
-            "precipitation": 0.0
-          },
           {
             "time": 1797850800,
             "temperature": 7.7,
@@ -74,36 +64,46 @@
             "time": 1797890400,
             "temperature": 5.9,
             "precipitation": 0.2
+          },
+          {
+            "time": 1797894000,
+            "temperature": 5.8,
+            "precipitation": 0.1
+          },
+          {
+            "time": 1797897600,
+            "temperature": 5.5,
+            "precipitation": 0.0
           }
         ],
         "current": {
-          "temperature_2m": 8.3,
+          "temperature_2m": 7.6,
           "precipitation": 0.0,
           "rain": 0.0,
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 3,
-          "wind_speed_10m": 5.8,
-          "wind_direction_10m": 264,
-          "wind_gusts_10m": 12.6,
-          "pressure_msl": 1006.5,
-          "relative_humidity_2m": 89,
+          "wind_speed_10m": 7.9,
+          "wind_direction_10m": 299,
+          "wind_gusts_10m": 16.6,
+          "pressure_msl": 1006.9,
+          "relative_humidity_2m": 88,
           "cloud_cover": 100,
-          "time_utc": "2026-12-21T09:15:00+00:00",
+          "time_utc": "2026-12-21T11:15:00+00:00",
           "minutes": 15
         },
         "next": {
-          "temperature_2m": 8.1,
+          "temperature_2m": 7.4,
           "precipitation": 0.0,
           "rain": 0.0,
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 3,
-          "wind_speed_10m": 6.8,
-          "wind_direction_10m": 273,
-          "wind_gusts_10m": 13.3,
+          "wind_speed_10m": 7.2,
+          "wind_direction_10m": 321,
+          "wind_gusts_10m": 16.2,
           "pressure_msl": 1006.8,
-          "relative_humidity_2m": 87,
+          "relative_humidity_2m": 90,
           "cloud_cover": 100,
           "weather_codes": [
             3,
@@ -111,22 +111,12 @@
             3,
             3
           ],
-          "time_utc": "2026-12-21T10:15:00+00:00",
+          "time_utc": "2026-12-21T12:15:00+00:00",
           "minutes": 60
         }
       },
       "Gliwice": {
         "hourly": [
-          {
-            "time": 1797843600,
-            "temperature": 8.3,
-            "precipitation": 0.0
-          },
-          {
-            "time": 1797847200,
-            "temperature": 8.2,
-            "precipitation": 0.2
-          },
           {
             "time": 1797850800,
             "temperature": 8.1,
@@ -139,12 +129,12 @@
           },
           {
             "time": 1797858000,
-            "temperature": 8.0,
+            "temperature": 8.1,
             "precipitation": 0.0
           },
           {
             "time": 1797861600,
-            "temperature": 7.9,
+            "temperature": 8.0,
             "precipitation": 0.0
           },
           {
@@ -159,86 +149,86 @@
           },
           {
             "time": 1797872400,
-            "temperature": 7.2,
-            "precipitation": 0.0
+            "temperature": 7.3,
+            "precipitation": 0.4
           },
           {
             "time": 1797876000,
-            "temperature": 7.0,
-            "precipitation": 0.1
+            "temperature": 7.1,
+            "precipitation": 1.0
           },
           {
             "time": 1797879600,
             "temperature": 6.9,
-            "precipitation": 0.6
+            "precipitation": 0.8
           },
           {
             "time": 1797883200,
-            "temperature": 6.7,
+            "temperature": 6.9,
             "precipitation": 0.5
           },
           {
             "time": 1797886800,
-            "temperature": 6.6,
-            "precipitation": 0.8
+            "temperature": 6.7,
+            "precipitation": 0.4
           },
           {
             "time": 1797890400,
-            "temperature": 6.5,
+            "temperature": 6.7,
+            "precipitation": 0.6
+          },
+          {
+            "time": 1797894000,
+            "temperature": 6.6,
             "precipitation": 0.1
+          },
+          {
+            "time": 1797897600,
+            "temperature": 6.4,
+            "precipitation": 0.0
           }
         ],
         "current": {
-          "temperature_2m": 8.3,
-          "precipitation": 0.0,
-          "rain": 0.0,
+          "temperature_2m": 8.1,
+          "precipitation": 0.1,
+          "rain": 0.1,
           "showers": 0.0,
           "snowfall": 0.0,
-          "weather_code": 61,
-          "wind_speed_10m": 1.8,
-          "wind_direction_10m": 360,
-          "wind_gusts_10m": 4.3,
-          "pressure_msl": 1007.0,
-          "relative_humidity_2m": 92,
-          "cloud_cover": 98,
-          "time_utc": "2026-12-21T09:15:00+00:00",
+          "weather_code": 80,
+          "wind_speed_10m": 3.2,
+          "wind_direction_10m": 333,
+          "wind_gusts_10m": 8.3,
+          "pressure_msl": 1006.6,
+          "relative_humidity_2m": 93,
+          "cloud_cover": 100,
+          "time_utc": "2026-12-21T11:15:00+00:00",
           "minutes": 15
         },
         "next": {
-          "temperature_2m": 8.2,
-          "precipitation": 0.3,
-          "rain": 0.3,
+          "temperature_2m": 8.1,
+          "precipitation": 0.1,
+          "rain": 0.1,
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 61,
-          "wind_speed_10m": 1.3,
-          "wind_direction_10m": 326,
-          "wind_gusts_10m": 7.9,
-          "pressure_msl": 1006.8,
+          "wind_speed_10m": 4.3,
+          "wind_direction_10m": 355,
+          "wind_gusts_10m": 9.4,
+          "pressure_msl": 1006.7,
           "relative_humidity_2m": 93,
           "cloud_cover": 100,
           "weather_codes": [
-            61,
-            61,
-            61,
+            80,
+            80,
+            80,
             61
           ],
-          "time_utc": "2026-12-21T10:15:00+00:00",
+          "time_utc": "2026-12-21T12:15:00+00:00",
           "minutes": 60
         }
       },
       "Mstów": {
         "hourly": [
-          {
-            "time": 1797843600,
-            "temperature": 7.0,
-            "precipitation": 0.3
-          },
-          {
-            "time": 1797847200,
-            "temperature": 6.9,
-            "precipitation": 0.1
-          },
           {
             "time": 1797850800,
             "temperature": 6.9,
@@ -298,44 +288,54 @@
             "time": 1797890400,
             "temperature": 4.3,
             "precipitation": 0.2
+          },
+          {
+            "time": 1797894000,
+            "temperature": 4.2,
+            "precipitation": 0.2
+          },
+          {
+            "time": 1797897600,
+            "temperature": 3.9,
+            "precipitation": 0.0
           }
         ],
         "current": {
-          "temperature_2m": 6.9,
+          "temperature_2m": 6.8,
+          "precipitation": 0.0,
+          "rain": 0.0,
+          "showers": 0.0,
+          "snowfall": 0.0,
+          "weather_code": 3,
+          "wind_speed_10m": 9.4,
+          "wind_direction_10m": 291,
+          "wind_gusts_10m": 15.1,
+          "pressure_msl": 1006.8,
+          "relative_humidity_2m": 97,
+          "cloud_cover": 100,
+          "time_utc": "2026-12-21T11:15:00+00:00",
+          "minutes": 15
+        },
+        "next": {
+          "temperature_2m": 6.4,
           "precipitation": 0.03,
           "rain": 0.03,
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 51,
-          "wind_speed_10m": 5.4,
-          "wind_direction_10m": 265,
-          "wind_gusts_10m": 7.2,
-          "pressure_msl": 1006.3,
-          "relative_humidity_2m": 98,
-          "cloud_cover": 100,
-          "time_utc": "2026-12-21T09:15:00+00:00",
-          "minutes": 15
-        },
-        "next": {
-          "temperature_2m": 6.9,
-          "precipitation": 0.09,
-          "rain": 0.09,
-          "showers": 0.0,
-          "snowfall": 0.0,
-          "weather_code": 3,
           "wind_speed_10m": 6.5,
-          "wind_direction_10m": 269,
-          "wind_gusts_10m": 9.0,
-          "pressure_msl": 1006.7,
-          "relative_humidity_2m": 98,
+          "wind_direction_10m": 309,
+          "wind_gusts_10m": 15.8,
+          "pressure_msl": 1006.9,
+          "relative_humidity_2m": 97,
           "cloud_cover": 100,
           "weather_codes": [
-            51,
-            51,
-            51,
-            3
+            3,
+            3,
+            3,
+            51
           ],
-          "time_utc": "2026-12-21T10:15:00+00:00",
+          "time_utc": "2026-12-21T12:15:00+00:00",
           "minutes": 60
         }
       }
@@ -343,124 +343,128 @@
   },
   "map_catalog": {
     "status": "ok",
-    "checked_utc": "2026-12-21T09:21:18+00:00",
+    "checked_utc": "2026-12-21T11:21:13+00:00",
     "frames": {
       "t-2-agl": {
         "current": {
-          "key": "icon2k5-t-2-agl-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-t-2-agl-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-t-2-agl-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-t-2-agl-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "rh-2-agl": {
         "current": {
-          "key": "icon2k5-rh-2-agl-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-rh-2-agl-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-rh-2-agl-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-rh-2-agl-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "press-0-amsl": {
         "current": {
-          "key": "icon2k5-press-0-amsl-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-press-0-amsl-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-press-0-amsl-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-press-0-amsl-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "spd-10-agl": {
         "current": {
-          "key": "icon2k5-spd-10-agl-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-spd-10-agl-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-spd-10-agl-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-spd-10-agl-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "gust-10-agl": {
         "current": {
-          "key": "icon2k5-gust-10-agl-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-gust-10-agl-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-gust-10-agl-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-gust-10-agl-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "tcc-0-sfc": {
         "current": {
-          "key": "icon2k5-tcc-0-sfc-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-tcc-0-sfc-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-tcc-0-sfc-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-tcc-0-sfc-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "ra-0-sfc": {
         "current": {
-          "key": "icon2k5-ra-0-sfc-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-ra-0-sfc-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-ra-0-sfc-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-ra-0-sfc-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "sn-0-sfc": {
         "current": {
-          "key": "icon2k5-sn-0-sfc-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-sn-0-sfc-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-sn-0-sfc-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-sn-0-sfc-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       },
       "precip-0-sfc": {
         "current": {
-          "key": "icon2k5-precip-0-sfc-20261221T090000Z",
-          "valid_utc": "2026-12-21T09:00:00+00:00"
+          "key": "icon2k5-precip-0-sfc-20261221T110000Z",
+          "valid_utc": "2026-12-21T11:00:00+00:00"
         },
         "next": {
-          "key": "icon2k5-precip-0-sfc-20261221T100000Z",
-          "valid_utc": "2026-12-21T10:00:00+00:00"
+          "key": "icon2k5-precip-0-sfc-20261221T120000Z",
+          "valid_utc": "2026-12-21T12:00:00+00:00"
         }
       }
     }
   },
   "warnings": {
-    "status": "error",
-    "checked_utc": "2026-12-21T09:21:18+00:00",
-    "cities": {}
+    "status": "ok",
+    "checked_utc": "2026-12-21T11:21:13+00:00",
+    "cities": {
+      "Częstochowa": [],
+      "Gliwice": [],
+      "Mstów": []
+    }
   },
   "radar": {
     "status": "ok",
-    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026122109150000.png",
-    "image_utc": "2026-12-21T09:15:00+00:00",
-    "checked_utc": "2026-12-21T09:21:18+00:00"
+    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026122111150000.png",
+    "image_utc": "2026-12-21T11:15:00+00:00",
+    "checked_utc": "2026-12-21T11:21:13+00:00"
   },
   "observations": {
     "status": "ok",
-    "checked_utc": "2026-12-21T09:21:18+00:00",
+    "checked_utc": "2026-12-21T11:21:13+00:00",
     "stations": {
       "12550": {
-        "time_utc": "2026-12-21T09:00:00+00:00",
-        "temperature_c": 7.3,
+        "time_utc": "2026-12-21T11:00:00+00:00",
+        "temperature_c": 7.4,
         "wind_kmh": 3.6
       },
       "12560": {
-        "time_utc": "2026-12-21T09:00:00+00:00",
-        "temperature_c": 8.3,
-        "wind_kmh": 3.6
+        "time_utc": "2026-12-21T11:00:00+00:00",
+        "temperature_c": 8.6,
+        "wind_kmh": 0.0
       }
     }
   },
