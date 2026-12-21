@@ -1,6 +1,6 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-21T19:21:11+00:00
+Pobrano UTC: 2026-12-21T20:42:39+00:00
 Daty od 2026-12-21; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
@@ -27,27 +27,27 @@ Diagnostyka: single_run 2026-12-21T12:00:00+00:00: Brak całego zakresu temperat
 | 2027-01-02 | 2.5 | 1.0 | 1.5 | 2.1 | 0.42 | 0.63 | 1.0 | śnieg+deszcz/mżawka | śnieg | 28.6 | 28.2 | 50.0 | 56.9 |
 | 2027-01-03 | 5.2 | 2.8 | 5.4 | 0.3 | 0.21 | 0.0 | 0.0 | śnieg+deszcz/mżawka | deszcz/mżawka | 28.6 | 20.2 | 56.5 | 38.5 |
 ## ECMWF IFS – ok
-Model: `ecmwf_ifs`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-21T06:00:00+00:00.
+Model: `ecmwf_ifs`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-21T12:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
-Diagnostyka: single_run 2026-12-21T06:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu
+Diagnostyka: single_run 2026-12-21T12:00:00+00:00: Brak całego zakresu temperatury i opadów w pojedynczym przebiegu
 
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-21 | 8.8 | 4.9 | 3.0 | 1.7 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 7.2 | 7.4 | 14.4 | 15.5 |
-| 2026-12-22 | 6.2 | 3.3 | 3.1 | 1.3 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 9.5 | 11.3 | 18.0 | 22.0 |
-| 2026-12-23 | 4.2 | 2.1 | 0.1 | 1.4 | 0.0 | 0.14 | 0.0 | deszcz/mżawka | śnieg+deszcz/mżawka | 12.5 | 21.3 | 23.8 | 39.2 |
-| 2026-12-24 | 5.6 | 4.4 | 6.4 | 2.4 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 24.4 | 16.0 | 47.5 | 29.9 |
-| 2026-12-25 | 5.7 | 2.9 | 0.6 | 1.5 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 13.7 | 9.3 | 29.2 | 17.6 |
-| 2026-12-26 | 7.2 | 6.1 | 0.9 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 16.6 | 19.9 | 31.3 | 41.8 |
-| 2026-12-27 | 6.2 | 4.5 | 0.0 | 1.8 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 19.5 | 21.0 | 46.4 | 43.9 |
-| 2026-12-28 | 7.1 | 6.1 | 0.6 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 21.0 | 18.8 | 47.5 | 43.9 |
-| 2026-12-29 | 8.4 | 4.7 | 0.0 | 1.8 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 27.0 | 27.0 | 54.0 | 56.2 |
-| 2026-12-30 | 6.8 | 1.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 19.1 | 14.8 | 43.2 | 41.8 |
-| 2026-12-31 | 4.1 | -2.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 12.9 | 6.7 | 29.5 | 24.8 |
-| 2027-01-01 | 2.7 | -1.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 12.4 | 12.7 | 28.4 | 28.1 |
-| 2027-01-02 | 2.4 | -2.3 | 0.6 | 0.0 | 0.42 | 0.0 | 0.0 | śnieg | brak | 12.1 | 10.9 | 27.4 | 20.5 |
-| 2027-01-03 | 2.1 | -4.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 12.5 | 13.0 | 23.0 | 26.3 |
+| 2026-12-21 | 8.8 | 4.8 | 5.7 | 0.9 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 7.2 | 7.9 | 14.4 | 15.5 |
+| 2026-12-22 | 6.1 | 3.3 | 4.0 | 2.5 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 9.5 | 12.4 | 17.6 | 25.2 |
+| 2026-12-23 | 3.9 | 1.5 | 0.6 | 0.6 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 12.3 | 14.5 | 23.0 | 28.1 |
+| 2026-12-24 | 3.5 | 2.1 | 1.7 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 14.7 | 7.4 | 29.2 | 13.3 |
+| 2026-12-25 | 4.5 | 2.7 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 8.4 | 8.8 | 14.4 | 17.3 |
+| 2026-12-26 | 7.6 | 5.2 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 16.0 | 16.9 | 30.2 | 32.8 |
+| 2026-12-27 | 7.2 | 1.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 11.6 | 9.5 | 27.0 | 19.8 |
+| 2026-12-28 | 6.8 | -1.1 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 13.6 | 13.6 | 26.6 | 26.6 |
+| 2026-12-29 | 4.1 | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 14.3 | 15.5 | 28.8 | 31.0 |
+| 2026-12-30 | 5.0 | 1.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 12.8 | 15.0 | 30.2 | 31.7 |
+| 2026-12-31 | 8.5 | 6.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 15.0 | 18.8 | 34.6 | 44.3 |
+| 2027-01-01 | 11.8 | 4.3 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 18.8 | 15.0 | 44.3 | 29.2 |
+| 2027-01-02 | 4.6 | -1.2 | 0.6 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 22.9 | 16.1 | 52.2 | 46.4 |
+| 2027-01-03 | 3.3 | 0.5 | 1.2 | 5.4 | 0.42 | 3.36 | 3.0 | śnieg | śnieg | 10.1 | 9.6 | 21.2 | 20.5 |
 ## GEFS – ok
 Model: `gfs05`; tryb: operational; dokładny run: niepotwierdzony; ostatni run wg metadanych: 2026-12-21T12:00:00+00:00.
 Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów': 14}
@@ -120,17 +120,17 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów
 ### Gliwice
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-21 | 9.4 | 6.1 | 3.3 | 1.1 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 100 | 93 | 5.6 | 5.6 | 11.2 | 11.5 |
-| 2026-12-22 | 6.3 | 3.9 | 9.9 | 4.26 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 88 | 68 | 7.6 | 11.7 | 15.8 | 24.5 |
+| 2026-12-21 | 9.4 | 6.1 | 3.3 | 1.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 100 | 93 | 5.6 | 5.6 | 11.2 | 11.5 |
+| 2026-12-22 | 6.3 | 3.9 | 9.9 | 4.51 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 88 | 68 | 7.6 | 11.7 | 15.8 | 24.5 |
 | 2026-12-23 | 4.4 | 2.2 | 0.16 | 0.3 | 0.0 | 0.0 | 0.0 | opad – typ niepotwierdzony | deszcz/mżawka | 35 | 40 | 10.8 | 9.8 | 22.3 | 19.4 |
 | 2026-12-24 | 5.5 | 4.6 | 1.9 | 3.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 58 | 58 | 15.8 | 17.1 | 31.7 | 36.0 |
 | 2026-12-25 | 6.7 | 5.6 | 0.3 | 2.7 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 51 | 25 | 5.5 | 10.0 | 10.8 | 21.2 |
 | 2026-12-26 | 10.6 | 7.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 8 | 18 | 11.4 | 16.6 | 22.3 | 33.5 |
 | 2026-12-27 | 9.6 | 2.9 | 1.5 | 0.3 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | opad – typ niepotwierdzony | 31 | 36 | 15.2 | 13.6 | 32.0 | 27.7 |
-| 2026-12-28 | 5.4 | 3.9 | 0.3 | 0.9 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 45 | 47 | 15.0 | 18.7 | 30.2 | 38.9 |
-| 2026-12-29 | 8.4 | 4.7 | 0.0 | 1.8 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 46 | 32 | 27.0 | 27.0 | 54.0 | 56.2 |
-| 2026-12-30 | 6.8 | 1.2 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 30 | 29 | 19.1 | 14.8 | 43.2 | 41.8 |
-| 2026-12-31 | 4.1 | -2.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 31 | 29 | 12.9 | 6.7 | 29.5 | 24.8 |
-| 2027-01-01 | 2.7 | -1.9 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 29 | 23 | 12.4 | 12.7 | 28.4 | 28.1 |
-| 2027-01-02 | 2.4 | -2.3 | 0.6 | 0.0 | 0.42 | 0.0 | 0.0 | śnieg | brak | 20 | 20 | 12.1 | 10.9 | 27.4 | 20.5 |
-| 2027-01-03 | 2.1 | -4.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 19 | 19 | 12.5 | 13.0 | 23.0 | 26.3 |
+| 2026-12-28 | 5.4 | -1.1 | 0.3 | 0.9 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 45 | 47 | 15.0 | 13.0 | 30.2 | 27.9 |
+| 2026-12-29 | 4.1 | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 46 | 32 | 14.3 | 15.5 | 28.8 | 31.0 |
+| 2026-12-30 | 5.0 | 1.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 30 | 29 | 12.8 | 15.0 | 30.2 | 31.7 |
+| 2026-12-31 | 8.5 | 6.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 31 | 29 | 15.0 | 18.8 | 34.6 | 44.3 |
+| 2027-01-01 | 11.8 | 4.3 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 29 | 23 | 18.8 | 15.0 | 44.3 | 29.2 |
+| 2027-01-02 | 4.6 | -1.2 | 0.6 | 0.0 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | brak | 20 | 20 | 22.9 | 16.1 | 52.2 | 46.4 |
+| 2027-01-03 | 3.3 | 0.5 | 1.2 | 5.4 | 0.42 | 3.36 | 3.0 | śnieg | śnieg | 19 | 19 | 10.1 | 9.6 | 21.2 | 20.5 |
