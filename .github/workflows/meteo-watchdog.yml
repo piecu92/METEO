@@ -1,0 +1,199 @@
+name: METEO – watchdog
+
+on:
+  schedule:
+    - cron: '27 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/meteo-watchdog.yml
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: meteo-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Check freshness and recover if needed
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import datetime as dt
+          import json
+          import os
+          import subprocess
+          import time
+
+          UTC = dt.timezone.utc
+          REPO = os.environ["REPO"]
+          PREFIX = "repos/" + REPO
+          WEATHER = PREFIX + "/actions/workflows/weather.yml"
+          TITLE = "METEO watchdog: collector needs attention"
+          MARKER = "<!-- meteo-watchdog-managed -->"
+          MAX_AGE = 75
+          COOLDOWN = 15
+          RETRY_COOLDOWN = 45
+          ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
+
+          def now():
+              return dt.datetime.now(UTC)
+
+          def stamp(value):
+              if not isinstance(value, str):
+                  raise ValueError("missing timestamp")
+              value = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+              if value.tzinfo is None:
+                  raise ValueError("timestamp has no timezone")
+              return value
+
+          def age(value, at):
+              return (at - stamp(value)).total_seconds() / 60
+
+          def api(path, method="GET", fields=None):
+              cmd = ["gh", "api", "--method", method, path]
+              if fields is not None:
+                  p = subprocess.run(cmd + ["--input", "-"], input=json.dumps(fields),
+                                     text=True, capture_output=True, timeout=30, check=False)
+              else:
+                  p = subprocess.run(cmd, text=True, capture_output=True, timeout=30, check=False)
+              if p.returncode:
+                  raise RuntimeError("GitHub API " + method + " failed: " + p.stderr.strip()[:300])
+              return json.loads(p.stdout) if p.stdout.strip() else None
+
+          def read_file(name):
+              obj = api(PREFIX + "/contents/" + name + "?ref=main")
+              return json.loads(base64.b64decode(obj["content"]))
+
+          def assess(latest, imgw, at):
+              errors = []
+              for label, obj, key in (
+                  ("forecast", latest, "generated_utc"),
+                  ("IMGW map", imgw.get("map_catalog", {}), "checked_utc"),
+                  ("IMGW observations", imgw.get("observations", {}), "checked_utc"),
+              ):
+                  try:
+                      minutes = age(obj.get(key), at)
+                      if minutes < -5 or minutes > MAX_AGE:
+                          errors.append(f"{label}: timestamp age {minutes:.1f} min")
+                      if label.startswith("IMGW") and obj.get("status") != "ok":
+                          errors.append(f"{label}: source status {obj.get('status')!r}")
+                  except (ValueError, TypeError, AttributeError) as exc:
+                      errors.append(f"{label}: invalid timestamp ({exc})")
+              return errors
+
+          def health():
+              return assess(read_file("latest.json"), read_file("imgw.json"), now())
+
+          def runs():
+              return api(WEATHER + "/runs?branch=main&per_page=30")["workflow_runs"]
+
+          def issue():
+              # Match only issues created by this watchdog, not other user issues.
+              for item in api(PREFIX + "/issues?state=open&per_page=100"):
+                  if item.get("title") == TITLE and MARKER in (item.get("body") or ""):
+                      return item["number"]
+              return None
+
+          def notify(errors):
+              number = issue()
+              if number is not None:
+                  print(f"Incident already open: #{number}")
+                  return
+              owner = REPO.split("/")[0]
+              body = MARKER + "\n\nAutomatyczna kontrola wykryła problem METEO.\n\n"
+              body += "\n".join("- " + str(e) for e in errors)
+              body += "\n\nPrzebieg: " + os.environ["RUN_URL"]
+              api(PREFIX + "/issues", "POST", {"title": TITLE, "body": body, "assignees": [owner]})
+
+          def resolved():
+              number = issue()
+              if number is not None:
+                  api(PREFIX + "/issues/" + str(number), "PATCH",
+                      {"state": "closed", "state_reason": "completed"})
+                  print(f"Recovered; closed incident #{number}")
+
+          def self_test():
+              at = dt.datetime(2026, 1, 1, 12, tzinfo=UTC)
+              def fixture(minutes, status="ok"):
+                  t = (at - dt.timedelta(minutes=minutes)).isoformat()
+                  return {"generated_utc": t}, {
+                      "map_catalog": {"checked_utc": t, "status": status},
+                      "observations": {"checked_utc": t, "status": "ok"}}
+              assert not assess(*fixture(60), at)
+              assert not assess(*fixture(75), at)
+              assert len(assess(*fixture(76), at)) == 3
+              assert assess(*fixture(5, "error"), at)
+              assert assess(*fixture(-6), at)
+              assert assess({}, {}, at)
+              print("Freshness self-tests passed")
+
+          def main():
+              self_test()
+              errors = health()
+              if not errors:
+                  print("All three data sources fresh and healthy; no refresh.")
+                  resolved()
+                  return
+              print("Unhealthy:", "; ".join(errors))
+              recent = runs()
+              if any(r["status"] in ACTIVE for r in recent):
+                  print("Weather workflow already active; no duplicate dispatch.")
+                  return
+              # Recheck after querying runs, in case the regular collector just finished.
+              errors = health()
+              if not errors:
+                  resolved()
+                  return
+              current = now()
+              if any(age(r["updated_at"], current) < COOLDOWN for r in recent if r["status"] == "completed"):
+                  raise RuntimeError("Recent collector completed but data remain unhealthy: " + "; ".join(errors))
+              if any(r["event"] == "workflow_dispatch" and age(r["created_at"], current) < RETRY_COOLDOWN for r in recent):
+                  raise RuntimeError("Recovery cooldown active; data remain unhealthy: " + "; ".join(errors))
+              known = {r["id"] for r in recent}
+              dispatched = now()
+              api(WEATHER + "/dispatches", "POST", {"ref": "main"})
+              print("Recovery dispatched; waiting for fresh committed data and successful run.")
+              deadline = time.monotonic() + 780
+              while time.monotonic() < deadline:
+                  time.sleep(20)
+                  candidates = [r for r in runs() if r["id"] not in known
+                                and r["event"] == "workflow_dispatch"
+                                and stamp(r["created_at"]) >= dispatched - dt.timedelta(seconds=5)]
+                  if not candidates:
+                      continue
+                  run = min(candidates, key=lambda r: r["created_at"])
+                  if run["status"] != "completed":
+                      continue
+                  errors = health()
+                  if run["conclusion"] == "success" and not errors:
+                      print("Recovery verified:", run["html_url"])
+                      resolved()
+                      return
+                  raise RuntimeError("Recovery failed: " + str(run["conclusion"]) + "; "
+                                     + "; ".join(errors) + "; " + run["html_url"])
+              raise RuntimeError("Recovery timed out; inspect collector runs.")
+
+          try:
+              main()
+          except Exception as exc:
+              print("::error::" + str(exc).replace("\n", " "))
+              try:
+                  notify([str(exc)])
+              except Exception as alert_error:
+                  print("::error::Could not open incident: " + str(alert_error).replace("\n", " "))
+              raise SystemExit(1)
+          PY
