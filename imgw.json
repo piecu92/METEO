@@ -1,7 +1,7 @@
 {
   "short_forecast": {
     "status": "ok",
-    "checked_utc": "2026-12-26T21:00:27+00:00",
+    "checked_utc": "2026-12-26T21:18:22+00:00",
     "cities": {
       "Częstochowa": {
         "hourly": [
@@ -77,19 +77,19 @@
           }
         ],
         "current": {
-          "temperature_2m": 1.6,
+          "temperature_2m": 1.5,
           "precipitation": 0.0,
           "rain": 0.0,
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 0,
           "wind_speed_10m": 11.9,
-          "wind_direction_10m": 177,
-          "wind_gusts_10m": 22.0,
-          "pressure_msl": 1025.9,
+          "wind_direction_10m": 176,
+          "wind_gusts_10m": 22.3,
+          "pressure_msl": 1025.6,
           "relative_humidity_2m": 89,
-          "cloud_cover": 3,
-          "time_utc": "2026-12-26T21:00:00+00:00",
+          "cloud_cover": 0,
+          "time_utc": "2026-12-26T21:15:00+00:00",
           "minutes": 15
         },
         "next": {
@@ -100,18 +100,18 @@
           "snowfall": 0.0,
           "weather_code": 0,
           "wind_speed_10m": 11.5,
-          "wind_direction_10m": 173,
-          "wind_gusts_10m": 22.7,
-          "pressure_msl": 1024.9,
+          "wind_direction_10m": 172,
+          "wind_gusts_10m": 23.0,
+          "pressure_msl": 1024.6,
           "relative_humidity_2m": 89,
-          "cloud_cover": 1,
+          "cloud_cover": 0,
           "weather_codes": [
             0,
             0,
             0,
             0
           ],
-          "time_utc": "2026-12-26T22:00:00+00:00",
+          "time_utc": "2026-12-26T22:15:00+00:00",
           "minutes": 60
         }
       },
@@ -195,13 +195,13 @@
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 0,
-          "wind_speed_10m": 6.0,
-          "wind_direction_10m": 155,
-          "wind_gusts_10m": 11.9,
-          "pressure_msl": 1025.4,
+          "wind_speed_10m": 6.3,
+          "wind_direction_10m": 156,
+          "wind_gusts_10m": 13.7,
+          "pressure_msl": 1025.2,
           "relative_humidity_2m": 93,
           "cloud_cover": 0,
-          "time_utc": "2026-12-26T21:00:00+00:00",
+          "time_utc": "2026-12-26T21:15:00+00:00",
           "minutes": 15
         },
         "next": {
@@ -213,9 +213,9 @@
           "weather_code": 0,
           "wind_speed_10m": 6.8,
           "wind_direction_10m": 155,
-          "wind_gusts_10m": 13.7,
-          "pressure_msl": 1024.6,
-          "relative_humidity_2m": 91,
+          "wind_gusts_10m": 14.0,
+          "pressure_msl": 1024.3,
+          "relative_humidity_2m": 90,
           "cloud_cover": 0,
           "weather_codes": [
             0,
@@ -223,7 +223,7 @@
             0,
             0
           ],
-          "time_utc": "2026-12-26T22:00:00+00:00",
+          "time_utc": "2026-12-26T22:15:00+00:00",
           "minutes": 60
         }
       },
@@ -308,12 +308,12 @@
           "snowfall": 0.0,
           "weather_code": 0,
           "wind_speed_10m": 8.3,
-          "wind_direction_10m": 141,
+          "wind_direction_10m": 139,
           "wind_gusts_10m": 11.5,
-          "pressure_msl": 1025.9,
+          "pressure_msl": 1025.7,
           "relative_humidity_2m": 96,
-          "cloud_cover": 1,
-          "time_utc": "2026-12-26T21:00:00+00:00",
+          "cloud_cover": 0,
+          "time_utc": "2026-12-26T21:15:00+00:00",
           "minutes": 15
         },
         "next": {
@@ -323,19 +323,19 @@
           "showers": 0.0,
           "snowfall": 0.0,
           "weather_code": 0,
-          "wind_speed_10m": 7.2,
-          "wind_direction_10m": 132,
-          "wind_gusts_10m": 11.5,
-          "pressure_msl": 1025.0,
+          "wind_speed_10m": 7.6,
+          "wind_direction_10m": 134,
+          "wind_gusts_10m": 11.9,
+          "pressure_msl": 1024.7,
           "relative_humidity_2m": 96,
-          "cloud_cover": 1,
+          "cloud_cover": 0,
           "weather_codes": [
             0,
             0,
             0,
             0
           ],
-          "time_utc": "2026-12-26T22:00:00+00:00",
+          "time_utc": "2026-12-26T22:15:00+00:00",
           "minutes": 60
         }
       }
@@ -343,7 +343,7 @@
   },
   "map_catalog": {
     "status": "ok",
-    "checked_utc": "2026-12-26T21:00:27+00:00",
+    "checked_utc": "2026-12-26T21:18:22+00:00",
     "frames": {
       "t-2-agl": {
         "current": {
@@ -439,7 +439,7 @@
   },
   "warnings": {
     "status": "ok",
-    "checked_utc": "2026-12-26T21:00:27+00:00",
+    "checked_utc": "2026-12-26T21:18:22+00:00",
     "cities": {
       "Częstochowa": [],
       "Gliwice": [],
@@ -448,23 +448,23 @@
   },
   "radar": {
     "status": "ok",
-    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026122620550000.png",
-    "image_utc": "2026-12-26T20:55:00+00:00",
-    "checked_utc": "2026-12-26T21:00:27+00:00"
+    "image_url": "https://res4.imgw.pl/products/radars/img/pl/sri/900-watermark/epsg-3857/2026122621150000.png",
+    "image_utc": "2026-12-26T21:15:00+00:00",
+    "checked_utc": "2026-12-26T21:18:22+00:00"
   },
   "observations": {
     "status": "ok",
-    "checked_utc": "2026-12-26T21:00:27+00:00",
+    "checked_utc": "2026-12-26T21:18:22+00:00",
     "stations": {
       "12550": {
-        "time_utc": "2026-12-26T20:00:00+00:00",
-        "temperature_c": 0.6,
-        "wind_kmh": 7.2
+        "time_utc": "2026-12-26T21:00:00+00:00",
+        "temperature_c": 0.3,
+        "wind_kmh": 10.8
       },
       "12560": {
-        "time_utc": "2026-12-26T20:00:00+00:00",
-        "temperature_c": -0.2,
-        "wind_kmh": 0.0
+        "time_utc": "2026-12-26T21:00:00+00:00",
+        "temperature_c": 0.4,
+        "wind_kmh": 3.6
       }
     }
   },
