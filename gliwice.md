@@ -1,6 +1,6 @@
 # Śląsk – prognozy modeli
 
-Pobrano UTC: 2026-12-27T15:30:26+00:00
+Pobrano UTC: 2026-12-27T15:49:56+00:00
 Daty od 2026-12-27; okresy 07–19 i 19–07 CET/CEST.
 Źródło: Open-Meteo (NOAA / ECMWF / DWD), https://open-meteo.com/
 
@@ -121,11 +121,11 @@ Kompletne dni (temperatura i opady): {'Częstochowa': 14, 'Gliwice': 14, 'Mstów
 | Data | Tmax °C | Tmin noc °C | Opad dzień mm | Opad noc mm | Śnieg dzień cm | Śnieg noc cm | Pokrywa 07 cm | Typ dzień | Typ noc | Maks. godz. szansa dzień % | Maks. godz. szansa noc % | Wiatr maks. dzień km/h | Wiatr maks. noc km/h | Poryw maks. dzień km/h | Poryw maks. noc km/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-27 | 5.1 | 2.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 88 | 3 | 13.5 | 14.1 | 27.7 | 28.8 |
-| 2026-12-28 | 5.4 | 3.8 | 3.2 | 2.5 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 98 | 70 | 19.6 | 16.7 | 41.0 | 34.2 |
-| 2026-12-29 | 5.2 | 3.0 | 1.65 | 0.2 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 61 | 23 | 14.5 | 15.3 | 28.8 | 28.8 |
-| 2026-12-30 | 6.4 | 2.9 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 3 | 38 | 18.2 | 14.7 | 34.9 | 22.7 |
-| 2026-12-31 | 7.4 | 3.4 | 0.9 | 13.5 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 48 | 77 | 10.5 | 11.1 | 15.5 | 25.6 |
-| 2027-01-01 | 5.2 | 0.8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 66 | 23 | 13.9 | 12.7 | 27.4 | 23.8 |
+| 2026-12-28 | 5.4 | 3.8 | 3.2 | 2.5 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 100 | 53 | 19.6 | 16.7 | 41.0 | 34.2 |
+| 2026-12-29 | 5.2 | 3.0 | 1.65 | 0.2 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 48 | 10 | 14.5 | 15.3 | 28.8 | 28.8 |
+| 2026-12-30 | 6.4 | 2.9 | 0.0 | 0.6 | 0.0 | 0.0 | 0.0 | brak | deszcz/mżawka | 3 | 16 | 18.2 | 14.7 | 34.9 | 22.7 |
+| 2026-12-31 | 7.4 | 3.4 | 0.9 | 13.5 | 0.0 | 0.0 | 0.0 | deszcz/mżawka | deszcz/mżawka | 25 | 73 | 10.5 | 11.1 | 15.5 | 25.6 |
+| 2027-01-01 | 5.2 | 0.8 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | brak | brak | 73 | 23 | 13.9 | 12.7 | 27.4 | 23.8 |
 | 2027-01-02 | 3.5 | 1.0 | 0.6 | 0.9 | 0.0 | 0.0 | 0.0 | śnieg | deszcz/mżawka | 18 | 22 | 16.6 | 12.8 | 32.0 | 27.4 |
 | 2027-01-03 | 4.3 | 0.3 | 0.9 | 1.8 | 0.53 | 1.26 | 3.0 | śnieg | śnieg | 35 | 30 | 16.0 | 16.1 | 31.0 | 33.8 |
 | 2027-01-04 | 1.0 | 0.5 | 1.8 | 1.8 | 0.42 | 1.26 | 3.0 | śnieg+deszcz/mżawka | śnieg | 16 | 18 | 13.5 | 14.3 | 28.1 | 28.4 |

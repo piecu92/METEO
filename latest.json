@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_utc": "2026-12-27T15:30:26+00:00",
+  "generated_utc": "2026-12-27T15:49:56+00:00",
   "start_date": "2026-12-27",
   "timezone": "Europe/Warsaw",
   "source": "Open-Meteo (NOAA, ECMWF and DWD data)",
@@ -9166,8 +9166,8 @@
               "wind_night_max_kmh": 16.7,
               "gust_day_max_kmh": 41.0,
               "gust_night_max_kmh": 34.2,
-              "precip_probability_max_day_pct": 98,
-              "precip_probability_max_night_pct": 70,
+              "precip_probability_max_day_pct": 100,
+              "precip_probability_max_night_pct": 53,
               "type_day": "deszcz/mżawka",
               "type_night": "deszcz/mżawka"
             },
@@ -9184,8 +9184,8 @@
               "wind_night_max_kmh": 15.3,
               "gust_day_max_kmh": 28.8,
               "gust_night_max_kmh": 28.8,
-              "precip_probability_max_day_pct": 61,
-              "precip_probability_max_night_pct": 23,
+              "precip_probability_max_day_pct": 48,
+              "precip_probability_max_night_pct": 10,
               "type_day": "deszcz/mżawka",
               "type_night": "deszcz/mżawka"
             },
@@ -9203,7 +9203,7 @@
               "gust_day_max_kmh": 34.9,
               "gust_night_max_kmh": 22.7,
               "precip_probability_max_day_pct": 3,
-              "precip_probability_max_night_pct": 38,
+              "precip_probability_max_night_pct": 16,
               "type_day": "brak",
               "type_night": "deszcz/mżawka"
             },
@@ -9220,8 +9220,8 @@
               "wind_night_max_kmh": 11.1,
               "gust_day_max_kmh": 15.5,
               "gust_night_max_kmh": 25.6,
-              "precip_probability_max_day_pct": 48,
-              "precip_probability_max_night_pct": 77,
+              "precip_probability_max_day_pct": 25,
+              "precip_probability_max_night_pct": 73,
               "type_day": "deszcz/mżawka",
               "type_night": "deszcz/mżawka"
             },
@@ -9238,7 +9238,7 @@
               "wind_night_max_kmh": 12.7,
               "gust_day_max_kmh": 27.4,
               "gust_night_max_kmh": 23.8,
-              "precip_probability_max_day_pct": 66,
+              "precip_probability_max_day_pct": 73,
               "precip_probability_max_night_pct": 23,
               "type_day": "brak",
               "type_night": "brak"
